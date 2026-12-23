@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: MIT
+// Single source of truth for all OpenSourceAlternativeEnergy kits & illustrated posters.
+
+export type KitCategory = 'all' | 'mobility' | 'food' | 'permaculture' | 'easiest';
+
+export interface KitEntry {
+  id: 'ebike' | 'coldroom' | 'biohub';
+  number: string;
+  name: string;
+  tagline: string;
+  categories: Array<Exclude<KitCategory, 'all'>>;
+  voltage: string;
+  skillTier: 'easy' | 'shop' | 'pro';
+  skillBadge: string;
+  sdgs: string[];
+  summary: string;
+  partsCostNote: string;
+  commercialNote: string;
+  safetyHighlight: string;
+  simUrl: string;
+  beginnerUrl: string;
+  repoUrl: string;
+  overviewImg: string;
+  overviewAlt: string;
+  stepsImg: string;
+  stepsAlt: string;
+  stepsCaption: string;
+}
+
+export const LIVE_KITS: KitEntry[] = [
+  {
+    id: 'biohub',
+    number: 'KIT 03 · SAFEST FIRST BUILD',
+    name: 'Open Solar Permaculture & Biodiversity Hub',
+    tagline: '12 V Solar Soil Moisture · Fail-Safe Drip Valve · Bird & Pollinator Bio-Acoustics',
+    categories: ['permaculture', 'easiest'],
+    voltage: '12 V Solar DC (LiFePO4)',
+    skillTier: 'easy',
+    skillBadge: '🟢 Easiest 12 V First Build',
+    sdgs: ['SDG 2', 'SDG 6', 'SDG 13', 'SDG 15'],
+    summary:
+      'Waters raised beds and food forests only when root-zone soil actually dries out—saving 40–60% water vs. blind timers—while tracking privacy-safe 2–8 kHz bird & pollinator return on-device.',
+    partsCostNote: '~$65–$135 core local parts (UNVERIFIED)',
+    commercialNote: 'Commercial LoRaWAN farm hubs: $450–$1,500+ & cloud fees',
+    safetyHighlight:
+      'Extra-low-voltage 12 V solar DC only; 5 A fuse on RED (+), 1N4007 valve diode, and Normally-Closed shutoff on fault.',
+    simUrl: 'https://open-permaculture-biohub-kit.yamesai.workers.dev/',
+    beginnerUrl: 'https://open-permaculture-biohub-kit.yamesai.workers.dev/#beginner-guide',
+    repoUrl: 'https://github.com/yamesAI/open-permaculture-biohub-kit',
+    overviewImg: './images/biohub-5-pieces-overview.jpg',
+    overviewAlt:
+      'Open-source solar permaculture garden and biodiversity monitoring hub cutaway showing 5 numbered pieces: 12V Solar and LiFePO4 Battery, 5A Fuse and Controller, Capacitive Soil Probes and Shade Air Sensor, 12V Fail-Safe Drip Valve, and Tiny Brain with Biodiversity Mic and LoRa',
+    stepsImg: './images/biohub-step-by-step-guide.jpg',
+    stepsAlt:
+      '4-step permaculture hub safety sheet: Silicone waterproof soil probe top only, drill box holes on bottom only, 1N4007 flyback diode silver stripe toward +12V with 5A red fuse, and Battery First then Solar Panel power-up order',
+    stepsCaption:
+      'Silicone probe sealing, bottom-only waterproof holes, 1N4007 valve diode polarity, & Battery-First solar order.',
+  },
+  {
+    id: 'ebike',
+    number: 'KIT 01 · CLEAN MOBILITY',
+    name: 'Open 48 V E-Bike & Solar Conversion Kit',
+    tagline: 'Convert Any Standard Bicycle · VESC Controller · Optional Solar MPPT · 3D MuJoCo Sim',
+    categories: ['mobility'],
+    voltage: '48 V DC (13S Li-ion / LFP)',
+    skillTier: 'shop',
+    skillBadge: '🟡 Local Bike Shop Recommended',
+    sdgs: ['SDG 7', 'SDG 11', 'SDG 13'],
+    summary:
+      'Turns an existing pedal bicycle into a repairable 250 W-class electric-assist bike (or solar expedition trike) with zero proprietary battery lock-in, fail-safe brake cut-off levers, and parametric 3D-printed mounts.',
+    partsCostNote: 'Locally sourced hub, VESC & sealed pack (UNVERIFIED)',
+    commercialNote: 'Avoids $1,500–$4,000 proprietary locked e-bikes',
+    safetyHighlight:
+      'Sealed BMS pack only (never DIY loose cells), >= 60 V DC fuse on RED (+), Normally-Closed brake cut-offs, and wheel-off-ground first test.',
+    simUrl: 'https://open-ebike-kit.yamesai.workers.dev/#sim',
+    beginnerUrl: 'https://open-ebike-kit.yamesai.workers.dev/#beginner',
+    repoUrl: 'https://github.com/yamesAI/open-ebike-kit',
+    overviewImg: './images/ebike-5-pieces-overview.jpg',
+    overviewAlt:
+      '48V electric bicycle conversion kit beginner overview showing 5 numbered pieces: Rear Motor Wheel, 48V Sealed Battery Pack, 60V+ DC Fuse and Switch, VESC Speed Controller, and Handlebar Brain with Brake Cut-Off and Pedal Magnet',
+    stepsImg: './images/ebike-step-by-step-guide.jpg',
+    stepsAlt:
+      '4-step e-bike beginner safety guide: 10-Min First Win over USB, Fit Rear Wheel and 1-2mm Pedal Magnet Gap, Wire With Battery Unplugged and 60V+ Fuse on Red Wire, and Safe Wheel-Off-Ground Instant Brake Stop Test',
+    stepsCaption:
+      '10-minute USB first win, 1–2 mm coin-gap pedal magnet, unplugged battery wiring guard, & wheel-off-ground brake stop test.',
+  },
+  {
+    id: 'coldroom',
+    number: 'KIT 02 · FOOD PRESERVATION',
+    name: 'Open Solar Cold Room Kit (Thermal Ice-Jug Battery)',
+    tagline: 'Preserve 1–5 Tons of Farm Produce · Salt-Water PCM Thermal Battery · 24h/48h Sim',
+    categories: ['food'],
+    voltage: '12 V / 24 V / 48 V Solar DC',
+    skillTier: 'pro',
+    skillBadge: '🔴 Licensed HVAC Tech for Cooling Unit',
+    sdgs: ['SDG 2', 'SDG 7', 'SDG 12', 'SDG 13'],
+    summary:
+      'Replaces $3,000+ of giant lithium batteries with ordinary food-grade plastic jugs of lightly salted water frozen by midday sun—holding vegetables, fruit, or dairy crisp at 2 °C–8 °C all night.',
+    partsCostNote: '~$90–$180 controller & sensor core (UNVERIFIED)',
+    commercialNote: 'Commercial off-grid solar cold rooms: $15,000–$40,000+',
+    safetyHighlight:
+      'Mandatory inside walk-in safety release latch, all electronics mounted OUTSIDE the cold box, and licensed HVAC technician for refrigerant pipes.',
+    simUrl: 'https://open-solar-coldroom-kit.yamesai.workers.dev/',
+    beginnerUrl: 'https://open-solar-coldroom-kit.yamesai.workers.dev/#beginner-guide',
+    repoUrl: 'https://github.com/yamesAI/open-solar-coldroom-kit',
+    overviewImg: './images/coldroom-5-pieces-overview.jpg',
+    overviewAlt:
+      'Open-source off-grid solar walk-in cold room cutaway showing 5 numbered pieces: Roof Solar Panels, 10 cm Insulated Cold Box, Salt-Water Ice Jugs Thermal Battery, 12V/24V DC Cooler and Fan, and Exterior Brain Box with 3 Probes and Door Switch',
+    stepsImg: './images/coldroom-step-by-step-guide.jpg',
+    stepsAlt:
+      '4-step solar cold room assembly sheet: Mix salt-water jugs leaving 10% air gap, 0C crushed-ice probe test, stack jugs with airflow channels and magnetic door switch, and Battery First then Solar Panel order with 40A red-wire fuse',
+    stepsCaption:
+      '10% ice-jug expansion gap, 0.0 °C ice-water probe check, jug airflow spacers, & Battery-First solar wiring order.',
+  },
+];
+
+export const UNIVERSAL_PHOTO_PROMPT = `I am a complete beginner building an open-source solar/alternative-energy hardware kit and have NOT turned on battery or solar power yet. Please inspect this bright overhead photo of my wiring before I apply power:
+1. Are any bare copper wire strands sticking out of terminals where they could short together?
+2. Is the main DC safety fuse placed cleanly on the RED (+) battery lead close to the battery?
+3. Do all RED (+) and BLACK (-) wires match the + and - markings on the power converter, charge controller, and electronics?
+4. Do you see anything loose, backward, missing insulation, or unsafe?
+Give me a clear PASS or STOP checklist in plain everyday English.`;

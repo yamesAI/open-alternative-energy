@@ -1,0 +1,23 @@
+# OpenSourceAlternativeEnergy — Unified Open-Source Hardware Kits Hub
+
+> Free, MIT-licensed open-source alternative energy, off-grid self-sufficiency, and regenerative biodiversity kits designed to be understood, locally sourced, and safely built in any country. Nothing is sold here.
+
+- Unified Hub Portal: https://open-alternative-energy.yamesai.workers.dev/
+- Unified Hub GitHub: https://github.com/yamesAI/open-alternative-energy
+
+## Live Open-Source Kits
+1. **Open E-Bike Conversion Kit (48V + Optional Solar)** — SDG 7, 11, 13
+   - Live 3D Simulator & Shopkeeper Cards: https://open-ebike-kit.yamesai.workers.dev/
+   - GitHub Repo: https://github.com/yamesAI/open-ebike-kit
+2. **Open Solar Cold Room Kit (Thermal Ice-Jug PCM Battery)** — SDG 2, 7, 12, 13
+   - Live 24h/48h Thermal Simulator & Shopkeeper Cards: https://open-solar-coldroom-kit.yamesai.workers.dev/
+   - GitHub Repo: https://github.com/yamesAI/open-solar-coldroom-kit
+3. **Open Solar Permaculture & Biodiversity Hub (12V Drip + Bio-Acoustics + LoRa)** — SDG 2, 6, 13, 15
+   - Live 7-Day Simulator & Shopkeeper Cards: https://open-permaculture-biohub-kit.yamesai.workers.dev/
+   - GitHub Repo: https://github.com/yamesAI/open-permaculture-biohub-kit
+
+## Shared Design Principles
+- Same $5 ESP32 or Raspberry Pi Pico 2 brain across all kits
+- Plain-English START-HERE.md + printable "Show This to the Shopkeeper" cards + 16:9 illustrated IKEA/iFixit-style posters
+- Circularity 15-column BOM.csv + honest open `sdg-impact-v1` telemetry (`verified: false`)
+- All plans are uncertified open-source designs; read each kit's `SAFETY.md` first.
