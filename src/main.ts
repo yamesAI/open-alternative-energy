@@ -2,16 +2,19 @@
 // Unified OpenSourceAlternativeEnergy Landing Page Controller.
 
 import './style.css';
+import { ECOSYSTEM_RESOURCES, type EcoCategory } from './ecosystemData.ts';
 import {
   LIVE_KITS,
   UNIVERSAL_PHOTO_PROMPT,
   type KitCategory,
   type KitEntry,
 } from './kitsData.ts';
+import { fetchLocalClimateSizing, type LocalClimateSizing } from './localSolarAdvisor.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 let activeCategory: KitCategory = 'all';
+let activeEcoCat: EcoCategory = 'all';
 let activePosterKitId: KitEntry['id'] = 'biohub';
 let heroKitId: KitEntry['id'] = 'ebike';
 
@@ -118,6 +121,62 @@ function renderKitCards() {
   });
 }
 
+function renderSolarResult(s: LocalClimateSizing) {
+  const host = $<HTMLElement>('solar-results');
+  host.innerHTML = `
+    <div class="solar-summary-bar">
+      <div>
+        <strong>📍 ${s.placeLabel}</strong>
+        <span class="solar-coords">(${s.latitude.toFixed(2)}°, ${s.longitude.toFixed(2)}°)</span>
+      </div>
+      <div class="solar-kpis">
+        <span>☀️ <strong>${s.avgPeakSunHours.toFixed(1)}</strong> peak sun hrs/day</span>
+        <span>🌡️ <strong>${s.minTempC.toFixed(0)}°C – ${s.maxTempC.toFixed(0)}°C</strong></span>
+        <span>🌧️ <strong>${s.totalRainMm.toFixed(0)} mm</strong> (7d rain)</span>
+      </div>
+    </div>
+    ${
+      s.frostWarning
+        ? `<div class="solar-frost-warn">❄️ <strong>Cold-Climate Battery Alert:</strong> Forecast dips to ${s.minTempC.toFixed(1)} °C. Never charge LiFePO4 batteries below 0 °C without a low-temperature BMS cutoff!</div>`
+        : ''
+    }
+    <div class="solar-kit-grid">
+      <div class="solar-kit-tile">
+        <h4>🚲 Kit 01 · 48 V E-Bike Solar</h4>
+        <div class="solar-rec">${s.ebike.solarPanelW} W panel → ~${s.ebike.estSolarKmPerDay} km/day solar assist</div>
+        <p>${s.ebike.note}</p>
+      </div>
+      <div class="solar-kit-tile">
+        <h4>❄️ Kit 02 · Solar Cold Room (6 m³)</h4>
+        <div class="solar-rec">${s.coldroom.pvKw} kWp PV + ${s.coldroom.pcmKg} kg PCM (~${s.coldroom.jugs5L}× 5 L jugs)</div>
+        <p>${s.coldroom.note}</p>
+      </div>
+      <div class="solar-kit-tile">
+        <h4>🌱 Kit 03 · 12 V Permaculture BioHub</h4>
+        <div class="solar-rec">${s.biohub.panelW} W panel + ${s.biohub.batteryAh} Ah LiFePO4 · ${s.biohub.mulchCm} cm mulch</div>
+        <p>${s.biohub.note}</p>
+      </div>
+    </div>
+    <div class="solar-footnote">Source: Live 7-day forecast via open-source <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Starting sizing estimate only (<code>UNVERIFIED</code> — verify winter worst-month sun in each kit simulator).</div>
+  `;
+}
+
+async function runSolarLookup(city: string) {
+  const host = $<HTMLElement>('solar-results');
+  const btn = $<HTMLButtonElement>('solar-lookup-btn');
+  btn.disabled = true;
+  host.innerHTML = `<p style="margin:0; font-size:0.88rem; color:var(--muted);">Fetching live 7-day sunlight &amp; weather for <strong>${city}</strong> via Open-Meteo…</p>`;
+  try {
+    const data = await fetchLocalClimateSizing(city);
+    renderSolarResult(data);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Unable to fetch weather data.';
+    host.innerHTML = `<p style="margin:0; font-size:0.88rem; color:var(--coral);">⚠️ ${msg}</p>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 function renderPosterStudio() {
   const kit = LIVE_KITS.find((k) => k.id === activePosterKitId) ?? LIVE_KITS[0];
   const host = $<HTMLElement>('poster-pair');
@@ -152,6 +211,31 @@ function renderPosterStudio() {
   });
 }
 
+function renderEcosystemGrid() {
+  const host = $<HTMLElement>('eco-grid');
+  const cat = activeEcoCat;
+  const items =
+    cat === 'all'
+      ? ECOSYSTEM_RESOURCES
+      : ECOSYSTEM_RESOURCES.filter((r) => r.category === cat);
+
+  host.innerHTML = items
+    .map(
+      (r) => `
+      <article class="eco-card">
+        <div class="eco-top">
+          <span class="eco-plat plat-${r.platform === 'Hugging Face' ? 'hf' : 'gh'}">${r.platform === 'Hugging Face' ? '🤗 Hugging Face' : '🐙 GitHub'}</span>
+          <span class="eco-kit-tag">${r.kits.join(' · ')}</span>
+        </div>
+        <h3><a href="${r.url}" target="_blank" rel="noopener">${r.name} ↗</a></h3>
+        <p class="eco-what">${r.whatItIs}</p>
+        <div class="eco-how"><strong>How we use it:</strong> ${r.howWeUseIt}</div>
+      </article>
+    `
+    )
+    .join('');
+}
+
 function bindEvents() {
   // Hero quick visual switcher
   document.querySelectorAll<HTMLButtonElement>('[data-hero-kit]').forEach((btn) => {
@@ -169,6 +253,31 @@ function bindEvents() {
         b.setAttribute('aria-pressed', String(b === btn));
       });
       renderKitCards();
+    });
+  });
+
+  // Open-Meteo local solar lookup
+  const cityInput = $<HTMLInputElement>('solar-city-input');
+  $<HTMLFormElement>('solar-lookup-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    void runSolarLookup(cityInput.value);
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-city]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const city = btn.dataset.city!;
+      cityInput.value = city;
+      void runSolarLookup(city);
+    });
+  });
+
+  // Ecosystem category pills
+  document.querySelectorAll<HTMLButtonElement>('[data-eco-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeEcoCat = (btn.dataset.ecoCat as EcoCategory) || 'all';
+      document.querySelectorAll<HTMLButtonElement>('[data-eco-cat]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      renderEcosystemGrid();
     });
   });
 
@@ -218,4 +327,7 @@ function bindEvents() {
 renderHeroVisual();
 renderKitCards();
 renderPosterStudio();
+renderEcosystemGrid();
 bindEvents();
+void runSolarLookup('Nairobi');
+
