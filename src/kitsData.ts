@@ -4,7 +4,7 @@
 export type KitCategory = 'all' | 'mobility' | 'food' | 'permaculture' | 'easiest';
 
 export interface KitEntry {
-  id: 'ebike' | 'coldroom' | 'biohub' | 'farmcart';
+  id: 'ebike' | 'coldroom' | 'biohub' | 'farmcart' | 'water';
   number: string;
   name: string;
   tagline: string;
@@ -55,6 +55,34 @@ export const LIVE_KITS: KitEntry[] = [
       '4-step permaculture hub safety sheet: Silicone waterproof soil probe top only, drill box holes on bottom only, 1N4007 flyback diode silver stripe toward +12V with 5A red fuse, and Battery First then Solar Panel power-up order',
     stepsCaption:
       'Silicone probe sealing, bottom-only waterproof holes, 1N4007 valve diode polarity, & Battery-First solar order.',
+  },
+  {
+    id: 'water',
+    number: 'KIT 05 · CLEAN DRINKING WATER',
+    name: 'Open 12 V Solar Rainwater UV-LED Purifier',
+    tagline: '5 µm + 1 µm Carbon · Mercury-Free 265–275 nm UV-C LED · Fail-Safe NC Valve · EN/ES/FR Cards',
+    categories: ['food', 'easiest'],
+    voltage: '12 V Solar DC (LiFePO4)',
+    skillTier: 'shop',
+    skillBadge: '🟢 12 V DIY + 🔴 Mandatory Coliform Test',
+    sdgs: ['SDG 6', 'SDG 7', 'SDG 12', 'SDG 13'],
+    summary:
+      'Treats roof-caught rainwater into clear drinking water on a 20 W solar panel—automatically slamming a Normally-Closed valve shut if UV-C current fails, water flows too fast (> 2 L/min), or turbidity exceeds 1 NTU.',
+    partsCostNote: '~$165–$290 generic local parts (UNVERIFIED)',
+    commercialNote: 'Commercial off-grid solar UV purifiers: $1,200–$3,500+ & proprietary bulbs',
+    safetyHighlight:
+      'Never look at an active UV-C LED, mount dry box strictly ABOVE plumbing with drip loops, and ALWAYS pass a Coliform / E. coli lab test before drinking.',
+    simUrl: 'https://open-solar-rainwater-purifier-kit.yamesai.workers.dev/',
+    beginnerUrl: 'https://open-solar-rainwater-purifier-kit.yamesai.workers.dev/#beginner',
+    repoUrl: 'https://github.com/yamesAI/open-solar-rainwater-purifier-kit',
+    overviewImg: './images/water-5-pieces-overview.jpg',
+    overviewAlt:
+      'Open 12V solar rainwater UV-C purifier 5-piece overview showing First-Flush Diverter and Tank, 5um Sediment and 1um Carbon Filters, Sealed UV-C LED Tube, Flow Sensor with NC Safety Valve and Tap, and Upper Dry 20W Solar LiFePO4 Brain Zone',
+    stepsImg: './images/water-step-by-step-guide.jpg',
+    stepsAlt:
+      '4-step safe assembly sheet for 12V solar rainwater UV-C purifier covering exact filter order, dry box above pipes with drip loops, Battery First with 10A fuse on red wire and 1N4007 diode polarity, and UV-C eye safety plus Coliform water testing',
+    stepsCaption:
+      'Exact filter order & 10-min carbon flush, dry box drip loops, Battery-First + 10 A fuse + 1N4007 diode, & mandatory Coliform test.',
   },
   {
     id: 'ebike',

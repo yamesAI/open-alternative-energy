@@ -172,6 +172,11 @@ function renderSolarResult(s: LocalClimateSizing) {
         <div class="solar-rec">${s.farmcart.solarPanelW} W shed panel → ~${s.farmcart.estSolarLoadsPerDay} heavy hill trips/day</div>
         <p>${s.farmcart.note}</p>
       </div>
+      <div class="solar-kit-tile">
+        <h4>💧 Kit 05 · 12 V Rainwater UV-C Purifier</h4>
+        <div class="solar-rec">${s.water.panelW} W panel + ${s.water.batteryAh} Ah LFP · ~${s.water.estRain40m2Liters7d} L/wk (40 m² roof)</div>
+        <p>${s.water.note}</p>
+      </div>
     </div>
     <div class="solar-footnote">Source: Live 7-day forecast via open-source <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Starting sizing estimate only (<code>UNVERIFIED</code> — verify winter worst-month sun in each kit simulator).</div>
   `;

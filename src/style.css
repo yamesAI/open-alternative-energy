@@ -322,11 +322,11 @@ a {
   margin-bottom: 1.15rem;
 }
 
-/* 4-Kit Showcase Grid (2x2 on desktop, 1-col on mobile) */
+/* 5-Kit Showcase Grid (3+2 on desktop, 1-col on mobile) */
 .kits-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr));
+  gap: 1.2rem;
 }
 
 .kit-card {
@@ -1061,10 +1061,10 @@ dialog.poster-dialog::backdrop {
   border-radius: 6px;
 }
 
-/* 1-Click No-Code Firmware Flasher Studio (2x2 on desktop, 1-col on mobile) */
+/* 1-Click No-Code Firmware Flasher Studio (3+2 on desktop, 1-col on mobile) */
 .flasher-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr));
   gap: 1rem;
 }
 

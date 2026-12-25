@@ -33,6 +33,12 @@ export interface LocalClimateSizing {
     estSolarLoadsPerDay: number;
     note: string;
   };
+  water: {
+    panelW: number;
+    batteryAh: number;
+    estRain40m2Liters7d: number;
+    note: string;
+  };
 }
 
 interface GeoResp {
@@ -110,6 +116,11 @@ export async function fetchLocalClimateSizing(query: string): Promise<LocalClima
   const cartSolarWh = cartPanelW * avgPeakSunHours * 0.72;
   const estSolarLoadsPerDay = Math.max(8, Math.round(cartSolarWh / 18));
 
+  // Kit #5 12 V Solar Rainwater UV-LED Purifier (~14 Wh/day for 40 L/day household; 40 m^2 roof @ 80% runoff)
+  const waterPanelW = avgPeakSunHours >= 4.0 ? 20 : avgPeakSunHours >= 2.8 ? 30 : 40;
+  const waterBattAh = avgPeakSunHours >= 4.0 ? 10 : 12;
+  const estRain40m2Liters7d = Math.round(totalRainMm * 40 * 0.8);
+
   const placeLabel = [hit.name, hit.admin1, hit.country].filter(Boolean).join(', ');
 
   return {
@@ -154,6 +165,16 @@ export async function fetchLocalClimateSizing(query: string): Promise<LocalClima
       note: totalRainMm >= 15
         ? 'Wet/muddy week ahead — stick to 4 km/h crawl speed and keep the mechanical parking brake engaged when loading.'
         : 'Shares the exact 48 V battery & shed solar charger with Kit 01 E-Bike.',
+    },
+    water: {
+      panelW: waterPanelW,
+      batteryAh: waterBattAh,
+      estRain40m2Liters7d,
+      note: frostWarning
+        ? '❄️ Sub-2 °C nights forecast — mount UV-C quartz sleeve indoors above freezing so firmware frost lockout does not trip.'
+        : estRain40m2Liters7d >= 200
+          ? 'Strong weekly rainfall — first-flush diverter will keep your storage tank clean before 5 µm + 1 µm UV-C.'
+          : 'Dry 7-day window — draw from shaded rainwater storage tank and check 5 µm sediment cartridge.',
     },
   };
 }

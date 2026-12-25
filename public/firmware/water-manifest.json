@@ -1,0 +1,13 @@
+{
+  "name": "Open 12V Solar Rainwater UV-LED Purifier (v1.0.0)",
+  "version": "1.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "./open-solar-rainwater-purifier-esp32-merged.bin", "offset": 0 }
+      ]
+    }
+  ]
+}
