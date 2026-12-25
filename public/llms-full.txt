@@ -1,0 +1,28 @@
+# OpenSourceAlternativeEnergy — Complete Technical & SDG Reference (`llms-full.txt`)
+
+> Free, MIT-licensed open-source alternative energy, clean water, off-grid cold storage, clean mobility, and regenerative permaculture hardware kits built from generic local parts on a shared $5 ESP32 or Raspberry Pi Pico 2 controller. Nothing is sold on this hub; all plans are uncertified open blueprints (`not certified`—read each repository's `SAFETY.md` before building).
+
+- **Unified Hub (EN / ES / FR):** https://open-alternative-energy.yamesai.workers.dev/
+- **1-Click Browser Firmware Flasher (v1.0.0 ESP Web Tools + Pico 2 `.uf2`):** https://open-alternative-energy.yamesai.workers.dev/#flasher
+- **Live Open-Meteo Global Sunlight & Rainfall Kit-Sizer:** https://open-alternative-energy.yamesai.workers.dev/#local-solar
+- **GitHub Organization:** https://github.com/yamesAI
+
+---
+
+## Side-by-Side Comparison of All 5 Live Open-Source Kits (v1.0.0)
+
+| Kit | Power Bus | Core Fail-Safe Interlocks | Est. Local Parts (UNVERIFIED) | UN SDGs (Modeled) | Live Simulator | Source & v1.0.0 Binaries |
+|---|---|---|---|---|---|---|
+| **Kit 01 · Open 48 V E-Bike & Solar Conversion Kit** | 48 V Sealed BMS (+ Optional Solar MPPT) | ≥60 V DC fuse on RED (+), NC brake cut-offs, 5 s watchdog, VESC current caps | Generic local hub + VESC + sealed pack (avoids $1,500–$4,000 locked e-bikes) | SDG 7, 11, 13 | https://open-ebike-kit.yamesai.workers.dev/ | https://github.com/yamesAI/open-ebike-kit |
+| **Kit 02 · Open Solar Cold Room Kit (Thermal PCM)** | 12–48 V Solar + 4% Salt-Water Ice Jugs | Interior walk-in safety latch, electronics outside cold box, 300 s anti-short-cycle lock | ~$90–$180 controller & probes core (avoids $15,000–$40,000 commercial solar cold rooms) | SDG 2, 7, 12, 13 | https://open-solar-coldroom-kit.yamesai.workers.dev/ | https://github.com/yamesAI/open-solar-coldroom-kit |
+| **Kit 03 · Open Solar Permaculture & Biodiversity Hub** | 12 V Solar + Sealed LiFePO4 | 5 A RED (+) fuse, 1N4007 flyback diode, NC drip valve, sensor-open / frost / flood-cap lockouts | ~$65–$135 core local parts (avoids $450–$1,500+ cloud LoRa hubs) | SDG 2, 6, 13, 15 | https://open-permaculture-biohub-kit.yamesai.workers.dev/ | https://github.com/yamesAI/open-permaculture-biohub-kit |
+| **Kit 04 · Open 48 V Electric Farm & Permaculture Cart** | 48 V Sealed BMS (Swappable with Kit 01!) | 2× bolted 6–8 mm steel torque arms, hold-to-run dead-man lever, 6 km/h fwd / 2.5 km/h rev caps, parking brake | Shares 48 V pack & VESC with Kit 01 (avoids $1,800–$6,000+ electric wheelbarrows) | SDG 2, 7, 8, 13 | https://open-electric-farm-cart-kit.yamesai.workers.dev/ | https://github.com/yamesAI/open-electric-farm-cart-kit |
+| **Kit 05 · Open 12 V Solar Rainwater UV-LED Purifier** | 12 V Solar + Sealed LiFePO4 | 5 µm + 1 µm carbon block (<1 NTU), 265–275 nm sealed UV-C LED, INA219 current guard, >2 L/min overflow & NC valve lockout | ~$165–$290 generic local parts (avoids $1,200–$3,500+ proprietary UV purifiers) | SDG 6, 7, 12, 13 | https://open-solar-rainwater-purifier-kit.yamesai.workers.dev/ | https://github.com/yamesAI/open-solar-rainwater-purifier-kit |
+
+---
+
+## Key Differentiators (Information Gain)
+1. **Non-Engineer Accessibility:** Every kit ships with a plain-language `START-HERE.md`, 2 polarity-verified 16:9 IKEA/iFixit-style assembly posters, printable "Show This to the Shopkeeper" cards (including English / Español / Français), and a 30-second phone photo safety check prompt.
+2. **Zero-IDE Firmware Flashing:** Pre-compiled `v1.0.0` bootable ESP32 merged `.bin` (flashable in Chrome/Edge via ESP Web Tools) and Raspberry Pi Pico 2 `.uf2` (drag-and-drop) binaries built automatically by GitHub Actions CI.
+3. **Circularity & Honest Telemetry:** Every repository uses a 15-column circularity `BOM.csv` (`local_equivalent`, `repairability_note`, `salvage_source`, `eol_disposal`) and exports `sdg-impact-v1` JSON explicitly marked `"methodology": "modeled_estimate"` and `"verified": false`.
+4. **Strict Safety Honesty:** Plans are NOT UL/CE/FCC/NSF-55/WHO certified. Every repo separates green DIY tasks from yellow (bike mechanic/welder) and red (licensed HVAC / mandatory Coliform & E. coli water lab test) tasks.
