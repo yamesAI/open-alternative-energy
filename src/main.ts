@@ -25,6 +25,11 @@ import {
   type LocalPhotoChecks,
   type ZeroShotScore,
 } from './photoInspector.ts';
+import {
+  calculateStoreProceeds,
+  WAVE1_SKUS,
+  type StoreSkuId,
+} from './storePreview.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -273,6 +278,59 @@ function renderEcosystemGrid() {
     .join('');
 }
 
+let activeStoreSku: StoreSkuId = 'dev_pack';
+let activeStoreQty = 1;
+
+function renderStorePreview() {
+  const grid = document.getElementById('store-sku-grid');
+  const out = document.getElementById('store-proceeds-breakdown');
+  const nameEl = document.getElementById('store-active-name');
+  const qtyValEl = document.getElementById('store-qty-val');
+  if (!grid || !out || !nameEl || !qtyValEl) return;
+
+  grid.innerHTML = WAVE1_SKUS.map(
+    (sku) => `
+    <button type="button" class="sku-card" data-sku-id="${sku.id}" aria-pressed="${sku.id === activeStoreSku}">
+      <span class="kit-num">${sku.wave}</span>
+      <h3>${sku.name}</h3>
+      <p style="margin:0; font-size:0.83rem; color:var(--muted);">${sku.subtitle}</p>
+      <div style="font-size:0.76rem; color:var(--brand); font-weight:600;">🛡️ ${sku.complianceNote}</div>
+      <div class="sku-price-row">
+        <span class="sku-price">$${sku.retailUsd}</span>
+        <span class="sku-ngo-badge">+$${sku.netToNgoUsd} → NGO</span>
+      </div>
+    </button>
+  `
+  ).join('');
+
+  grid.querySelectorAll<HTMLButtonElement>('[data-sku-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeStoreSku = btn.dataset.skuId as StoreSkuId;
+      renderStorePreview();
+    });
+  });
+
+  const calc = calculateStoreProceeds(activeStoreSku, activeStoreQty);
+  nameEl.textContent = `${calc.sku.name} — $${calc.grossUsd.toLocaleString()} est. gross`;
+  qtyValEl.textContent = `${calc.qty}×`;
+
+  const pct = (v: number) => ((v / Math.max(1, calc.grossUsd)) * 100).toFixed(1);
+  out.innerHTML = `
+    <div class="stacked-bar" role="img" aria-label="Cost and 100% net proceeds breakdown">
+      <div class="seg-cogs" style="width:${pct(calc.cogsUsd)}%" title="Hardware COGS $${calc.cogsUsd}"></div>
+      <div class="seg-comp" style="width:${pct(calc.complianceReserveUsd)}%" title="Compliance & Insurance $${calc.complianceReserveUsd}"></div>
+      <div class="seg-fulf" style="width:${pct(calc.fulfillmentFeesUsd)}%" title="Fulfillment & Fees $${calc.fulfillmentFeesUsd}"></div>
+      <div class="seg-ngo" style="width:${pct(calc.netToNgoUsd)}%" title="100% Net Proceeds to NGO $${calc.netToNgoUsd}"></div>
+    </div>
+    <div class="proceeds-legend">
+      <div class="legend-tile"><span style="color:#64748b; font-weight:700;">■ Hardware &amp; Assembly</span><strong>$${calc.cogsUsd}</strong><span>${pct(calc.cogsUsd)}% COGS</span></div>
+      <div class="legend-tile"><span style="color:#d97706; font-weight:700;">■ Testing &amp; Insurance</span><strong>$${calc.complianceReserveUsd}</strong><span>${pct(calc.complianceReserveUsd)}% Compliance</span></div>
+      <div class="legend-tile"><span style="color:#0284c7; font-weight:700;">■ Fulfillment &amp; Payment</span><strong>$${calc.fulfillmentFeesUsd}</strong><span>${pct(calc.fulfillmentFeesUsd)}% Logistics</span></div>
+      <div class="legend-tile" style="border-color:#16a34a;"><span style="color:#16a34a; font-weight:800;">■ 100% Net → 501(c)(3) NGO</span><strong style="color:#16a34a;">$${calc.netToNgoUsd} (${calc.ngoSharePct}%)</strong><span>Funds ~${calc.coliformTestsFundedEst} Coliform lab tests OR ~${calc.communityBrainKitsFundedEst} free rural kits (est.)</span></div>
+    </div>
+  `;
+}
+
 function applyLanguage(lang: Lang, persist = true) {
   activeLang = lang;
   document.documentElement.lang = lang;
@@ -304,10 +362,20 @@ function applyLanguage(lang: Lang, persist = true) {
   renderKitCards();
   renderPosterStudio();
   renderEcosystemGrid();
+  renderStorePreview();
   if (lastSolarData) renderSolarResult(lastSolarData);
 }
 
 function bindEvents() {
+  // Store Preview quantity slider
+  const qtyInput = document.getElementById('store-qty') as HTMLInputElement | null;
+  if (qtyInput) {
+    qtyInput.addEventListener('input', () => {
+      activeStoreQty = Number(qtyInput.value) || 1;
+      renderStorePreview();
+    });
+  }
+
   // Language switcher (EN / ES / FR)
   document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
     btn.addEventListener('click', () => {

@@ -135,6 +135,7 @@
           <a href="#visual-guides" data-i18n="nav.posters">10 Posters</a>
           <a href="#photo-lab" data-i18n="nav.photolab">AI Photo Check</a>
           <a href="#open-ecosystem" data-i18n="nav.ecosystem">GitHub &amp; HF</a>
+          <a href="#ngo-store" data-i18n="nav.ngoStore">💚 NGO &amp; Store</a>
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" data-lang="en" aria-pressed="true">EN</button>
             <button type="button" data-lang="es" aria-pressed="false">ES</button>
@@ -588,6 +589,45 @@
             <span class="kit-num">ROADMAP · KIT 07</span>
             <h3>⚡ Open Solar DC Shed Microgrid &amp; Battery Share Hub</h3>
             <p>Connects all 5 kits to one shared 12 V / 48 V LiFePO4 shed bus with automatic load prioritization (drinking water &amp; cold room first, mobility charging second) and open telemetry.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transparent NGO & Social Enterprise Store Preview (100% Net Proceeds -> NGO) -->
+      <section id="ngo-store" class="panel" aria-labelledby="store-heading">
+        <div class="section-head">
+          <div>
+            <div class="kicker" data-i18n="store.kicker">SOCIAL ENTERPRISE STORE PREVIEW · 100% NET PROCEEDS → 501(c)(3) NGO</div>
+            <h2 id="store-heading" data-i18n="store.title">💚 Future Hardware Store Preview &amp; NGO Mission Funding</h2>
+            <p data-i18n="store.sub">
+              Every plan stays 100% free MIT forever. For schools, makerspaces, and builders who prefer pre-flashed tested kits, our planned ring-fenced PBC subsidiary (separate from our 501(c)(3) NGO for UBIT &amp; liability protection) will launch Wave 1 low-voltage kits—donating 100% of net profits to fund rural community builds &amp; Coliform water testing.
+            </p>
+          </div>
+        </div>
+
+        <div id="store-sku-grid" class="store-preview-grid" role="group" aria-label="Select planned Wave 1 kit"></div>
+
+        <div class="proceeds-box">
+          <div class="proceeds-top">
+            <div>
+              <strong id="store-active-name">OSAE Universal Brain &amp; Sensor Dev Pack</strong>
+              <div style="font-size:0.8rem; color:var(--muted);" data-i18n="store.previewNote">Pre-launch planning model only (no checkout active until PBC compliance &amp; insurance launch).</div>
+            </div>
+            <label class="qty-control">
+              <span data-i18n="store.qtyLabel">Units:</span>
+              <input id="store-qty" type="range" min="1" max="25" step="1" value="1" />
+              <strong id="store-qty-val">1×</strong>
+            </label>
+          </div>
+
+          <div id="store-proceeds-breakdown"></div>
+
+          <div class="ngo-cta-bar">
+            <span data-i18n="store.ctaDesc">Interested in funding a fellowship, hosting a pilot co-op workshop, or reviewing our open NGO governance?</span>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <a href="https://github.com/yamesAI/open-alternative-energy/blob/main/docs/GRANT-FELLOWSHIP-PACK.md" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="store.btnGrant">📄 Grant &amp; Fellowship Pack ↗</a>
+              <a href="https://github.com/yamesAI/open-alternative-energy/blob/main/docs/LAUNCH-NGO-STORE-PLAYBOOK.md" target="_blank" rel="noopener" class="btn" data-i18n="store.btnPlaybook">🏛️ NGO &amp; Store Playbook ↗</a>
+            </div>
           </div>
         </div>
       </section>

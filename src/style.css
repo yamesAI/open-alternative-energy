@@ -1156,6 +1156,135 @@ dialog.poster-dialog::backdrop {
   color: var(--muted);
 }
 
+/* Transparent NGO & Social Enterprise Store Preview */
+.store-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 0.95rem;
+  margin-bottom: 1.15rem;
+}
+
+.sku-card {
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.sku-card[aria-pressed='true'] {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-sm);
+}
+
+.sku-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sku-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.25rem;
+}
+
+.sku-price {
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.sku-ngo-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: light-dark(#dcfce7, #14532d);
+  color: light-dark(#166534, #bbf7d0);
+}
+
+.proceeds-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.05rem 1.15rem;
+}
+
+.proceeds-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.85rem;
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.qty-control input[type='range'] {
+  width: 150px;
+  accent-color: var(--brand);
+}
+
+.stacked-bar {
+  display: flex;
+  height: 18px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border);
+  margin: 0.55rem 0 0.85rem;
+}
+
+.seg-cogs { background: #64748b; }
+.seg-comp { background: #d97706; }
+.seg-fulf { background: #0284c7; }
+.seg-ngo { background: #16a34a; }
+
+.proceeds-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.legend-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.legend-tile strong {
+  display: block;
+  font-size: 1.02rem;
+}
+
+.ngo-cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.84rem;
+}
+
 @media print {
   .site-nav,
   .hero,
