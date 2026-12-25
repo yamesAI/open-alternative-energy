@@ -4,8 +4,14 @@
 import './style.css';
 import { ECOSYSTEM_RESOURCES, type EcoCategory } from './ecosystemData.ts';
 import {
+  localizeKit,
+  PHOTO_PROMPTS_I18N,
+  resolveInitialLang,
+  t,
+  type Lang,
+} from './i18n.ts';
+import {
   LIVE_KITS,
-  UNIVERSAL_PHOTO_PROMPT,
   type KitCategory,
   type KitEntry,
 } from './kitsData.ts';
@@ -22,12 +28,18 @@ import {
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
+let activeLang: Lang = resolveInitialLang(
+  window.location.search,
+  window.localStorage.getItem('osae_lang'),
+  navigator.language || 'en'
+);
 let activeCategory: KitCategory = 'all';
 let activeEcoCat: EcoCategory = 'all';
 let activePosterKitId: KitEntry['id'] = 'biohub';
 let heroKitId: KitEntry['id'] = 'ebike';
 let inspectMode: InspectMode = 'wiring';
 let currentPhotoDataUrl: string | null = null;
+let lastSolarData: LocalClimateSizing | null = null;
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -64,13 +76,14 @@ function openPosterDialog(src: string, alt: string, title: string) {
 }
 
 function renderHeroVisual() {
-  const kit = LIVE_KITS.find((k) => k.id === heroKitId) ?? LIVE_KITS[0];
+  const base = LIVE_KITS.find((k) => k.id === heroKitId) ?? LIVE_KITS[0];
+  const kit = localizeKit(base, activeLang);
   const img = $<HTMLImageElement>('hero-img');
   img.src = kit.overviewImg;
   img.alt = kit.overviewAlt;
-  $<HTMLElement>('hero-cap-title').textContent = `${kit.name} — 5-Piece Overview`;
+  $<HTMLElement>('hero-cap-title').textContent = `${kit.name} — ${t(activeLang, 'posters.diagA')}`;
   $<HTMLButtonElement>('hero-zoom-btn').onclick = () =>
-    openPosterDialog(kit.overviewImg, kit.overviewAlt, `${kit.name} — Cutaway Overview`);
+    openPosterDialog(kit.overviewImg, kit.overviewAlt, `${kit.name} — ${t(activeLang, 'posters.diagA')}`);
 
   document.querySelectorAll<HTMLButtonElement>('[data-hero-kit]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.heroKit === heroKitId));
@@ -80,18 +93,19 @@ function renderHeroVisual() {
 function renderKitCards() {
   const host = $<HTMLElement>('kits-grid');
   const cat = activeCategory;
-  const filtered =
+  const filtered = (
     cat === 'all'
       ? LIVE_KITS
-      : LIVE_KITS.filter((k) => k.categories.includes(cat));
+      : LIVE_KITS.filter((k) => k.categories.includes(cat))
+  ).map((k) => localizeKit(k, activeLang));
 
   host.innerHTML = filtered
     .map(
       (k) => `
       <article class="kit-card">
-        <button type="button" class="kit-thumb" data-zoom-src="${k.overviewImg}" data-zoom-alt="${k.overviewAlt.replace(/"/g, '&quot;')}" data-zoom-title="${k.name} — Cutaway Overview">
+        <button type="button" class="kit-thumb" data-zoom-src="${k.overviewImg}" data-zoom-alt="${k.overviewAlt.replace(/"/g, '&quot;')}" data-zoom-title="${k.name} — ${t(activeLang, 'posters.diagA')}">
           <img src="${k.overviewImg}" alt="${k.overviewAlt.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />
-          <span class="zoom-chip">🔍 Zoom Diagram</span>
+          <span class="zoom-chip">${t(activeLang, 'card.zoom')}</span>
         </button>
         <div class="kit-body">
           <div class="kit-meta-row">
@@ -106,13 +120,13 @@ function renderKitCards() {
             ${k.sdgs.map((s) => `<span class="sdg-chip">${s}</span>`).join('')}
           </div>
           <div class="kit-facts">
-            <div><strong>Local build:</strong> ${k.partsCostNote}</div>
-            <div><strong>vs. commercial:</strong> ${k.commercialNote}</div>
-            <div><strong>Safety guard:</strong> ${k.safetyHighlight}</div>
+            <div><strong>${t(activeLang, 'card.local')}</strong> ${k.partsCostNote}</div>
+            <div><strong>${t(activeLang, 'card.commercial')}</strong> ${k.commercialNote}</div>
+            <div><strong>${t(activeLang, 'card.safety')}</strong> ${k.safetyHighlight}</div>
           </div>
           <div class="kit-actions">
-            <a class="btn btn-primary" href="${k.simUrl}" target="_blank" rel="noopener">Launch Simulator →</a>
-            <a class="btn" href="${k.beginnerUrl}" target="_blank" rel="noopener">Shop Cards &amp; Guide</a>
+            <a class="btn btn-primary" href="${k.simUrl}" target="_blank" rel="noopener">${t(activeLang, 'card.sim')}</a>
+            <a class="btn" href="${k.beginnerUrl}" target="_blank" rel="noopener">${t(activeLang, 'card.guide')}</a>
             <a class="btn" href="${k.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
@@ -178,7 +192,7 @@ function renderSolarResult(s: LocalClimateSizing) {
         <p>${s.water.note}</p>
       </div>
     </div>
-    <div class="solar-footnote">Source: Live 7-day forecast via open-source <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Starting sizing estimate only (<code>UNVERIFIED</code> — verify winter worst-month sun in each kit simulator).</div>
+    <div class="solar-footnote">${t(activeLang, 'solar.footnote')}</div>
   `;
 }
 
@@ -186,9 +200,10 @@ async function runSolarLookup(city: string) {
   const host = $<HTMLElement>('solar-results');
   const btn = $<HTMLButtonElement>('solar-lookup-btn');
   btn.disabled = true;
-  host.innerHTML = `<p style="margin:0; font-size:0.88rem; color:var(--muted);">Fetching live 7-day sunlight &amp; weather for <strong>${city}</strong> via Open-Meteo…</p>`;
+  host.innerHTML = `<p style="margin:0; font-size:0.88rem; color:var(--muted);">${t(activeLang, 'solar.loading')} (<strong>${city}</strong>)</p>`;
   try {
     const data = await fetchLocalClimateSizing(city);
+    lastSolarData = data;
     renderSolarResult(data);
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Unable to fetch weather data.';
@@ -199,33 +214,34 @@ async function runSolarLookup(city: string) {
 }
 
 function renderPosterStudio() {
-  const kit = LIVE_KITS.find((k) => k.id === activePosterKitId) ?? LIVE_KITS[0];
+  const base = LIVE_KITS.find((k) => k.id === activePosterKitId) ?? LIVE_KITS[0];
+  const kit = localizeKit(base, activeLang);
   const host = $<HTMLElement>('poster-pair');
   host.innerHTML = `
     <figure class="poster-card">
-      <button type="button" id="studio-zoom-a" title="Zoom cutaway overview poster">
+      <button type="button" id="studio-zoom-a" title="${t(activeLang, 'card.zoom')}">
         <img src="${kit.overviewImg}" alt="${kit.overviewAlt.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />
       </button>
       <figcaption>
-        <span><strong>Diagram A · 5-Piece Overview (${kit.name})</strong> — Color-coded plain-English cutaway.</span>
-        <a href="${kit.overviewImg}" target="_blank" rel="noopener" class="no-print" style="white-space:nowrap; font-weight:700; color:var(--brand);">Full Size ↗</a>
+        <span><strong>${t(activeLang, 'posters.diagA')} (${kit.name})</strong> — ${t(activeLang, 'posters.diagADesc')}</span>
+        <a href="${kit.overviewImg}" target="_blank" rel="noopener" class="no-print" style="white-space:nowrap; font-weight:700; color:var(--brand);">${t(activeLang, 'posters.fullSize')}</a>
       </figcaption>
     </figure>
     <figure class="poster-card">
-      <button type="button" id="studio-zoom-b" title="Zoom 4-step safety assembly poster">
+      <button type="button" id="studio-zoom-b" title="${t(activeLang, 'card.zoom')}">
         <img src="${kit.stepsImg}" alt="${kit.stepsAlt.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />
       </button>
       <figcaption>
-        <span><strong>Diagram B · 4-Step Safe Assembly Sheet</strong> — ${kit.stepsCaption}</span>
-        <a href="${kit.stepsImg}" target="_blank" rel="noopener" class="no-print" style="white-space:nowrap; font-weight:700; color:var(--brand);">Full Size ↗</a>
+        <span><strong>${t(activeLang, 'posters.diagB')}</strong> — ${kit.stepsCaption}</span>
+        <a href="${kit.stepsImg}" target="_blank" rel="noopener" class="no-print" style="white-space:nowrap; font-weight:700; color:var(--brand);">${t(activeLang, 'posters.fullSize')}</a>
       </figcaption>
     </figure>
   `;
 
   $<HTMLButtonElement>('studio-zoom-a').onclick = () =>
-    openPosterDialog(kit.overviewImg, kit.overviewAlt, `${kit.name} — Diagram A: 5-Piece Overview`);
+    openPosterDialog(kit.overviewImg, kit.overviewAlt, `${kit.name} — ${t(activeLang, 'posters.diagA')}`);
   $<HTMLButtonElement>('studio-zoom-b').onclick = () =>
-    openPosterDialog(kit.stepsImg, kit.stepsAlt, `${kit.name} — Diagram B: 4-Step Safe Assembly`);
+    openPosterDialog(kit.stepsImg, kit.stepsAlt, `${kit.name} — ${t(activeLang, 'posters.diagB')}`);
 
   document.querySelectorAll<HTMLButtonElement>('[data-poster-tab]').forEach((btn) => {
     btn.setAttribute('aria-selected', String(btn.dataset.posterTab === activePosterKitId));
@@ -250,14 +266,56 @@ function renderEcosystemGrid() {
         </div>
         <h3><a href="${r.url}" target="_blank" rel="noopener">${r.name} ↗</a></h3>
         <p class="eco-what">${r.whatItIs}</p>
-        <div class="eco-how"><strong>How we use it:</strong> ${r.howWeUseIt}</div>
+        <div class="eco-how"><strong>${t(activeLang, 'eco.howLabel')}</strong> ${r.howWeUseIt}</div>
       </article>
     `
     )
     .join('');
 }
 
+function applyLanguage(lang: Lang, persist = true) {
+  activeLang = lang;
+  document.documentElement.lang = lang;
+  if (persist) {
+    try {
+      window.localStorage.setItem('osae_lang', lang);
+      const url = new URL(window.location.href);
+      if (lang === 'en') url.searchParams.delete('lang');
+      else url.searchParams.set('lang', lang);
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // Ignore storage/history restrictions
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    if (key) el.textContent = t(lang, key);
+  });
+  document.querySelectorAll<HTMLInputElement>('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    if (key) el.placeholder = t(lang, key);
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+  });
+
+  renderHeroVisual();
+  renderKitCards();
+  renderPosterStudio();
+  renderEcosystemGrid();
+  if (lastSolarData) renderSolarResult(lastSolarData);
+}
+
 function bindEvents() {
+  // Language switcher (EN / ES / FR)
+  document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.lang as Lang;
+      if (next === 'en' || next === 'es' || next === 'fr') applyLanguage(next, true);
+    });
+  });
+
   // Hero quick visual switcher
   document.querySelectorAll<HTMLButtonElement>('[data-hero-kit]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -312,14 +370,13 @@ function bindEvents() {
 
   $<HTMLButtonElement>('btn-print-posters').addEventListener('click', () => window.print());
 
-  // Copy universal phone photo safety prompt
+  // Copy localized universal phone photo safety prompt (EN / ES / FR)
   $<HTMLButtonElement>('btn-copy-universal-prompt').addEventListener('click', async () => {
     const btn = $<HTMLButtonElement>('btn-copy-universal-prompt');
-    const ok = await copyText(UNIVERSAL_PHOTO_PROMPT);
-    const prev = btn.textContent;
-    btn.textContent = ok ? '✅ Copied! Paste with your wiring photo into Gemini' : 'Copy failed';
+    const ok = await copyText(PHOTO_PROMPTS_I18N[activeLang]);
+    btn.textContent = ok ? t(activeLang, 'beg.promptCopied') : 'Copy failed';
     setTimeout(() => {
-      btn.textContent = prev;
+      btn.textContent = t(activeLang, 'beg.promptBtn');
     }, 3000);
   });
 
@@ -487,11 +544,8 @@ function bindEvents() {
   }
 }
 
-renderHeroVisual();
-renderKitCards();
-renderPosterStudio();
-renderEcosystemGrid();
 bindEvents();
+applyLanguage(activeLang, false);
 void runSolarLookup('Nairobi');
 
 

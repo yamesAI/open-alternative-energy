@@ -117,16 +117,21 @@
         <a href="#top" class="brand">
           <span class="brand-dot" aria-hidden="true"></span>
           <span>OpenSourceAlternativeEnergy</span>
-          <span class="brand-tag">MIT Open Kits · Any Country</span>
+          <span class="brand-tag" data-i18n="brand.tag">MIT Open Kits · Any Country</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
-          <a href="#kits">All 5 Kits</a>
-          <a href="#flasher">⚡ 1-Click Flasher</a>
-          <a href="#local-solar">Local Solar</a>
-          <a href="#visual-guides">10 Posters</a>
-          <a href="#photo-lab">AI Photo Check</a>
-          <a href="#open-ecosystem">GitHub &amp; HF</a>
-          <button type="button" id="btn-theme" class="btn-mini">🌓 Theme</button>
+          <a href="#kits" data-i18n="nav.kits">All 5 Kits</a>
+          <a href="#flasher" data-i18n="nav.flasher">⚡ 1-Click Flasher</a>
+          <a href="#local-solar" data-i18n="nav.solar">Local Solar</a>
+          <a href="#visual-guides" data-i18n="nav.posters">10 Posters</a>
+          <a href="#photo-lab" data-i18n="nav.photolab">AI Photo Check</a>
+          <a href="#open-ecosystem" data-i18n="nav.ecosystem">GitHub &amp; HF</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="es" aria-pressed="false">ES</button>
+            <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+          </div>
+          <button type="button" id="btn-theme" class="btn-mini" data-i18n="nav.theme">🌓 Theme</button>
         </nav>
       </div>
     </header>
@@ -135,21 +140,21 @@
       <!-- Unified Editorial Hero -->
       <section class="hero" aria-label="Introduction">
         <div>
-          <div class="kicker">OPEN-SOURCE HARDWARE · ZERO VENDOR LOCK-IN · BUILT FOR REAL HUMANS</div>
-          <h1>Simple, Affordable Off-Grid Energy, Water &amp; Permaculture Kits — Built Anywhere.</h1>
-          <p class="hero-lead">
-            Free, MIT-licensed blueprints for <strong>clean mobility</strong>, <strong>electric farm hauling</strong>, <strong>solar rainwater UV-C purification</strong>, <strong>solar food cold storage</strong>, and <strong>regenerative garden &amp; biodiversity hubs</strong>. Every kit uses generic local parts, illustrated step-by-step posters, printable Shopkeeper Cards, 1-click browser firmware flashing, and a free simulator.
+          <div class="kicker" data-i18n="hero.kicker">OPEN-SOURCE HARDWARE · ZERO VENDOR LOCK-IN · BUILT FOR REAL HUMANS</div>
+          <h1 data-i18n="hero.title">Simple, Affordable Off-Grid Energy, Water &amp; Permaculture Kits — Built Anywhere.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Free, MIT-licensed blueprints for clean mobility, electric farm hauling, solar rainwater UV-C purification, solar food cold storage, and regenerative garden &amp; biodiversity hubs. Every kit uses generic local parts, illustrated posters, printable Shopkeeper Cards, 1-click browser firmware flashing, and a free simulator.
           </p>
           <div class="trust-pills">
-            <span class="trust-pill">🆓 100% Free MIT Plans (Nothing Sold)</span>
-            <span class="trust-pill">🧠 Shared $5 ESP32 / Pico 2 Brain</span>
-            <span class="trust-pill">⚡ 1-Click Browser Flasher (v1.0.0)</span>
-            <span class="trust-pill">🌍 Open UN SDG Telemetry</span>
+            <span class="trust-pill" data-i18n="hero.pill1">🆓 100% Free MIT Plans (Nothing Sold)</span>
+            <span class="trust-pill" data-i18n="hero.pill2">🧠 Shared $5 ESP32 / Pico 2 Brain</span>
+            <span class="trust-pill" data-i18n="hero.pill3">⚡ 1-Click Browser Flasher (v1.0.0)</span>
+            <span class="trust-pill" data-i18n="hero.pill4">🌍 Open UN SDG Telemetry</span>
           </div>
           <div class="hero-actions">
-            <a href="#kits" class="btn btn-primary">Explore All 5 Live Kits ↓</a>
-            <a href="#flasher" class="btn">⚡ 1-Click Flash Firmware</a>
-            <a href="#visual-guides" class="btn">View All 10 Posters</a>
+            <a href="#kits" class="btn btn-primary" data-i18n="hero.cta1">Explore All 5 Live Kits ↓</a>
+            <a href="#flasher" class="btn" data-i18n="hero.cta2">⚡ 1-Click Flash Firmware</a>
+            <a href="#visual-guides" class="btn" data-i18n="hero.cta3">View All 10 Posters</a>
           </div>
         </div>
 
@@ -167,7 +172,7 @@
             </button>
             <figcaption>
               <strong id="hero-cap-title">Open 48 V E-Bike &amp; Solar Conversion Kit — 5-Piece Overview</strong>
-              <span>🔍 Tap to zoom</span>
+              <span data-i18n="hero.zoomHint">🔍 Tap to zoom</span>
             </figcaption>
           </figure>
           <div class="hero-switcher" role="group" aria-label="Preview kit overview diagrams">
@@ -184,18 +189,18 @@
       <section id="kits" aria-labelledby="kits-heading">
         <div class="section-head">
           <div>
-            <div class="kicker">5 LIVE OPEN-SOURCE KITS · READY TO SIMULATE, FLASH &amp; BUILD</div>
-            <h2 id="kits-heading">Pick Your Kit — Test It Free in Your Browser First</h2>
-            <p>Each kit has its own live physics simulator, full GitHub repo (C++11 firmware, Python telemetry, OpenSCAD CAD, circularity BOM), v1.0.0 binaries, and beginner-friendly shopping guide.</p>
+            <div class="kicker" data-i18n="kits.kicker">5 LIVE OPEN-SOURCE KITS · READY TO SIMULATE, FLASH &amp; BUILD</div>
+            <h2 id="kits-heading" data-i18n="kits.title">Pick Your Kit — Test It Free in Your Browser First</h2>
+            <p data-i18n="kits.sub">Each kit has its own live physics simulator, full GitHub repo (C++11 firmware, Python telemetry, OpenSCAD CAD, circularity BOM), v1.0.0 binaries, and beginner-friendly shopping guide.</p>
           </div>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter kits by goal">
-          <button type="button" class="btn" data-cat="all" aria-pressed="true">All 5 Live Kits</button>
-          <button type="button" class="btn" data-cat="easiest" aria-pressed="false">🟢 Safest 12 V First Builds</button>
-          <button type="button" class="btn" data-cat="mobility" aria-pressed="false">🚲 Clean Mobility &amp; Hauling</button>
-          <button type="button" class="btn" data-cat="food" aria-pressed="false">💧 Clean Water &amp; Food</button>
-          <button type="button" class="btn" data-cat="permaculture" aria-pressed="false">🌱 Permaculture &amp; Biodiversity</button>
+          <button type="button" class="btn" data-cat="all" aria-pressed="true" data-i18n="filter.all">All 5 Live Kits</button>
+          <button type="button" class="btn" data-cat="easiest" aria-pressed="false" data-i18n="filter.easiest">🟢 Safest 12 V First Builds</button>
+          <button type="button" class="btn" data-cat="mobility" aria-pressed="false" data-i18n="filter.mobility">🚲 Clean Mobility &amp; Hauling</button>
+          <button type="button" class="btn" data-cat="food" aria-pressed="false" data-i18n="filter.food">💧 Clean Water &amp; Food</button>
+          <button type="button" class="btn" data-cat="permaculture" aria-pressed="false" data-i18n="filter.permaculture">🌱 Permaculture &amp; Biodiversity</button>
         </div>
 
         <div id="kits-grid" class="kits-grid"></div>
@@ -205,10 +210,10 @@
       <section id="flasher" class="panel" aria-labelledby="flasher-heading">
         <div class="section-head">
           <div>
-            <div class="kicker">ZERO CODING · ZERO IDE · PRE-COMPILED v1.0.0 BINARIES</div>
-            <h2 id="flasher-heading">⚡ 1-Click Browser Firmware Flasher (ESP32 &amp; Pico 2)</h2>
-            <p>
-              Skip VS Code, Python, and PlatformIO completely. Plug your <strong>$5 ESP32</strong> into desktop Chrome/Edge for 1-click USB flashing via <strong>ESP Web Tools</strong>—or download the <strong>Raspberry Pi Pico 2 (<code>.uf2</code>)</strong> file and drag-and-drop it like a USB flash drive!
+            <div class="kicker" data-i18n="flasher.kicker">ZERO CODING · ZERO IDE · PRE-COMPILED v1.0.0 BINARIES</div>
+            <h2 id="flasher-heading" data-i18n="flasher.title">⚡ 1-Click Browser Firmware Flasher (ESP32 &amp; Pico 2)</h2>
+            <p data-i18n="flasher.sub">
+              Skip VS Code, Python, and PlatformIO completely. Plug your $5 ESP32 into desktop Chrome/Edge for 1-click USB flashing via ESP Web Tools—or download the Raspberry Pi Pico 2 (.uf2) file and drag-and-drop it like a USB flash drive!
             </p>
           </div>
         </div>
@@ -220,10 +225,10 @@
             <p>12 V solar soil moisture, fail-safe NC drip valve lockouts, frost guard, VPD &amp; 2–8 kHz bio-acoustics.</p>
             <div class="flash-actions">
               <esp-web-install-button manifest="./firmware/biohub-manifest.json">
-                <button slot="activate" type="button" class="btn btn-primary">⚡ 1-Click Flash ESP32</button>
+                <button slot="activate" type="button" class="btn btn-primary" data-i18n="flasher.btnEsp">⚡ 1-Click Flash ESP32</button>
                 <span slot="unsupported" class="flash-fallback">Use desktop Chrome/Edge for 1-click USB flash (or download <code>.bin</code> below).</span>
               </esp-web-install-button>
-              <a href="./firmware/open-permaculture-biohub-pico2.uf2" download class="btn">⬇ Pico 2 (.uf2)</a>
+              <a href="./firmware/open-permaculture-biohub-pico2.uf2" download class="btn" data-i18n="flasher.btnPico">⬇ Pico 2 (.uf2)</a>
             </div>
             <div class="flash-links">
               <a href="./firmware/open-permaculture-biohub-esp32-merged.bin" download>ESP32 Merged .bin (Android ESPFlash)</a> ·
@@ -237,10 +242,10 @@
             <p>Cadence PAS assist levels, NC fail-safe brake cut-off, hardware watchdog, VESC UART &amp; OLED readout.</p>
             <div class="flash-actions">
               <esp-web-install-button manifest="./firmware/ebike-manifest.json">
-                <button slot="activate" type="button" class="btn btn-primary">⚡ 1-Click Flash ESP32</button>
+                <button slot="activate" type="button" class="btn btn-primary" data-i18n="flasher.btnEsp">⚡ 1-Click Flash ESP32</button>
                 <span slot="unsupported" class="flash-fallback">Use desktop Chrome/Edge for 1-click USB flash (or download <code>.bin</code> below).</span>
               </esp-web-install-button>
-              <a href="./firmware/open-ebike-kit-pico2.uf2" download class="btn">⬇ Pico 2 (.uf2)</a>
+              <a href="./firmware/open-ebike-kit-pico2.uf2" download class="btn" data-i18n="flasher.btnPico">⬇ Pico 2 (.uf2)</a>
             </div>
             <div class="flash-links">
               <a href="./firmware/open-ebike-kit-esp32-merged.bin" download>ESP32 Merged .bin (Android ESPFlash)</a> ·
@@ -254,10 +259,10 @@
             <p>3× DS18B20 probes, 300 s anti-short-cycle lock, solar-surplus PCM charging, defrost &amp; door alarm.</p>
             <div class="flash-actions">
               <esp-web-install-button manifest="./firmware/coldroom-manifest.json">
-                <button slot="activate" type="button" class="btn btn-primary">⚡ 1-Click Flash ESP32</button>
+                <button slot="activate" type="button" class="btn btn-primary" data-i18n="flasher.btnEsp">⚡ 1-Click Flash ESP32</button>
                 <span slot="unsupported" class="flash-fallback">Use desktop Chrome/Edge for 1-click USB flash (or download <code>.bin</code> below).</span>
               </esp-web-install-button>
-              <a href="./firmware/open-solar-coldroom-pico2.uf2" download class="btn">⬇ Pico 2 (.uf2)</a>
+              <a href="./firmware/open-solar-coldroom-pico2.uf2" download class="btn" data-i18n="flasher.btnPico">⬇ Pico 2 (.uf2)</a>
             </div>
             <div class="flash-links">
               <a href="./firmware/open-solar-coldroom-esp32-merged.bin" download>ESP32 Merged .bin (Android ESPFlash)</a> ·
@@ -271,10 +276,10 @@
             <p>Hold-to-run dead-man lever, crawl/walk/reverse caps, hill anti-rollback, motor thermal derating &amp; OLED.</p>
             <div class="flash-actions">
               <esp-web-install-button manifest="./firmware/farmcart-manifest.json">
-                <button slot="activate" type="button" class="btn btn-primary">⚡ 1-Click Flash ESP32</button>
+                <button slot="activate" type="button" class="btn btn-primary" data-i18n="flasher.btnEsp">⚡ 1-Click Flash ESP32</button>
                 <span slot="unsupported" class="flash-fallback">Use desktop Chrome/Edge for 1-click USB flash (or download <code>.bin</code> below).</span>
               </esp-web-install-button>
-              <a href="./firmware/open-electric-farm-cart-pico2.uf2" download class="btn">⬇ Pico 2 (.uf2)</a>
+              <a href="./firmware/open-electric-farm-cart-pico2.uf2" download class="btn" data-i18n="flasher.btnPico">⬇ Pico 2 (.uf2)</a>
             </div>
             <div class="flash-links">
               <a href="./firmware/open-electric-farm-cart-esp32-merged.bin" download>ESP32 Merged .bin (Android ESPFlash)</a> ·
@@ -288,10 +293,10 @@
             <p>3 s UV-C pre-check, INA219 LED current guard, &gt;2 L/min overflow &amp; &gt;1 NTU turbidity NC valve lockout.</p>
             <div class="flash-actions">
               <esp-web-install-button manifest="./firmware/water-manifest.json">
-                <button slot="activate" type="button" class="btn btn-primary">⚡ 1-Click Flash ESP32</button>
+                <button slot="activate" type="button" class="btn btn-primary" data-i18n="flasher.btnEsp">⚡ 1-Click Flash ESP32</button>
                 <span slot="unsupported" class="flash-fallback">Use desktop Chrome/Edge for 1-click USB flash (or download <code>.bin</code> below).</span>
               </esp-web-install-button>
-              <a href="./firmware/open-solar-rainwater-purifier-pico2.uf2" download class="btn">⬇ Pico 2 (.uf2)</a>
+              <a href="./firmware/open-solar-rainwater-purifier-pico2.uf2" download class="btn" data-i18n="flasher.btnPico">⬇ Pico 2 (.uf2)</a>
             </div>
             <div class="flash-links">
               <a href="./firmware/open-solar-rainwater-purifier-esp32-merged.bin" download>ESP32 Merged .bin (Android ESPFlash)</a> ·
@@ -300,10 +305,8 @@
           </article>
         </div>
 
-        <div class="flash-tips">
-          <strong>How to flash in 30 seconds:</strong>
-          <strong>Pico 2:</strong> Hold the white <code>BOOTSEL</code> button while plugging in USB, release, and drag-and-drop the <code>.uf2</code> file onto the <code>RP2350</code> drive.
-          <strong>ESP32:</strong> Plug into Chrome/Edge with a USB <em>data</em> cable (not charge-only) and click <strong>⚡ 1-Click Flash ESP32</strong>! Always unplug USB before wiring battery power.
+        <div class="flash-tips" data-i18n="flasher.tips">
+          How to flash in 30 seconds: Pico 2 — Hold the white BOOTSEL button while plugging in USB, release, and drag-and-drop the .uf2 file onto the RP2350 drive. ESP32 — Plug into Chrome/Edge with a USB data cable (not charge-only) and click ⚡ 1-Click Flash ESP32. Always unplug USB before wiring battery power.
         </div>
       </section>
 
@@ -311,9 +314,9 @@
       <section id="local-solar" class="panel" aria-labelledby="local-solar-heading">
         <div class="section-head">
           <div>
-            <div class="kicker">LIVE GLOBAL SOLAR &amp; WEATHER DATA · POWERED BY OPEN-METEO (FREE, ZERO API KEY)</div>
-            <h2 id="local-solar-heading">🌍 Check Your Own Town’s Sunlight &amp; Kit Sizing</h2>
-            <p>Type any town or city on Earth to fetch real 7-day solar irradiance, heat, rainfall, and frost risk—and get instant starting sizes across all 5 kits.</p>
+            <div class="kicker" data-i18n="solar.kicker">LIVE GLOBAL SOLAR &amp; WEATHER DATA · POWERED BY OPEN-METEO (FREE, ZERO API KEY)</div>
+            <h2 id="local-solar-heading" data-i18n="solar.title">🌍 Check Your Own Town’s Sunlight &amp; Kit Sizing</h2>
+            <p data-i18n="solar.sub">Type any town or city on Earth to fetch real 7-day solar irradiance, heat, rainfall, and frost risk—and get instant starting sizes across all 5 kits.</p>
           </div>
         </div>
 
@@ -323,14 +326,15 @@
             id="solar-city-input"
             type="text"
             placeholder="Enter any city or village (e.g. Nairobi, Oaxaca, Marseille, Jaipur)..."
+            data-i18n-placeholder="solar.placeholder"
             value="Nairobi"
             autocomplete="address-level2"
           />
-          <button type="submit" id="solar-lookup-btn" class="btn btn-primary">☀️ Check Local Sunlight</button>
+          <button type="submit" id="solar-lookup-btn" class="btn btn-primary" data-i18n="solar.btn">☀️ Check Local Sunlight</button>
         </form>
 
         <div class="city-presets" role="group" aria-label="Quick sample cities">
-          <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">Try live:</span>
+          <span style="font-size:0.78rem; color:var(--muted); font-weight:600;" data-i18n="solar.tryLive">Try live:</span>
           <button type="button" class="btn-mini" data-city="Nairobi">Kenya · Nairobi</button>
           <button type="button" class="btn-mini" data-city="Oaxaca">Mexico · Oaxaca</button>
           <button type="button" class="btn-mini" data-city="Marseille">France · Marseille</button>
@@ -339,7 +343,7 @@
         </div>
 
         <div id="solar-results" class="solar-results" aria-live="polite">
-          <p style="margin:0; font-size:0.88rem; color:var(--muted);">Loading live 7-day solar data for Nairobi…</p>
+          <p style="margin:0; font-size:0.88rem; color:var(--muted);" data-i18n="solar.loading">Loading live 7-day solar data for Nairobi…</p>
         </div>
       </section>
 
@@ -347,9 +351,9 @@
       <section id="visual-guides" class="panel" aria-labelledby="visual-heading">
         <div class="section-head">
           <div>
-            <div class="kicker">ILLUSTRATED INSTRUCTION POSTERS · IKEA / IFIXIT STYLE</div>
-            <h2 id="visual-heading">See Every Wire &amp; Safety Step Before Touching a Tool</h2>
-            <p>Switch between all 5 kits to inspect both the <strong>5-Piece Cutaway Overview</strong> and the <strong>4-Step Mistake-Proof Assembly Sheet</strong>. Click any poster to zoom or print straight to paper.</p>
+            <div class="kicker" data-i18n="posters.kicker">ILLUSTRATED INSTRUCTION POSTERS · IKEA / IFIXIT STYLE</div>
+            <h2 id="visual-heading" data-i18n="posters.title">See Every Wire &amp; Safety Step Before Touching a Tool</h2>
+            <p data-i18n="posters.sub">Switch between all 5 kits to inspect both the 5-Piece Cutaway Overview and the 4-Step Mistake-Proof Assembly Sheet. Click any poster to zoom or print straight to paper.</p>
           </div>
         </div>
 
@@ -361,7 +365,7 @@
             <button type="button" class="btn tab-btn" role="tab" data-poster-tab="farmcart" aria-selected="false">🚜 48V Farm Cart</button>
             <button type="button" class="btn tab-btn" role="tab" data-poster-tab="coldroom" aria-selected="false">❄️ Solar Cold Room</button>
           </div>
-          <button type="button" id="btn-print-posters" class="btn btn-primary no-print">🖨️ Print This Kit’s Posters</button>
+          <button type="button" id="btn-print-posters" class="btn btn-primary no-print" data-i18n="posters.print">🖨️ Print This Kit’s Posters</button>
         </div>
 
         <div id="poster-pair" class="poster-pair"></div>
@@ -371,43 +375,43 @@
       <section id="beginner-system" class="panel" aria-labelledby="beg-heading">
         <div class="section-head">
           <div>
-            <div class="kicker">DESIGNED FOR COMPLETE NON-ENGINEERS</div>
-            <h2 id="beg-heading">One Shared Ecosystem — Learn Once, Build Anything</h2>
-            <p>Most hardware projects assume you already own a workshop and speak engineering acronyms. Every kit here follows the same 4 human-friendly guarantees:</p>
+            <div class="kicker" data-i18n="beg.kicker">DESIGNED FOR COMPLETE NON-ENGINEERS</div>
+            <h2 id="beg-heading" data-i18n="beg.title">One Shared Ecosystem — Learn Once, Build Anything</h2>
+            <p data-i18n="beg.sub">Most hardware projects assume you already own a workshop and speak engineering acronyms. Every kit here follows the same 4 human-friendly guarantees:</p>
           </div>
         </div>
 
         <div class="pillars-grid">
           <div class="pillar">
             <div class="pillar-icon">🧠</div>
-            <h3>Same $5 Brain Across All Kits</h3>
-            <p>Every kit runs on an off-the-shelf <strong>ESP32</strong> or <strong>Raspberry Pi Pico 2</strong>—socketed for 2-minute tool-free swaps and ready for no-code USB flashing.</p>
+            <h3 data-i18n="beg.p1Title">Same $5 Brain Across All Kits</h3>
+            <p data-i18n="beg.p1Desc">Every kit runs on an off-the-shelf ESP32 or Raspberry Pi Pico 2—socketed for 2-minute tool-free swaps and ready for no-code USB flashing.</p>
           </div>
           <div class="pillar">
             <div class="pillar-icon">🗣️</div>
-            <h3>“Show This to the Shopkeeper” Cards</h3>
-            <p>Print or copy exact plain-English clerk scripts grouped by real neighborhood stores (bike shop, solar store, hardware store) with <em>“DO NOT BUY IF…”</em> mistake guards.</p>
+            <h3 data-i18n="beg.p2Title">“Show This to the Shopkeeper” Cards</h3>
+            <p data-i18n="beg.p2Desc">Print or copy exact plain-language clerk scripts grouped by real neighborhood stores (bike shop, solar store, hardware store) with “DO NOT BUY IF…” mistake guards.</p>
           </div>
           <div class="pillar">
             <div class="pillar-icon">🛡️</div>
-            <h3>Honest 🟢 / 🟡 / 🔴 Skill Badges</h3>
-            <p>We clearly separate household-tool steps from tasks where you should pay a local bike mechanic, carpenter, or licensed HVAC/electrical pro.</p>
+            <h3 data-i18n="beg.p3Title">Honest 🟢 / 🟡 / 🔴 Skill Badges</h3>
+            <p data-i18n="beg.p3Desc">We clearly separate household-tool steps from tasks where you should pay a local bike mechanic, carpenter, or licensed HVAC/electrical pro.</p>
           </div>
           <div class="pillar">
             <div class="pillar-icon">♻️</div>
-            <h3>Circularity &amp; Honest UN SDG Data</h3>
-            <p>Every <code>BOM.csv</code> includes repair, salvage, and end-of-life recycling notes, and every kit logs open <code>sdg-impact-v1</code> estimates (transparently marked <code>verified: false</code>).</p>
+            <h3 data-i18n="beg.p4Title">Circularity &amp; Honest UN SDG Data</h3>
+            <p data-i18n="beg.p4Desc">Every BOM.csv includes repair, salvage, and end-of-life recycling notes, and every kit logs open sdg-impact-v1 estimates (transparently marked verified: false).</p>
           </div>
         </div>
 
         <div class="photo-prompt-band">
           <div style="max-width: 72ch;">
-            <strong>📸 Universal 30-Second Phone Photo Safety Check (Works for Every Kit!)</strong>
-            <div style="font-size:0.86rem; color:var(--muted); margin-top:0.2rem;">
-              Before plugging in ANY battery, snap one bright overhead photo of your open wiring box and paste it with this checklist into Gemini or text it to a local technician to catch stray wire strands, missing fuses, or reversed <code>+</code>/<code>−</code> leads.
+            <strong data-i18n="beg.promptTitle">📸 Universal 30-Second Phone Photo Safety Check (Works for Every Kit!)</strong>
+            <div style="font-size:0.86rem; color:var(--muted); margin-top:0.2rem;" data-i18n="beg.promptDesc">
+              Before plugging in ANY battery, snap one bright overhead photo of your open wiring box and paste it with this checklist into Gemini or text it to a local technician to catch stray wire strands, missing fuses, or reversed +/− leads.
             </div>
           </div>
-          <button type="button" id="btn-copy-universal-prompt" class="btn btn-coral">📋 Copy Safety Check Prompt</button>
+          <button type="button" id="btn-copy-universal-prompt" class="btn btn-coral" data-i18n="beg.promptBtn">📋 Copy Safety Check Prompt</button>
         </div>
       </section>
 
@@ -415,10 +419,10 @@
       <section id="photo-lab" class="panel" aria-labelledby="photo-lab-heading">
         <div class="section-head">
           <div>
-            <div class="kicker">100% PRIVATE · RUNS IN YOUR BROWSER VIA HUGGING FACE TRANSFORMERS.JS (WEBGPU / WASM)</div>
-            <h2 id="photo-lab-heading">🔬 On-Device Wiring &amp; Plant Photo Pre-Check Lab</h2>
-            <p>
-              Drop or snap a photo of your <strong>wiring box</strong> or <strong>garden leaves/soil</strong>. Your photo <strong>never leaves your device</strong>: Stage 1 checks focus, lighting, and color cues instantly (0&nbsp;MB), and Stage 2 optionally runs Hugging Face <code>Xenova/clip-vit-base-patch32</code> right in your browser!
+            <div class="kicker" data-i18n="photo.kicker">100% PRIVATE · RUNS IN YOUR BROWSER VIA HUGGING FACE TRANSFORMERS.JS (WEBGPU / WASM)</div>
+            <h2 id="photo-lab-heading" data-i18n="photo.title">🔬 On-Device Wiring &amp; Plant Photo Pre-Check Lab</h2>
+            <p data-i18n="photo.sub">
+              Drop or snap a photo of your wiring box or garden leaves/soil. Your photo never leaves your device: Stage 1 checks focus, lighting, and color cues instantly (0 MB), and Stage 2 optionally runs Hugging Face Xenova/clip-vit-base-patch32 right in your browser!
             </p>
           </div>
         </div>
@@ -426,14 +430,14 @@
         <div class="photo-lab-grid">
           <div class="photo-lab-controls">
             <div class="filter-bar" role="group" aria-label="Choose inspection mode" style="margin-bottom:0.75rem;">
-              <button type="button" class="btn" data-inspect-mode="wiring" aria-pressed="true">🔌 Wiring &amp; Hardware Pre-Check</button>
-              <button type="button" class="btn" data-inspect-mode="plant" aria-pressed="false">🌿 Permaculture Leaf &amp; Soil Check</button>
+              <button type="button" class="btn" data-inspect-mode="wiring" aria-pressed="true" data-i18n="photo.modeWiring">🔌 Wiring &amp; Hardware Pre-Check</button>
+              <button type="button" class="btn" data-inspect-mode="plant" aria-pressed="false" data-i18n="photo.modePlant">🌿 Permaculture Leaf &amp; Soil Check</button>
             </div>
 
             <div class="photo-upload-box">
-              <label for="photo-file-input" class="btn btn-primary" style="cursor:pointer;">📷 Upload or Snap a Photo</label>
+              <label for="photo-file-input" class="btn btn-primary" style="cursor:pointer;" data-i18n="photo.upload">📷 Upload or Snap a Photo</label>
               <input id="photo-file-input" type="file" accept="image/*" capture="environment" class="sr-only" />
-              <button type="button" id="btn-sample-photo" class="btn">🧪 Try Sample Kit Poster</button>
+              <button type="button" id="btn-sample-photo" class="btn" data-i18n="photo.sample">🧪 Try Sample Kit Poster</button>
             </div>
 
             <div id="photo-preview-wrap" class="photo-preview-wrap" hidden>
@@ -441,7 +445,7 @@
             </div>
 
             <div class="photo-ai-bar">
-              <button type="button" id="btn-run-hf-ai" class="btn btn-coral" disabled>
+              <button type="button" id="btn-run-hf-ai" class="btn btn-coral" disabled data-i18n="photo.runAi">
                 🤗 Run Private Local AI (Transformers.js)
               </button>
               <span id="photo-gpu-badge" class="trust-pill">Checking WebGPU…</span>
@@ -471,8 +475,8 @@
               </p>
             </div>
 
-            <div class="photo-honest-guard">
-              <strong>⚠️ Safety Boundary:</strong> Small browser AI models are <strong>assistive screening tools only</strong>—they cannot certify electrical safety, fuse ratings, or polarity. Always complete the physical tug test and copy the full Safety Prompt above for a human mechanic or full vision-AI check before turning on battery power.
+            <div class="photo-honest-guard" data-i18n="photo.guard">
+              ⚠️ Safety Boundary: Small browser AI models are assistive screening tools only—they cannot certify electrical safety, fuse ratings, or polarity. Always complete the physical tug test and copy the full Safety Prompt above for a human mechanic or full vision-AI check before turning on battery power.
             </div>
           </div>
         </div>
@@ -482,9 +486,9 @@
       <section id="open-ecosystem" class="panel" aria-labelledby="eco-heading">
         <div class="section-head">
           <div>
-            <div class="kicker">STANDING ON OPEN SHOULDERS · VERIFIED GITHUB &amp; HUGGING FACE STACK</div>
-            <h2 id="eco-heading">🤗 Open-Source Models, Hardware &amp; Tools We Build Upon</h2>
-            <p>Every model, dataset, controller, and browser flasher below is real, open-source, and directly usable alongside our kits—from <strong>Perch 2.0</strong> &amp; <strong>BirdSet</strong> bioacoustics to <strong>Libre Solar</strong> MPPTs and <strong>Transformers.js</strong> edge AI.</p>
+            <div class="kicker" data-i18n="eco.kicker">STANDING ON OPEN SHOULDERS · VERIFIED GITHUB &amp; HUGGING FACE STACK</div>
+            <h2 id="eco-heading" data-i18n="eco.title">🤗 Open-Source Models, Hardware &amp; Tools We Build Upon</h2>
+            <p data-i18n="eco.sub">Every model, dataset, controller, and browser flasher below is real, open-source, and directly usable alongside our kits—from Perch 2.0 &amp; BirdSet bioacoustics to Libre Solar MPPTs and Transformers.js edge AI.</p>
           </div>
         </div>
 
@@ -503,8 +507,8 @@
       <section id="compare" class="panel" aria-labelledby="compare-heading">
         <div class="section-head">
           <div>
-            <div class="kicker">COMPARE KITS &amp; UN SDG ALIGNMENT</div>
-            <h2 id="compare-heading">Side-by-Side Kit Comparison &amp; Next Kits Roadmap</h2>
+            <div class="kicker" data-i18n="compare.kicker">COMPARE KITS &amp; UN SDG ALIGNMENT</div>
+            <h2 id="compare-heading" data-i18n="compare.title">Side-by-Side Kit Comparison &amp; Next Kits Roadmap</h2>
           </div>
         </div>
 
@@ -583,8 +587,8 @@
       <section id="faq" class="panel" aria-labelledby="faq-heading">
         <div class="section-head">
           <div>
-            <div class="kicker">QUESTIONS PEOPLE ACTUALLY ASK</div>
-            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <div class="kicker" data-i18n="faq.kicker">QUESTIONS PEOPLE ACTUALLY ASK</div>
+            <h2 id="faq-heading" data-i18n="faq.title">Frequently Asked Questions</h2>
           </div>
         </div>
         <div class="faq-list">
@@ -607,8 +611,8 @@
         </div>
       </section>
 
-      <div class="safety-banner" role="note">
-        <strong>⚠️ Safety &amp; Certification Notice:</strong> OpenSourceAlternativeEnergy publishes free, MIT-licensed open plans only—<strong>not certified</strong> and with no claim of regulatory compliance in any jurisdiction. Always read each repository’s <code>SAFETY.md</code> and obtain a qualified mechanical, electrical, HVAC, or water-lab review before operating hardware. All SDG savings figures are <code>modeled_estimate</code> (<code>verified: false</code>).
+      <div class="safety-banner" role="note" data-i18n="safety.banner">
+        ⚠️ Safety &amp; Certification Notice: OpenSourceAlternativeEnergy publishes free, MIT-licensed open plans only—not certified and with no claim of regulatory compliance in any jurisdiction. Always read each repository’s SAFETY.md and obtain a qualified mechanical, electrical, HVAC, or water-lab review before operating hardware. All SDG savings figures are modeled_estimate (verified: false).
       </div>
     </main>
 
