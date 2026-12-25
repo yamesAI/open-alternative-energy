@@ -4,7 +4,7 @@
 export type KitCategory = 'all' | 'mobility' | 'food' | 'permaculture' | 'easiest';
 
 export interface KitEntry {
-  id: 'ebike' | 'coldroom' | 'biohub';
+  id: 'ebike' | 'coldroom' | 'biohub' | 'farmcart';
   number: string;
   name: string;
   tagline: string;
@@ -83,6 +83,34 @@ export const LIVE_KITS: KitEntry[] = [
       '4-step e-bike beginner safety guide: 10-Min First Win over USB, Fit Rear Wheel and 1-2mm Pedal Magnet Gap, Wire With Battery Unplugged and 60V+ Fuse on Red Wire, and Safe Wheel-Off-Ground Instant Brake Stop Test',
     stepsCaption:
       '10-minute USB first win, 1–2 mm coin-gap pedal magnet, unplugged battery wiring guard, & wheel-off-ground brake stop test.',
+  },
+  {
+    id: 'farmcart',
+    number: 'KIT 04 · SHARED 48V BATTERY',
+    name: 'Open 48 V Electric Farm & Permaculture Cart',
+    tagline: 'Motorized Steel Wheelbarrow · Dead-Man’s Grip · 6 km/h Walk Cap · Hill-Hold Brake',
+    categories: ['mobility', 'permaculture'],
+    voltage: '48 V DC (Shared with E-Bike!)',
+    skillTier: 'shop',
+    skillBadge: '🟡 Bike / Welding Shop Torque Arms',
+    sdgs: ['SDG 2', 'SDG 7', 'SDG 8', 'SDG 13'],
+    summary:
+      'Electrifies a heavy steel wheelbarrow or garden cart using the exact same swappable 48 V battery, VESC controller, and $5 brain as Kit 01—hauling 100–150 kg of compost or harvest up muddy slopes effortlessly.',
+    partsCostNote: 'Shares 48 V pack/charger with Open E-Bike Kit (UNVERIFIED)',
+    commercialNote: 'Commercial electric wheelbarrows/dumpers: $1,800–$6,000+',
+    safetyHighlight:
+      'Bolted 6–8 mm steel torque arms on both axle sides, hold-to-run dead-man lever, 6 km/h forward / 2.5 km/h reverse caps, & mechanical parking brake.',
+    simUrl: 'https://open-electric-farm-cart-kit.yamesai.workers.dev/',
+    beginnerUrl: 'https://open-electric-farm-cart-kit.yamesai.workers.dev/#beginner-guide',
+    repoUrl: 'https://github.com/yamesAI/open-electric-farm-cart-kit',
+    overviewImg: './images/farmcart-5-pieces-overview.jpg',
+    overviewAlt:
+      'Open-source 48V electric farm and permaculture hauling cart cutaway showing 5 numbered pieces: High-Torque 16-20 in Hub Wheel with Steel Torque Arm, Swappable 48V Sealed Battery, 60V+ Red-Wire Fuse, VESC Hill-Hold Controller, and Dead-Man Grip with ESP32/Pico 2 Brain',
+    stepsImg: './images/farmcart-step-by-step-guide.jpg',
+    stepsAlt:
+      '4-step electric farm cart safety sheet: Bolt steel torque arm, wire with battery unplugged and 60V+ fuse on red wire, fit dead-man squeeze lever with 6 km/h cap, and empty wheel-off-ground block test',
+    stepsCaption:
+      'Bolted steel torque arms, unplugged 60 V+ red-wire fuse, dead-man squeeze lever, & empty wooden-block test.',
   },
   {
     id: 'coldroom',

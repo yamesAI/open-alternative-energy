@@ -6,7 +6,7 @@
     <title>OpenSourceAlternativeEnergy | Free Open-Source Solar, E-Bike &amp; Permaculture Kits</title>
     <meta
       name="description"
-      content="One unified hub for free, MIT-licensed open-source alternative energy kits: 48V E-Bike Conversion Kit, Solar Ice-Jug Cold Room, and 12V Solar Permaculture & Biodiversity Hub—with live browser simulators, illustrated IKEA-style assembly posters, and printable local Shopkeeper Cards."
+      content="One unified hub for free, MIT-licensed open-source alternative energy kits: 48V E-Bike Conversion Kit, 48V Electric Farm Cart, Solar Ice-Jug Cold Room, and 12V Solar Permaculture & Biodiversity Hub—with live browser simulators, 1-click firmware flashing, illustrated IKEA-style assembly posters, and printable local Shopkeeper Cards."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://open-alternative-energy.yamesai.workers.dev/" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="OpenSourceAlternativeEnergy — Open-Source Kits Built Anywhere" />
     <meta
       property="og:description"
-      content="Free MIT plans, live simulators, illustrated beginner posters, and local Shopkeeper Cards for e-bike conversion, off-grid solar cold rooms, and permaculture biodiversity hubs."
+      content="Free MIT plans, live simulators, 1-click ESP32/Pico 2 flashing, illustrated beginner posters, and local Shopkeeper Cards for e-bike conversion, electric farm carts, solar cold rooms, and permaculture hubs."
     />
     <meta property="og:url" content="https://open-alternative-energy.yamesai.workers.dev/" />
     <meta property="og:site_name" content="OpenSourceAlternativeEnergy" />
@@ -22,7 +22,7 @@
     <meta name="twitter:title" content="OpenSourceAlternativeEnergy — Free Open Hardware Kits" />
     <meta
       name="twitter:description"
-      content="3 live open-source off-grid kits with browser simulators, illustrated assembly guides, and UN SDG telemetry."
+      content="4 live open-source off-grid kits with browser simulators, 1-click firmware flasher, illustrated assembly guides, and UN SDG telemetry."
     />
     <script type="application/ld+json">
       {
@@ -36,7 +36,8 @@
               "https://github.com/yamesAI/open-alternative-energy",
               "https://github.com/yamesAI/open-ebike-kit",
               "https://github.com/yamesAI/open-solar-coldroom-kit",
-              "https://github.com/yamesAI/open-permaculture-biohub-kit"
+              "https://github.com/yamesAI/open-permaculture-biohub-kit",
+              "https://github.com/yamesAI/open-electric-farm-cart-kit"
             ]
           },
           {
@@ -58,6 +59,12 @@
               {
                 "@type": "ListItem",
                 "position": 3,
+                "name": "Open 48V Electric Farm & Permaculture Cart Kit",
+                "url": "https://open-electric-farm-cart-kit.yamesai.workers.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
                 "name": "Open Solar Cold Room Kit (Thermal Ice-Jug Battery)",
                 "url": "https://open-solar-coldroom-kit.yamesai.workers.dev/"
               }
@@ -106,10 +113,10 @@
           <span class="brand-tag">MIT Open Kits · Any Country</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
-          <a href="#kits">All 3 Kits</a>
+          <a href="#kits">All 4 Kits</a>
           <a href="#flasher">⚡ 1-Click Flasher</a>
           <a href="#local-solar">Local Solar</a>
-          <a href="#visual-guides">Posters</a>
+          <a href="#visual-guides">8 Posters</a>
           <a href="#photo-lab">AI Photo Check</a>
           <a href="#open-ecosystem">GitHub &amp; HF</a>
           <button type="button" id="btn-theme" class="btn-mini">🌓 Theme</button>
@@ -124,18 +131,18 @@
           <div class="kicker">OPEN-SOURCE HARDWARE · ZERO VENDOR LOCK-IN · BUILT FOR REAL HUMANS</div>
           <h1>Simple, Affordable Off-Grid Energy &amp; Permaculture Kits — Built Anywhere.</h1>
           <p class="hero-lead">
-            Free, MIT-licensed blueprints for <strong>clean mobility</strong>, <strong>solar food cold storage</strong>, and <strong>regenerative garden &amp; biodiversity hubs</strong>. Every kit uses generic local parts, illustrated step-by-step posters, printable Shopkeeper Cards, and a free browser simulator so you can verify before buying a single bolt.
+            Free, MIT-licensed blueprints for <strong>clean mobility</strong>, <strong>electric farm hauling</strong>, <strong>solar food cold storage</strong>, and <strong>regenerative garden &amp; biodiversity hubs</strong>. Every kit uses generic local parts, illustrated step-by-step posters, printable Shopkeeper Cards, 1-click browser firmware flashing, and a free simulator.
           </p>
           <div class="trust-pills">
             <span class="trust-pill">🆓 100% Free MIT Plans (Nothing Sold)</span>
             <span class="trust-pill">🧠 Shared $5 ESP32 / Pico 2 Brain</span>
-            <span class="trust-pill">🗣️ Printable Local Shopkeeper Cards</span>
+            <span class="trust-pill">⚡ 1-Click Browser Flasher (v1.0.0)</span>
             <span class="trust-pill">🌍 Open UN SDG Telemetry</span>
           </div>
           <div class="hero-actions">
-            <a href="#kits" class="btn btn-primary">Explore All 3 Live Kits ↓</a>
-            <a href="#visual-guides" class="btn">View All 6 Visual Posters</a>
-            <a href="#beginner-system" class="btn">Never Built Anything? Start Here</a>
+            <a href="#kits" class="btn btn-primary">Explore All 4 Live Kits ↓</a>
+            <a href="#flasher" class="btn">⚡ 1-Click Flash Firmware</a>
+            <a href="#visual-guides" class="btn">View All 8 Posters</a>
           </div>
         </div>
 
@@ -158,26 +165,27 @@
           </figure>
           <div class="hero-switcher" role="group" aria-label="Preview kit overview diagrams">
             <button type="button" class="btn-mini btn" data-hero-kit="ebike" aria-pressed="true">🚲 48V E-Bike</button>
-            <button type="button" class="btn-mini btn" data-hero-kit="coldroom" aria-pressed="false">❄️ Solar Cold Room</button>
-            <button type="button" class="btn-mini btn" data-hero-kit="biohub" aria-pressed="false">🌱 Permaculture BioHub</button>
+            <button type="button" class="btn-mini btn" data-hero-kit="farmcart" aria-pressed="false">🚜 48V Farm Cart</button>
+            <button type="button" class="btn-mini btn" data-hero-kit="coldroom" aria-pressed="false">❄️ Cold Room</button>
+            <button type="button" class="btn-mini btn" data-hero-kit="biohub" aria-pressed="false">🌱 BioHub</button>
           </div>
         </div>
       </section>
 
-      <!-- All 3 Live Kits Consolidated Showcase -->
+      <!-- All 4 Live Kits Consolidated Showcase -->
       <section id="kits" aria-labelledby="kits-heading">
         <div class="section-head">
           <div>
-            <div class="kicker">3 LIVE OPEN-SOURCE KITS · READY TO SIMULATE &amp; BUILD</div>
+            <div class="kicker">4 LIVE OPEN-SOURCE KITS · READY TO SIMULATE, FLASH &amp; BUILD</div>
             <h2 id="kits-heading">Pick Your Kit — Test It Free in Your Browser First</h2>
-            <p>Each kit has its own live physics simulator, full GitHub repo (C++11 firmware, Python telemetry, OpenSCAD CAD, circularity BOM), and beginner-friendly shopping guide.</p>
+            <p>Each kit has its own live physics simulator, full GitHub repo (C++11 firmware, Python telemetry, OpenSCAD CAD, circularity BOM), v1.0.0 binaries, and beginner-friendly shopping guide.</p>
           </div>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter kits by goal">
-          <button type="button" class="btn" data-cat="all" aria-pressed="true">All 3 Live Kits</button>
+          <button type="button" class="btn" data-cat="all" aria-pressed="true">All 4 Live Kits</button>
           <button type="button" class="btn" data-cat="easiest" aria-pressed="false">🟢 Safest 12 V First Build</button>
-          <button type="button" class="btn" data-cat="mobility" aria-pressed="false">🚲 Clean Mobility</button>
+          <button type="button" class="btn" data-cat="mobility" aria-pressed="false">🚲 Clean Mobility &amp; Hauling</button>
           <button type="button" class="btn" data-cat="food" aria-pressed="false">❄️ Food &amp; Cold Chain</button>
           <button type="button" class="btn" data-cat="permaculture" aria-pressed="false">🌱 Permaculture &amp; Biodiversity</button>
         </div>
@@ -248,6 +256,23 @@
               <a href="https://github.com/yamesAI/open-solar-coldroom-kit/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 Release ↗</a>
             </div>
           </article>
+
+          <article class="flash-card">
+            <span class="kit-num">KIT 04 · v1.0.0 RELEASE</span>
+            <h3>🚜 48 V Electric Farm Cart Firmware</h3>
+            <p>Hold-to-run dead-man lever, crawl/walk/reverse caps, hill anti-rollback, motor thermal derating &amp; OLED.</p>
+            <div class="flash-actions">
+              <esp-web-install-button manifest="./firmware/farmcart-manifest.json">
+                <button slot="activate" type="button" class="btn btn-primary">⚡ 1-Click Flash ESP32</button>
+                <span slot="unsupported" class="flash-fallback">Use desktop Chrome/Edge for 1-click USB flash (or download <code>.bin</code> below).</span>
+              </esp-web-install-button>
+              <a href="./firmware/open-electric-farm-cart-pico2.uf2" download class="btn">⬇ Pico 2 (.uf2)</a>
+            </div>
+            <div class="flash-links">
+              <a href="./firmware/open-electric-farm-cart-esp32-merged.bin" download>ESP32 Merged .bin (Android ESPFlash)</a> ·
+              <a href="https://github.com/yamesAI/open-electric-farm-cart-kit/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 Release ↗</a>
+            </div>
+          </article>
         </div>
 
         <div class="flash-tips">
@@ -263,7 +288,7 @@
           <div>
             <div class="kicker">LIVE GLOBAL SOLAR &amp; WEATHER DATA · POWERED BY OPEN-METEO (FREE, ZERO API KEY)</div>
             <h2 id="local-solar-heading">🌍 Check Your Own Town’s Sunlight &amp; Kit Sizing</h2>
-            <p>Type any town or city on Earth to fetch real 7-day solar irradiance, heat, rainfall, and frost risk—and get instant starting sizes across all 3 kits.</p>
+            <p>Type any town or city on Earth to fetch real 7-day solar irradiance, heat, rainfall, and frost risk—and get instant starting sizes across all 4 kits.</p>
           </div>
         </div>
 
@@ -293,13 +318,13 @@
         </div>
       </section>
 
-      <!-- All 6 Illustrated Instruction Posters in One Studio -->
+      <!-- All 8 Illustrated Instruction Posters in One Studio -->
       <section id="visual-guides" class="panel" aria-labelledby="visual-heading">
         <div class="section-head">
           <div>
             <div class="kicker">ILLUSTRATED INSTRUCTION POSTERS · IKEA / IFIXIT STYLE</div>
             <h2 id="visual-heading">See Every Wire &amp; Safety Step Before Touching a Tool</h2>
-            <p>Switch between kits to inspect both the <strong>5-Piece Cutaway Overview</strong> and the <strong>4-Step Mistake-Proof Assembly Sheet</strong>. Click any poster to zoom or print straight to paper.</p>
+            <p>Switch between all 4 kits to inspect both the <strong>5-Piece Cutaway Overview</strong> and the <strong>4-Step Mistake-Proof Assembly Sheet</strong>. Click any poster to zoom or print straight to paper.</p>
           </div>
         </div>
 
@@ -307,6 +332,7 @@
           <div class="tab-group" role="tablist" aria-label="Select kit posters">
             <button type="button" class="btn tab-btn" role="tab" data-poster-tab="biohub" aria-selected="true">🌱 12V Permaculture BioHub</button>
             <button type="button" class="btn tab-btn" role="tab" data-poster-tab="ebike" aria-selected="false">🚲 48V E-Bike Conversion</button>
+            <button type="button" class="btn tab-btn" role="tab" data-poster-tab="farmcart" aria-selected="false">🚜 48V Electric Farm Cart</button>
             <button type="button" class="btn tab-btn" role="tab" data-poster-tab="coldroom" aria-selected="false">❄️ Solar Cold Room</button>
           </div>
           <button type="button" id="btn-print-posters" class="btn btn-primary no-print">🖨️ Print This Kit’s Posters</button>
@@ -486,6 +512,14 @@
                 <td><a href="https://open-ebike-kit.yamesai.workers.dev/" target="_blank" rel="noopener">Sim</a> · <a href="https://github.com/yamesAI/open-ebike-kit" target="_blank" rel="noopener">Repo</a></td>
               </tr>
               <tr>
+                <th>🚜 48 V Electric Farm Cart</th>
+                <td>48 V Sealed BMS (+ Shed Solar)</td>
+                <td>🟡 Local Welder / Hardware</td>
+                <td>2× bolted steel torque arms, hold-to-run dead-man lever, parking brake</td>
+                <td>SDG 2, 7, 8, 13</td>
+                <td><a href="https://open-electric-farm-cart-kit.yamesai.workers.dev/" target="_blank" rel="noopener">Sim</a> · <a href="https://github.com/yamesAI/open-electric-farm-cart-kit" target="_blank" rel="noopener">Repo</a></td>
+              </tr>
+              <tr>
                 <th>❄️ Solar Cold Room Kit</th>
                 <td>12–48 V Solar + Salt-Water PCM</td>
                 <td>🔴 Licensed HVAC Assist</td>
@@ -499,14 +533,14 @@
 
         <div class="roadmap-grid">
           <div class="roadmap-card">
-            <span class="kit-num">ROADMAP · KIT 04</span>
-            <h3>🚜 48 V Electric Farm &amp; Permaculture Cart</h3>
-            <p>Reuses the exact 48 V hub motor, VESC controller, and ESP32/Pico 2 brain from Kit 01 in a heavy-duty welded/bolted wheelbarrow or market-garden trailer for zero-emission hauling.</p>
-          </div>
-          <div class="roadmap-card">
             <span class="kit-num">ROADMAP · KIT 05</span>
             <h3>💧 Off-Grid Solar Rainwater UV-LED Purifier</h3>
-            <p>12 V solar multi-stage sediment + activated carbon + UV-C LED drinking-water monitor with flow-rate interlocks and SDG 6 turbidity/runtime logging.</p>
+            <p>12 V solar multi-stage sediment + activated carbon + UV-C LED drinking-water monitor with flow-rate interlocks, lamp-health checks, and SDG 6 turbidity/runtime logging.</p>
+          </div>
+          <div class="roadmap-card">
+            <span class="kit-num">ROADMAP · KIT 06</span>
+            <h3>🌊 Micro-Hydro / Pico-Wind 48 V Off-Grid Charger</h3>
+            <p>Reuses a salvaged brushless hub motor or PMA + dump-load diversion controller to trickle-charge our shared 12 V / 48 V LiFePO4 battery packs 24/7 during cloudy winter weeks.</p>
           </div>
         </div>
       </section>
@@ -526,7 +560,7 @@
           </details>
           <details open>
             <summary>Which kit is the safest and easiest to start with?</summary>
-            <p>The <strong>Open Solar Permaculture &amp; Biodiversity Hub</strong> is the easiest starting build: it runs strictly on extra-low-voltage 12 V solar DC with a sealed LiFePO4 battery, basic hand tools, and zero mains AC or high-voltage wiring.</p>
+            <p>The <strong>Open Solar Permaculture & Biodiversity Hub</strong> is the easiest starting build: it runs strictly on extra-low-voltage 12 V solar DC with a sealed LiFePO4 battery, basic hand tools, and zero mains AC or high-voltage wiring.</p>
           </details>
           <details>
             <summary>Are these kits certified or sold commercially?</summary>
@@ -548,6 +582,7 @@
       <span>MIT License · OpenSourceAlternativeEnergy · Inspired by real-world solar mobility &amp; community resilience</span>
       <span>
         <a href="https://open-ebike-kit.yamesai.workers.dev/" target="_blank" rel="noopener">E-Bike Kit</a> ·
+        <a href="https://open-electric-farm-cart-kit.yamesai.workers.dev/" target="_blank" rel="noopener">Farm Cart</a> ·
         <a href="https://open-solar-coldroom-kit.yamesai.workers.dev/" target="_blank" rel="noopener">Solar Cold Room</a> ·
         <a href="https://open-permaculture-biohub-kit.yamesai.workers.dev/" target="_blank" rel="noopener">Permaculture BioHub</a> ·
         <a href="https://github.com/yamesAI/open-alternative-energy" target="_blank" rel="noopener">Hub Repo ↗</a>

@@ -322,11 +322,11 @@ a {
   margin-bottom: 1.15rem;
 }
 
-/* 3-Kit Showcase Grid */
+/* 4-Kit Showcase Grid (2x2 on desktop, 1-col on mobile) */
 .kits-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(335px, 1fr));
-  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1.25rem;
 }
 
 .kit-card {
@@ -809,7 +809,7 @@ dialog.poster-dialog::backdrop {
 
 .solar-kit-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
   gap: 0.8rem;
 }
 
@@ -1061,10 +1061,10 @@ dialog.poster-dialog::backdrop {
   border-radius: 6px;
 }
 
-/* 1-Click No-Code Firmware Flasher Studio */
+/* 1-Click No-Code Firmware Flasher Studio (2x2 on desktop, 1-col on mobile) */
 .flasher-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 1rem;
 }
 

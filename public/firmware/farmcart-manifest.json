@@ -1,0 +1,13 @@
+{
+  "name": "Open 48V Electric Farm Cart Kit (v1.0.0)",
+  "version": "1.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "./open-electric-farm-cart-esp32-merged.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

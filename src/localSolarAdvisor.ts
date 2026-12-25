@@ -28,6 +28,11 @@ export interface LocalClimateSizing {
     mulchCm: number;
     note: string;
   };
+  farmcart: {
+    solarPanelW: number;
+    estSolarLoadsPerDay: number;
+    note: string;
+  };
 }
 
 interface GeoResp {
@@ -100,6 +105,11 @@ export async function fetchLocalClimateSizing(query: string): Promise<LocalClima
   const bioBattAh = avgPeakSunHours >= 4.0 ? 8 : 12;
   const mulchCm = maxTempC >= 33 || totalRainMm < 5 ? 10 : 6;
 
+  // Kit #4 48 V Electric Farm Cart (~18 Wh per 150 kg uphill 100 m trip, 72% solar charging eff)
+  const cartPanelW = avgPeakSunHours >= 4.5 ? 120 : avgPeakSunHours >= 3.2 ? 180 : 250;
+  const cartSolarWh = cartPanelW * avgPeakSunHours * 0.72;
+  const estSolarLoadsPerDay = Math.max(8, Math.round(cartSolarWh / 18));
+
   const placeLabel = [hit.name, hit.admin1, hit.country].filter(Boolean).join(', ');
 
   return {
@@ -137,6 +147,13 @@ export async function fetchLocalClimateSizing(query: string): Promise<LocalClima
         : totalRainMm >= 15
           ? 'Significant rain forecast — capacitive soil sensing will automatically pause irrigation to save water.'
           : 'Dry 7-day stretch — apply deep mulch to cut soil evaporation by ~45%.',
+    },
+    farmcart: {
+      solarPanelW: cartPanelW,
+      estSolarLoadsPerDay,
+      note: totalRainMm >= 15
+        ? 'Wet/muddy week ahead — stick to 4 km/h crawl speed and keep the mechanical parking brake engaged when loading.'
+        : 'Shares the exact 48 V battery & shed solar charger with Kit 01 E-Bike.',
     },
   };
 }

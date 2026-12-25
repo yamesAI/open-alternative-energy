@@ -167,6 +167,11 @@ function renderSolarResult(s: LocalClimateSizing) {
         <div class="solar-rec">${s.biohub.panelW} W panel + ${s.biohub.batteryAh} Ah LiFePO4 · ${s.biohub.mulchCm} cm mulch</div>
         <p>${s.biohub.note}</p>
       </div>
+      <div class="solar-kit-tile">
+        <h4>🚜 Kit 04 · 48 V Electric Farm Cart</h4>
+        <div class="solar-rec">${s.farmcart.solarPanelW} W shed panel → ~${s.farmcart.estSolarLoadsPerDay} heavy hill trips/day</div>
+        <p>${s.farmcart.note}</p>
+      </div>
     </div>
     <div class="solar-footnote">Source: Live 7-day forecast via open-source <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Starting sizing estimate only (<code>UNVERIFIED</code> — verify winter worst-month sun in each kit simulator).</div>
   `;
