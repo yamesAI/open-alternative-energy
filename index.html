@@ -95,6 +95,7 @@
         ]
       }
     </script>
+    <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
   </head>
   <body>
     <header class="site-nav">
@@ -106,11 +107,11 @@
         </a>
         <nav class="nav-links" aria-label="Main navigation">
           <a href="#kits">All 3 Kits</a>
-          <a href="#local-solar">Local Solar Sizer</a>
-          <a href="#visual-guides">Visual Posters</a>
-          <a href="#photo-lab">Local AI Photo Check</a>
-          <a href="#open-ecosystem">GitHub &amp; HF Tools</a>
-          <a href="#compare">Compare</a>
+          <a href="#flasher">⚡ 1-Click Flasher</a>
+          <a href="#local-solar">Local Solar</a>
+          <a href="#visual-guides">Posters</a>
+          <a href="#photo-lab">AI Photo Check</a>
+          <a href="#open-ecosystem">GitHub &amp; HF</a>
           <button type="button" id="btn-theme" class="btn-mini">🌓 Theme</button>
         </nav>
       </div>
@@ -182,6 +183,78 @@
         </div>
 
         <div id="kits-grid" class="kits-grid"></div>
+      </section>
+
+      <!-- Live 1-Click No-Code Firmware Flasher Studio (ESP Web Tools + Pico 2 UF2) -->
+      <section id="flasher" class="panel" aria-labelledby="flasher-heading">
+        <div class="section-head">
+          <div>
+            <div class="kicker">ZERO CODING · ZERO IDE · PRE-COMPILED v1.0.0 BINARIES</div>
+            <h2 id="flasher-heading">⚡ 1-Click Browser Firmware Flasher (ESP32 &amp; Pico 2)</h2>
+            <p>
+              Skip VS Code, Python, and PlatformIO completely. Plug your <strong>$5 ESP32</strong> into desktop Chrome/Edge for 1-click USB flashing via <strong>ESP Web Tools</strong>—or download the <strong>Raspberry Pi Pico 2 (<code>.uf2</code>)</strong> file and drag-and-drop it like a USB flash drive!
+            </p>
+          </div>
+        </div>
+
+        <div class="flasher-grid">
+          <article class="flash-card">
+            <span class="kit-num">KIT 03 · v1.0.0 RELEASE</span>
+            <h3>🌱 Permaculture &amp; BioHub Firmware</h3>
+            <p>12 V solar soil moisture, fail-safe NC drip valve lockouts, frost guard, VPD &amp; 2–8 kHz bio-acoustics.</p>
+            <div class="flash-actions">
+              <esp-web-install-button manifest="./firmware/biohub-manifest.json">
+                <button slot="activate" type="button" class="btn btn-primary">⚡ 1-Click Flash ESP32</button>
+                <span slot="unsupported" class="flash-fallback">Use desktop Chrome/Edge for 1-click USB flash (or download <code>.bin</code> below).</span>
+              </esp-web-install-button>
+              <a href="./firmware/open-permaculture-biohub-pico2.uf2" download class="btn">⬇ Pico 2 (.uf2)</a>
+            </div>
+            <div class="flash-links">
+              <a href="./firmware/open-permaculture-biohub-esp32-merged.bin" download>ESP32 Merged .bin (Android ESPFlash)</a> ·
+              <a href="https://github.com/yamesAI/open-permaculture-biohub-kit/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 Release ↗</a>
+            </div>
+          </article>
+
+          <article class="flash-card">
+            <span class="kit-num">KIT 01 · v1.0.0 RELEASE</span>
+            <h3>🚲 48 V E-Bike Conversion Firmware</h3>
+            <p>Cadence PAS assist levels, NC fail-safe brake cut-off, hardware watchdog, VESC UART &amp; OLED readout.</p>
+            <div class="flash-actions">
+              <esp-web-install-button manifest="./firmware/ebike-manifest.json">
+                <button slot="activate" type="button" class="btn btn-primary">⚡ 1-Click Flash ESP32</button>
+                <span slot="unsupported" class="flash-fallback">Use desktop Chrome/Edge for 1-click USB flash (or download <code>.bin</code> below).</span>
+              </esp-web-install-button>
+              <a href="./firmware/open-ebike-kit-pico2.uf2" download class="btn">⬇ Pico 2 (.uf2)</a>
+            </div>
+            <div class="flash-links">
+              <a href="./firmware/open-ebike-kit-esp32-merged.bin" download>ESP32 Merged .bin (Android ESPFlash)</a> ·
+              <a href="https://github.com/yamesAI/open-ebike-kit/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 Release ↗</a>
+            </div>
+          </article>
+
+          <article class="flash-card">
+            <span class="kit-num">KIT 02 · v1.0.0 RELEASE</span>
+            <h3>❄️ Solar Cold Room Firmware</h3>
+            <p>3× DS18B20 probes, 300 s anti-short-cycle lock, solar-surplus PCM charging, defrost &amp; door alarm.</p>
+            <div class="flash-actions">
+              <esp-web-install-button manifest="./firmware/coldroom-manifest.json">
+                <button slot="activate" type="button" class="btn btn-primary">⚡ 1-Click Flash ESP32</button>
+                <span slot="unsupported" class="flash-fallback">Use desktop Chrome/Edge for 1-click USB flash (or download <code>.bin</code> below).</span>
+              </esp-web-install-button>
+              <a href="./firmware/open-solar-coldroom-pico2.uf2" download class="btn">⬇ Pico 2 (.uf2)</a>
+            </div>
+            <div class="flash-links">
+              <a href="./firmware/open-solar-coldroom-esp32-merged.bin" download>ESP32 Merged .bin (Android ESPFlash)</a> ·
+              <a href="https://github.com/yamesAI/open-solar-coldroom-kit/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 Release ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="flash-tips">
+          <strong>How to flash in 30 seconds:</strong>
+          <strong>Pico 2:</strong> Hold the white <code>BOOTSEL</code> button while plugging in USB, release, and drag-and-drop the <code>.uf2</code> file onto the <code>RP2350</code> drive.
+          <strong>ESP32:</strong> Plug into Chrome/Edge with a USB <em>data</em> cable (not charge-only) and click <strong>⚡ 1-Click Flash ESP32</strong>! Always unplug USB before wiring battery power.
+        </div>
       </section>
 
       <!-- Live Global Sunlight & Climate Kit-Sizer (Open-Meteo API) -->

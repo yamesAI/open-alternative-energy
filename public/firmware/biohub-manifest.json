@@ -1,0 +1,13 @@
+{
+  "name": "Open Permaculture & Biodiversity Hub (v1.0.0)",
+  "version": "1.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "./open-permaculture-biohub-esp32-merged.bin", "offset": 0 }
+      ]
+    }
+  ]
+}
