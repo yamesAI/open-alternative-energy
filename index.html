@@ -108,9 +108,9 @@
           <a href="#kits">All 3 Kits</a>
           <a href="#local-solar">Local Solar Sizer</a>
           <a href="#visual-guides">Visual Posters</a>
+          <a href="#photo-lab">Local AI Photo Check</a>
           <a href="#open-ecosystem">GitHub &amp; HF Tools</a>
-          <a href="#compare">Compare &amp; SDGs</a>
-          <a href="#faq">FAQ</a>
+          <a href="#compare">Compare</a>
           <button type="button" id="btn-theme" class="btn-mini">🌓 Theme</button>
         </nav>
       </div>
@@ -283,6 +283,73 @@
             </div>
           </div>
           <button type="button" id="btn-copy-universal-prompt" class="btn btn-coral">📋 Copy Safety Check Prompt</button>
+        </div>
+      </section>
+
+      <!-- Private In-Browser Transformers.js (WebGPU / WASM) Photo Inspector -->
+      <section id="photo-lab" class="panel" aria-labelledby="photo-lab-heading">
+        <div class="section-head">
+          <div>
+            <div class="kicker">100% PRIVATE · RUNS IN YOUR BROWSER VIA HUGGING FACE TRANSFORMERS.JS (WEBGPU / WASM)</div>
+            <h2 id="photo-lab-heading">🔬 On-Device Wiring &amp; Plant Photo Pre-Check Lab</h2>
+            <p>
+              Drop or snap a photo of your <strong>wiring box</strong> or <strong>garden leaves/soil</strong>. Your photo <strong>never leaves your device</strong>: Stage 1 checks focus, lighting, and color cues instantly (0&nbsp;MB), and Stage 2 optionally runs Hugging Face <code>Xenova/clip-vit-base-patch32</code> right in your browser!
+            </p>
+          </div>
+        </div>
+
+        <div class="photo-lab-grid">
+          <div class="photo-lab-controls">
+            <div class="filter-bar" role="group" aria-label="Choose inspection mode" style="margin-bottom:0.75rem;">
+              <button type="button" class="btn" data-inspect-mode="wiring" aria-pressed="true">🔌 Wiring &amp; Hardware Pre-Check</button>
+              <button type="button" class="btn" data-inspect-mode="plant" aria-pressed="false">🌿 Permaculture Leaf &amp; Soil Check</button>
+            </div>
+
+            <div class="photo-upload-box">
+              <label for="photo-file-input" class="btn btn-primary" style="cursor:pointer;">📷 Upload or Snap a Photo</label>
+              <input id="photo-file-input" type="file" accept="image/*" capture="environment" class="sr-only" />
+              <button type="button" id="btn-sample-photo" class="btn">🧪 Try Sample Kit Poster</button>
+            </div>
+
+            <div id="photo-preview-wrap" class="photo-preview-wrap" hidden>
+              <img id="photo-preview-img" src="" alt="Uploaded preview for local inspection" />
+            </div>
+
+            <div class="photo-ai-bar">
+              <button type="button" id="btn-run-hf-ai" class="btn btn-coral" disabled>
+                🤗 Run Private Local AI (Transformers.js)
+              </button>
+              <span id="photo-gpu-badge" class="trust-pill">Checking WebGPU…</span>
+            </div>
+
+            <div id="photo-ai-progress-wrap" class="photo-progress" hidden>
+              <div class="photo-progress-head">
+                <span id="photo-ai-status">Initializing…</span>
+                <span id="photo-ai-pct">0%</span>
+              </div>
+              <progress id="photo-ai-bar" max="100" value="0"></progress>
+            </div>
+          </div>
+
+          <div class="photo-lab-results">
+            <div id="photo-local-checks" class="photo-result-card">
+              <strong>Stage 1 · Instant Photo Quality Check (0 MB)</strong>
+              <p style="margin:0.35rem 0 0; font-size:0.86rem; color:var(--muted);">
+                Upload a photo (or click <em>Try Sample Kit Poster</em>) to check focus, brightness, and wire/foliage visibility instantly—zero cloud upload.
+              </p>
+            </div>
+
+            <div id="photo-ai-results" class="photo-result-card" style="margin-top:0.85rem;">
+              <strong>Stage 2 · On-Device Hugging Face CLIP Screening (Opt-In)</strong>
+              <p style="margin:0.35rem 0 0; font-size:0.86rem; color:var(--muted);">
+                Click <em>Run Private Local AI</em> to download the quantized open model (~150&nbsp;MB, cached locally in your browser for offline reuse) and score your image privately on WebGPU/WASM.
+              </p>
+            </div>
+
+            <div class="photo-honest-guard">
+              <strong>⚠️ Safety Boundary:</strong> Small browser AI models are <strong>assistive screening tools only</strong>—they cannot certify electrical safety, fuse ratings, or polarity. Always complete the physical tug test and copy the full Safety Prompt above for a human mechanic or full vision-AI check before turning on battery power.
+            </div>
+          </div>
         </div>
       </section>
 

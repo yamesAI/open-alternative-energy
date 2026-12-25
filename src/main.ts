@@ -10,6 +10,15 @@ import {
   type KitEntry,
 } from './kitsData.ts';
 import { fetchLocalClimateSizing, type LocalClimateSizing } from './localSolarAdvisor.ts';
+import {
+  analyzePhotoLocally,
+  getActiveAiBackend,
+  hasWebGpuSupport,
+  runLocalHuggingFaceVision,
+  type InspectMode,
+  type LocalPhotoChecks,
+  type ZeroShotScore,
+} from './photoInspector.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -17,6 +26,8 @@ let activeCategory: KitCategory = 'all';
 let activeEcoCat: EcoCategory = 'all';
 let activePosterKitId: KitEntry['id'] = 'biohub';
 let heroKitId: KitEntry['id'] = 'ebike';
+let inspectMode: InspectMode = 'wiring';
+let currentPhotoDataUrl: string | null = null;
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -302,6 +313,148 @@ function bindEvents() {
     }, 3000);
   });
 
+  // Private On-Device Photo Inspector (Canvas + Transformers.js WebGPU/WASM)
+  $<HTMLElement>('photo-gpu-badge').textContent = hasWebGpuSupport()
+    ? '⚡ WebGPU Ready (Fastest Local AI)'
+    : '🧩 WebAssembly Ready (Universal Local AI)';
+
+  const renderLocalChecks = (c: LocalPhotoChecks) => {
+    const lightLabel =
+      c.brightnessStatus === 'good'
+        ? '✅ Good Lighting'
+        : c.brightnessStatus === 'dark'
+          ? '⚠️ Too Dark — Use Brighter Light'
+          : '⚠️ Overexposed / Glare';
+    const focusLabel =
+      c.sharpnessStatus === 'sharp' ? '✅ Sharp Focus' : '⚠️ Soft / Blurry — Retake Closer';
+
+    $<HTMLElement>('photo-local-checks').innerHTML = `
+      <strong>Stage 1 · Instant Photo Quality Check (0 MB · On-Device)</strong>
+      <div class="check-pills">
+        <span class="check-pill ${c.brightnessStatus === 'good' ? 'check-ok' : 'check-warn'}">${lightLabel}</span>
+        <span class="check-pill ${c.sharpnessStatus === 'sharp' ? 'check-ok' : 'check-warn'}">${focusLabel}</span>
+        <span class="check-pill check-ok">${c.width}×${c.height} px</span>
+      </div>
+      <p style="margin:0.35rem 0 0; font-size:0.84rem; color:var(--muted);">${c.cueSummary}</p>
+    `;
+  };
+
+  const renderAiScores = (scores: ZeroShotScore[]) => {
+    const backend = getActiveAiBackend();
+    $<HTMLElement>('photo-ai-results').innerHTML = `
+      <strong>Stage 2 · Private Local AI Results (${backend} · Xenova/clip-vit-base-patch32)</strong>
+      <div class="score-list">
+        ${scores
+          .map((s) => {
+            const pct = Math.round(s.score * 100);
+            return `
+              <div class="score-row">
+                <div class="score-head">
+                  <span>${s.label}</span>
+                  <strong>${pct}%</strong>
+                </div>
+                <div class="score-track"><div class="score-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  };
+
+  const loadPhotoUrl = (src: string) => {
+    const previewWrap = $<HTMLElement>('photo-preview-wrap');
+    const previewImg = $<HTMLImageElement>('photo-preview-img');
+    previewImg.crossOrigin = 'anonymous';
+    previewImg.onload = async () => {
+      previewWrap.hidden = false;
+      try {
+        const checks = await analyzePhotoLocally(previewImg, inspectMode);
+        currentPhotoDataUrl = checks.dataUrl;
+        renderLocalChecks(checks);
+        $<HTMLButtonElement>('btn-run-hf-ai').disabled = false;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Unable to analyze photo.';
+        $<HTMLElement>('photo-local-checks').innerHTML = `<strong>⚠️ Error:</strong> ${msg}`;
+      }
+    };
+    previewImg.src = src;
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-inspect-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      inspectMode = (btn.dataset.inspectMode as InspectMode) || 'wiring';
+      document.querySelectorAll<HTMLButtonElement>('[data-inspect-mode]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      const previewImg = $<HTMLImageElement>('photo-preview-img');
+      if (currentPhotoDataUrl && previewImg.naturalWidth > 0) {
+        void analyzePhotoLocally(previewImg, inspectMode).then((checks) => {
+          currentPhotoDataUrl = checks.dataUrl;
+          renderLocalChecks(checks);
+        });
+      }
+    });
+  });
+
+  $<HTMLInputElement>('photo-file-input').addEventListener('change', (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') loadPhotoUrl(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $<HTMLButtonElement>('btn-sample-photo').addEventListener('click', () => {
+    const sampleSrc =
+      inspectMode === 'wiring'
+        ? './images/biohub-step-by-step-guide.jpg'
+        : './images/biohub-5-pieces-overview.jpg';
+    loadPhotoUrl(sampleSrc);
+  });
+
+  $<HTMLButtonElement>('btn-run-hf-ai').addEventListener('click', async () => {
+    if (!currentPhotoDataUrl) return;
+    const btn = $<HTMLButtonElement>('btn-run-hf-ai');
+    const progWrap = $<HTMLElement>('photo-ai-progress-wrap');
+    const progStatus = $<HTMLElement>('photo-ai-status');
+    const progPct = $<HTMLElement>('photo-ai-pct');
+    const progBar = $<HTMLProgressElement>('photo-ai-bar');
+
+    btn.disabled = true;
+    progWrap.hidden = false;
+    progBar.value = 5;
+    progPct.textContent = '…';
+    progStatus.textContent = 'Starting Hugging Face Transformers.js…';
+
+    try {
+      const scores = await runLocalHuggingFaceVision(currentPhotoDataUrl, inspectMode, (ev) => {
+        const label = ev.file ? `${ev.status}: ${ev.file}` : ev.status;
+        progStatus.textContent = label;
+        if (typeof ev.progress === 'number') {
+          const pct = Math.min(100, Math.max(0, Math.round(ev.progress)));
+          progBar.value = pct;
+          progPct.textContent = `${pct}%`;
+        }
+      });
+      progBar.value = 100;
+      progPct.textContent = '100%';
+      progStatus.textContent = `Done (${getActiveAiBackend()} · 100% Private On-Device)`;
+      renderAiScores(scores);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Local AI failed to load.';
+      $<HTMLElement>('photo-ai-results').innerHTML = `
+        <strong>⚠️ Could not run local browser model</strong>
+        <p style="margin:0.35rem 0 0; font-size:0.84rem; color:var(--coral);">${msg}</p>
+        <p style="margin:0.35rem 0 0; font-size:0.82rem; color:var(--muted);">Tip: Your Stage 1 focus &amp; lighting check already ran cleanly—use the <strong>Copy Safety Check Prompt</strong> button above with Gemini or a local mechanic.</p>
+      `;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   // Theme toggle
   $<HTMLButtonElement>('btn-theme').addEventListener('click', () => {
     const root = document.documentElement;
@@ -330,4 +483,5 @@ renderPosterStudio();
 renderEcosystemGrid();
 bindEvents();
 void runSolarLookup('Nairobi');
+
 
