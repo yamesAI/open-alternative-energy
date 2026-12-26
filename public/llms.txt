@@ -4,6 +4,7 @@
 
 - Unified Hub Portal: https://open-alternative-energy.yamesai.workers.dev/
 - 11-SKU Kit Shop & Multi-Channel Pack (Test Mode Sandbox): https://open-alternative-energy.yamesai.workers.dev/shop
+- Alibaba Sourcing, Shenzhen Dropshipping & Bulk Build Protocol: https://open-alternative-energy.yamesai.workers.dev/sourcing
 - Unified Hub GitHub: https://github.com/yamesAI/open-alternative-energy
 
 ## Live Open-Source Kits (All 6 with Releases & Live Simulators)

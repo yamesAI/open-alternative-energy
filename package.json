@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --test src/i18n.test.ts src/storePreview.test.ts src/shopCatalog.test.ts"
+    "test": "node --experimental-strip-types --test src/i18n.test.ts src/storePreview.test.ts src/shopCatalog.test.ts src/sourcingData.test.ts"
   },
   "devDependencies": {
     "typescript": "^5.8.0",

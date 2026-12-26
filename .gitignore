@@ -7,3 +7,4 @@ youtube-dist/
 public/media/
 __pycache__/
 *.pyc
+qc-logs/
