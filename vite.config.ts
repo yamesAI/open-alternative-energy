@@ -11,6 +11,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         shop: resolve(__dirname, 'shop.html'),
         sourcing: resolve(__dirname, 'sourcing.html'),
+        deploy: resolve(__dirname, 'deploy.html'),
       },
     },
   },

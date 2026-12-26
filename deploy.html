@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Field Campaigns, Community Funding &amp; Train-the-Trainer Deployment | OpenSourceAlternativeEnergy</title>
+    <meta
+      name="description"
+      content="Identify high-need communities, launch transparent funding campaigns (GlobalGiving, Rotary Global Grants, UNDP GEF SGP), supply zero-lithium open-source kits at cost, and deploy Train-the-Trainer Field Representatives who leave local mastery behind."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://open-alternative-energy.yamesai.workers.dev/deploy" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Field Campaigns & Train-the-Trainer Deployment — OpenSourceAlternativeEnergy" />
+    <meta
+      property="og:description"
+      content="8 high-need pilot regions, open-book campaign budget calculator ($34–$63/household), 5-day Train-the-Trainer curriculum, and 90-day remote accompaniment protocol."
+    />
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="site-nav-inner">
+        <a href="./" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>OpenSourceAlternativeEnergy</span>
+          <span class="brand-tag">🌍 Field Campaigns</span>
+        </a>
+        <nav class="nav-links" aria-label="Deployment navigation">
+          <a href="./">← 6-Kit Hub</a>
+          <a href="./shop">🛒 Kit Shop</a>
+          <a href="./sourcing">🏭 Alibaba &amp; Bulk</a>
+          <a href="#pilots">8 Pilot Regions</a>
+          <a href="#budget-builder">Campaign Builder</a>
+          <a href="#curriculum">5-Day Curriculum</a>
+          <button type="button" id="btn-nominate-top" class="btn-mini">📍 Nominate Community</button>
+          <button type="button" id="btn-rep-top" class="btn-mini">🎒 Become Field Rep</button>
+          <button type="button" id="btn-theme" class="btn-mini">🌓 Theme</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container deploy-container">
+      <!-- Hero -->
+      <section class="deploy-hero" aria-label="Field Deployment Overview">
+        <div class="kicker">COMMUNITY-LED DEPLOYMENT · ZERO PARACHUTE AID · 100% OPEN-BOOK BUDGETS</div>
+        <h1>Find Communities Who Need Kits, Fund Full Deployments, &amp; Send Field Reps to Teach Local Mastery.</h1>
+        <p class="hero-lead">
+          We never drop hardware and walk away. Every funded campaign pairs <strong>at-cost zero-lithium open-source kits</strong> with
+          <strong>local hardware store purchases (42–48% spent inside the local economy!)</strong>, a <strong>paid local co-trainer</strong>,
+          a hands-on <strong>5-day Train-the-Trainer Field Representative workshop</strong>, a village spare-parts &amp; Coliform water-lab bank,
+          and <strong>90 days of WhatsApp/Signal accompaniment</strong>.
+        </p>
+        <div class="trust-pills">
+          <span class="trust-pill">🌍 8 Priority High-Need Corridors ($6.6K–$15K Pilots)</span>
+          <span class="trust-pill">🤝 42–48% Local Economy Spend (Shopkeeper Cards)</span>
+          <span class="trust-pill">🎓 5-Day Train-the-Trainer Certification</span>
+          <span class="trust-pill">🏛️ GlobalGiving · Rotary $30K+ VTT · UNDP GEF SGP</span>
+        </div>
+        <div class="hero-cta-row">
+          <a href="#pilots" class="btn btn-primary">🌍 Explore 8 Priority Pilot Campaigns ↓</a>
+          <button type="button" id="btn-nominate-hero" class="btn">📍 Nominate a Community / Co-op</button>
+          <button type="button" id="btn-rep-hero" class="btn">🎒 Apply as Field Rep / Local Trainer</button>
+          <a href="https://github.com/yamesAI/open-alternative-energy/blob/main/campaign-exports/crowdfunding_and_grant_templates.md" target="_blank" rel="noopener" class="btn">📄 Grant &amp; Crowdfunding Templates ↗</a>
+        </div>
+      </section>
+
+      <!-- Section 1: 8 Priority High-Need Pilot Regions -->
+      <section id="pilots" class="panel" aria-labelledby="pilots-heading">
+        <div class="section-head">
+          <div>
+            <div class="kicker">EVIDENCE-BACKED DEMAND CORRIDORS · READY TO LAUNCH CAMPAIGNS</div>
+            <h2 id="pilots-heading">🌍 8 Priority Pilot Regions &amp; Ready-to-Fund Campaigns</h2>
+            <p>
+              Each pilot matches verified regional gaps (post-harvest crop mold, nursery seedling mortality, rainwater pathogens, off-grid food spoilage) to our kits at landed bulk cost — plus paid local co-trainers and a village spare-parts bank. Click <strong>Load Into Builder</strong> to customize any campaign.
+            </p>
+          </div>
+        </div>
+
+        <div class="shop-tabs" role="tablist" aria-label="Filter pilot regions by primary need">
+          <button type="button" role="tab" class="tab-btn" data-focus="all" aria-selected="true" tabindex="0">All 8 Regions</button>
+          <button type="button" role="tab" class="tab-btn" data-focus="food_drying" aria-selected="false" tabindex="-1">☀️ Post-Harvest &amp; Drying (3)</button>
+          <button type="button" role="tab" class="tab-btn" data-focus="agroforestry_soil" aria-selected="false" tabindex="-1">🌳 Agroforestry &amp; Soil (3)</button>
+          <button type="button" role="tab" class="tab-btn" data-focus="water_resilience" aria-selected="false" tabindex="-1">💧 Clean Water &amp; Resilience (2)</button>
+        </div>
+
+        <div id="pilots-grid" class="pilots-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- Section 2: Interactive Village Campaign & Field Rep Budget Builder -->
+      <section id="budget-builder" class="panel" aria-labelledby="builder-heading">
+        <div class="section-head">
+          <div>
+            <div class="kicker">OPEN-BOOK CAMPAIGN DESIGNER · ZERO HIDDEN OVERHEAD</div>
+            <h2 id="builder-heading">📊 Interactive Village Campaign &amp; Field Rep Budget Builder</h2>
+            <p>
+              Build a custom crowdfunding page, Rotary Global Grant, or UNDP GEF Small Grants budget for any village or co-op. Kits are priced at landed bulk cost (zero commercial markup) and every dollar is shown line by line.
+            </p>
+          </div>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-controls">
+            <label class="calc-field">
+              <span>Target Community / Campaign Name</span>
+              <input type="text" id="b-name" value="Oaxaca & Chiapas Smallholder Coffee & Cacao Belt" />
+            </label>
+
+            <div class="builder-two-col">
+              <label class="calc-field">
+                <span>Field Representative Model</span>
+                <select id="b-rep-model">
+                  <option value="local_ambassador">🌱 Paid Local Ambassador (Lowest Travel, Regional Lead)</option>
+                  <option value="visiting_rep_plus_local" selected>🤝 Visiting Field Rep + Paid Local Co-Trainer</option>
+                  <option value="rotary_vtt_team">🏛️ Rotary Vocational Training Team (2 Reps + 2 Local Co-Leads)</option>
+                </select>
+              </label>
+
+              <label class="calc-field">
+                <span>Days On-Site: <strong id="b-days-val">7 days</strong></span>
+                <input type="range" id="b-days" min="5" max="14" step="1" value="7" />
+              </label>
+            </div>
+
+            <div class="builder-two-col">
+              <label class="calc-field">
+                <span>Target Households Reached</span>
+                <input type="number" id="b-households" min="10" max="5000" step="10" value="120" />
+              </label>
+
+              <label class="checkbox-field">
+                <input type="checkbox" id="b-local-solar" checked />
+                <span>Include Local 12 V Solar + Battery + Lumber Stipend (spent at local shops via Shopkeeper Cards)</span>
+              </label>
+            </div>
+
+            <div class="kit-alloc-box">
+              <div class="kit-alloc-head">
+                <strong>Kit Package Quantities (At Landed Bulk Cost)</strong>
+                <span style="font-size:0.76rem; color:var(--muted);">Set 0 to omit a SKU</span>
+              </div>
+              <div id="kit-alloc-inputs" class="kit-alloc-inputs"></div>
+            </div>
+          </div>
+
+          <div class="builder-summary-col">
+            <div id="builder-output" class="builder-output" aria-live="polite"></div>
+            <div class="builder-actions">
+              <button type="button" id="btn-copy-campaign" class="btn btn-primary" style="width:100%;">
+                📋 Copy Complete Crowdfunding &amp; Grant Budget Pitch
+              </button>
+              <a href="https://github.com/yamesAI/open-alternative-energy/blob/main/campaign-exports/pilot_campaigns_budget.csv" target="_blank" rel="noopener" class="btn" style="width:100%; text-align:center;">
+                📥 Download 8-Region Pilot Budgets CSV ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: 5-Day Train-the-Trainer Curriculum + 90-Day Accompaniment -->
+      <section id="curriculum" class="panel" aria-labelledby="curr-heading">
+        <div class="section-head">
+          <div>
+            <div class="kicker">HOW FIELD REPRESENTATIVES IMPLEMENT, TEACH &amp; LEAVE LOCAL MASTERY BEHIND</div>
+            <h2 id="curr-heading">🎓 The 5-Day On-Site Build &amp; Train-the-Trainer Protocol (+ 90-Day Support)</h2>
+            <p>
+              Our field representatives never act as sole installers. Every deployment follows a 6-phase rhythm co-led with a paid local technician so the community owns every screw, wire, spare fuse, and firmware binary on Day 5.
+            </p>
+          </div>
+        </div>
+
+        <ol class="sop-grid">
+          <li class="sop-card">
+            <div class="sop-num">PRE-TRIP · WEEKS −6 TO −1</div>
+            <h3>Community Pull, MOU &amp; Zero-Lithium Dispatch</h3>
+            <p>Sign Community Partner MOU, hold co-design video/WhatsApp call, ship zero-lithium controller kits via DDP (or checked luggage), and identify local hardware shops &amp; water-testing lab before anyone boards a flight.</p>
+          </li>
+          <li class="sop-card">
+            <div class="sop-num">DAY 1 · MARKET WALK &amp; SAFETY</div>
+            <h3>Local Shopkeeper Card Sourcing &amp; Zero-Shock Briefing</h3>
+            <p>Walk local hardware markets together using EN/ES/FR Shopkeeper Cards to buy 12 V solar panels, sealed LiFePO4 batteries, timber &amp; PVC. Run our 30-minute Fuse-First &amp; Polarity safety workshop.</p>
+          </li>
+          <li class="sop-card">
+            <div class="sop-num">DAY 2 · HANDS-ON BENCH BUILD</div>
+            <h3>1-Click Firmware Flash, Wiring &amp; Phone-Photo AI Check</h3>
+            <p>Local participants wire MOSFET boards, <code>1N5408</code> flyback diodes, and sensors using laminated 16:9 posters, flash ESP32/Pico 2 boards offline via laptop/USB, and run the 30-second phone-photo check before power-on.</p>
+          </li>
+          <li class="sop-card">
+            <div class="sop-num">DAY 3 · FIELD INSTALLATION</div>
+            <h3>Live Install, Calibration &amp; 48h Coliform Water Test</h3>
+            <p>Mount solar dryers, nursery VPD mist lines, biochar probes, or rainwater UV-C units on-site. For Kit 05 rainwater units, start mandatory 48-hour Coliform/E. coli presence-absence vials before anyone drinks.</p>
+          </li>
+          <li class="sop-card">
+            <div class="sop-num">DAY 4 · TRAIN-THE-TRAINER</div>
+            <h3>Local Champions Lead Build #2 &amp; Fault Drills</h3>
+            <p>Roles reverse: the visiting rep steps back while local technicians lead assembly of the next unit, diagnose simulated faults (blown 10 A fuse, unplugged SHT40, dirty 120-mesh strainer), and earn Local Trainer sign-off.</p>
+          </li>
+          <li class="sop-card">
+            <div class="sop-num">DAY 5 + DAYS 30 / 60 / 90</div>
+            <h3>Spare-Parts Bank Handover &amp; 90-Day WhatsApp Mentorship</h3>
+            <p>Hand over the village Spare-Parts Box (extra fuses, MOSFETs, probes, offline USB repo + laminated posters), review Coliform lab results, and run scheduled 30/60/90-day check-ins + honest open impact reports.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Section 4: Verified 2026 Funding & Grant Pathways -->
+      <section id="funding-channels" class="panel" aria-labelledby="fund-heading">
+        <div class="section-head">
+          <div>
+            <div class="kicker">PROVEN FUNDING ENGINES FOR COMMUNITY HARDWARE DEPLOYMENTS</div>
+            <h2 id="fund-heading">💸 4 Funding Tracks to Finance Campaigns &amp; Field Reps</h2>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="channel-table">
+            <thead>
+              <tr>
+                <th>Funding Channel</th>
+                <th>Typical Award</th>
+                <th>Who Applies</th>
+                <th>Why It Fits OSAE Field Campaigns</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. GlobalGiving Accelerator</strong></td>
+                <td><strong>$5,000–$20,000+</strong> (graduate at $5K from 40 donors)</td>
+                <td>Our 501(c)(3) NGO or vetted local nonprofit partner</td>
+                <td>Unlocks permanent global donor platform + GivingTuesday matching pools ($500K incentive funds in 2026); ideal for single-village pilots ($6.6K–$15K).</td>
+              </tr>
+              <tr>
+                <td><strong>2. Rotary Global Grants + VTT</strong></td>
+                <td><strong>$30,000–$100,000+</strong> (80% World Fund match on DDF)</td>
+                <td>Qualified In-Country Host Rotary Club + International Rotary Club</td>
+                <td>Explicitly funds both hardware AND <strong>Vocational Training Teams (VTTs)</strong> — directly financing our Field Reps to travel and train local technicians!</td>
+              </tr>
+              <tr>
+                <td><strong>3. UNDP GEF Small Grants (GEF-8)</strong></td>
+                <td><strong>$25,000–$50,000</strong> regular (up to $75K; $300K CSO Challenge)</td>
+                <td>Registered Local CBO / Community Co-op (in-country UNDP office)</td>
+                <td>Direct grants to local community groups for sustainable agriculture, biodiversity &amp; low-carbon energy; OSAE serves as technical &amp; training partner.</td>
+              </tr>
+              <tr>
+                <td><strong>4. 100% PBC Store Net Proceeds</strong></td>
+                <td>Ongoing evergreen self-funding ($30–$190/kit sold)</td>
+                <td>Ring-fenced OSAE PBC → 501(c)(3) NGO quarterly grant</td>
+                <td>Every commercial kit sold on <a href="./shop"><code>/shop</code></a>, Tindie, Lectronz, and Etsy funds free village spare-parts banks, Coliform test vials, and local ambassador stipends.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="channel-cta-row">
+          <a href="https://github.com/yamesAI/open-alternative-energy/blob/main/docs/FIELD-CAMPAIGNS-DEPLOYMENT-PLAYBOOK.md" target="_blank" rel="noopener" class="btn btn-primary">📘 Open Full Field Deployment Playbook ↗</a>
+          <a href="https://github.com/yamesAI/open-alternative-energy/tree/main/campaign-exports" target="_blank" rel="noopener" class="btn">📂 Download Grant &amp; Budget Exports ↗</a>
+          <a href="./shop" class="btn">🛒 Fund Kits via /shop</a>
+        </div>
+      </section>
+
+      <div class="safety-banner" role="note">
+        ⚠️ <strong>Community Ethics &amp; Safety Standard:</strong> Deployments occur strictly by local invitation and co-ownership (zero uninvited parachute aid). All hardware kits remain uncertified open-source MIT designs; Field Representatives must enforce fuse-first 12 V DC wiring, phone-photo verification, mandatory Coliform/E. coli testing before potable use of Kit 05 rainwater, outdoor-only Kon-Tiki biochar operation, and non-contact-only fence monitoring. All projected household/SDG figures are <code>modeled_estimate</code> (<code>verified: false</code>) until locally audited.
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>MIT License · OpenSourceAlternativeEnergy Field Campaigns &amp; Train-the-Trainer Portal</span>
+      <span>
+        <a href="./">6-Kit Hub</a> ·
+        <a href="./shop">11-Kit Shop</a> ·
+        <a href="./sourcing">Alibaba &amp; Bulk</a> ·
+        <a href="https://github.com/yamesAI/open-alternative-energy" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </span>
+    </footer>
+
+    <!-- Native Dialog 1: Nominate a High-Need Community / Co-op -->
+    <dialog id="nominate-dialog" class="po-dialog" closedby="any" aria-labelledby="nom-title">
+      <div class="dialog-head">
+        <div>
+          <h3 id="nom-title">📍 Nominate a Community, Co-op, or School</h3>
+          <p class="po-sub">Generate a structured Community Needs Assessment brief ready to email or submit as a GitHub Campaign Proposal.</p>
+        </div>
+        <form method="dialog" style="margin:0;">
+          <button type="submit" class="btn-mini" aria-label="Close dialog">✕ Close</button>
+        </form>
+      </div>
+      <div class="po-body">
+        <div class="po-fields">
+          <label>Community / Co-op / School Name<input type="text" id="nom-org" placeholder="e.g., Cooperativa Café Sierra Norte" /></label>
+          <label>Country &amp; Nearest Town<input type="text" id="nom-loc" placeholder="e.g., Oaxaca, Mexico" /></label>
+          <label>Primary Language(s)<input type="text" id="nom-lang" placeholder="e.g., Spanish / Zapotec" /></label>
+          <label>Households / Farmers Served<input type="number" id="nom-hh" value="80" min="5" /></label>
+          <label>Local Contact &amp; WhatsApp/Email<input type="text" id="nom-contact" placeholder="e.g., Elena Cruz — elena@example.org" /></label>
+          <label>Top Needed Kits<input type="text" id="nom-kits" placeholder="e.g., 6x Solar Dryer (M1), 4x Rainwater UV-C (Kit 05)" /></label>
+        </div>
+        <label class="po-preview-label">
+          Generated Community Intake Brief (Copy or Submit to GitHub)
+          <textarea id="nom-preview" rows="10" readonly></textarea>
+        </label>
+        <div class="po-actions">
+          <button type="button" id="btn-copy-nom" class="btn btn-primary">📋 Copy Nomination Brief</button>
+          <a id="btn-gh-nom" href="https://github.com/yamesAI/open-alternative-energy/issues/new" target="_blank" rel="noopener" class="btn">🐙 Open as GitHub Campaign Issue ↗</a>
+          <span id="nom-status" class="po-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Native Dialog 2: Apply as Field Representative / Local Trainer -->
+    <dialog id="rep-dialog" class="po-dialog" closedby="any" aria-labelledby="rep-title">
+      <div class="dialog-head">
+        <div>
+          <h3 id="rep-title">🎒 Apply as Field Representative or Paid Local Co-Trainer</h3>
+          <p class="po-sub">We prioritize bilingual builders, mechanics, agroecologists &amp; local community technicians committed to leaving local mastery behind.</p>
+        </div>
+        <form method="dialog" style="margin:0;">
+          <button type="submit" class="btn-mini" aria-label="Close dialog">✕ Close</button>
+        </form>
+      </div>
+      <div class="po-body">
+        <div class="po-fields">
+          <label>Full Name<input type="text" id="rep-name" placeholder="e.g., Samuel Ochieng" /></label>
+          <label>Base Country / Region<input type="text" id="rep-loc" placeholder="e.g., Nakuru, Kenya" /></label>
+          <label>Languages Spoken<input type="text" id="rep-lang" placeholder="e.g., English, Swahili" /></label>
+          <label>Role Preference
+            <select id="rep-role">
+              <option value="Paid Local Ambassador / Co-Trainer">Paid Local Ambassador / Co-Trainer</option>
+              <option value="Visiting Technical Field Representative">Visiting Technical Field Representative</option>
+              <option value="Remote 90-Day WhatsApp/Signal Mentor">Remote 90-Day WhatsApp/Signal Mentor</option>
+            </select>
+          </label>
+          <label>Hands-On Skills (Solar 12V, ESP32, Plumbing, Farming)<input type="text" id="rep-skills" placeholder="e.g., 12V off-grid solar, drip irrigation, ESP32 flashing" /></label>
+          <label>Contact Email / GitHub<input type="text" id="rep-contact" placeholder="e.g., samuel@example.org" /></label>
+        </div>
+        <label class="po-preview-label">
+          Generated Field Representative Profile &amp; Ethics Pledge
+          <textarea id="rep-preview" rows="10" readonly></textarea>
+        </label>
+        <div class="po-actions">
+          <button type="button" id="btn-copy-rep" class="btn btn-primary">📋 Copy Field Rep Application</button>
+          <a id="btn-gh-rep" href="https://github.com/yamesAI/open-alternative-energy/issues/new" target="_blank" rel="noopener" class="btn">🐙 Submit via GitHub Roster Issue ↗</a>
+          <span id="rep-status" class="po-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/src/deploy.ts"></script>
+  </body>
+</html>
