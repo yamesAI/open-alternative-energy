@@ -38,3 +38,11 @@ test('calculateBulkRun scales unit cost down and yields positive NGO proceeds ac
     assert.equal(Number((air100.deposit50Usd + air100.balancePreShip50Usd).toFixed(2)), air100.totalRevenueUsd);
   }
 });
+
+test('bulk_sea_us3pl beats single-parcel shenzhen_3pl_dropship under 25% US tariff', () => {
+  const drop25 = calculateBulkRun('OSAE-AGRO-M1', 100, 'shenzhen_3pl_dropship', 25);
+  const us3pl25 = calculateBulkRun('OSAE-AGRO-M1', 100, 'bulk_sea_us3pl', 25);
+  assert.ok(us3pl25.unitTariffUsd < drop25.unitTariffUsd);
+  assert.ok(us3pl25.unitLandedCostUsd < drop25.unitLandedCostUsd);
+  assert.ok(us3pl25.unitNetToNgoUsd > drop25.unitNetToNgoUsd);
+});

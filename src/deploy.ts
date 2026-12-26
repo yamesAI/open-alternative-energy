@@ -12,11 +12,54 @@ import {
   type NeedFocus,
   type PilotRegion,
 } from './deployData.ts';
+import stripeData from './stripeLinks.json';
+
+type Lang = 'en' | 'es' | 'fr';
+
+const DEPLOY_I18N: Record<Lang, Record<string, string>> = {
+  en: {
+    'nav.pilots': '8 Pilots',
+    'nav.builder': 'Budget Builder',
+    'btn.nominate': '📍 Nominate',
+    'btn.rep': '🎒 Field Rep',
+    'hero.title': 'Find Communities Who Need Kits, Fund Full Deployments, & Send Field Reps to Teach Local Mastery.',
+    'hero.lead':
+      'We never drop hardware and walk away. Every funded campaign pairs at-cost zero-lithium open-source kits with local hardware purchases (42–48% local spend), a paid local co-trainer, a 5-day Train-the-Trainer workshop, a village spare-parts bank, and 90-day WhatsApp/Signal accompaniment.',
+  },
+  es: {
+    'nav.pilots': '8 Pilotos',
+    'nav.builder': 'Presupuesto',
+    'btn.nominate': '📍 Postular',
+    'btn.rep': '🎒 Técnico',
+    'hero.title': 'Conectamos Comunidades Con Kits Abiertos, Financiamos Campañas y Enviamos Capacitadores.',
+    'hero.lead':
+      'Nunca dejamos equipo sin capacitación. Cada campaña combina kits sin litio al costo, compras en ferreterías locales (42–48% gasto local), co-capacitador local pagado, taller de 5 días para formar formadores y 90 días de apoyo por WhatsApp.',
+  },
+  fr: {
+    'nav.pilots': '8 Pilotes',
+    'nav.builder': 'Budget',
+    'btn.nominate': '📍 Proposer',
+    'btn.rep': '🎒 Formateur',
+    'hero.title': 'Trouver Les Communautés, Financer Les Kits & Former Des Techniciens Locaux Sur Le Terrain.',
+    'hero.lead':
+      'Jamais d’aide parachutée. Chaque campagne combine kits sans lithium à prix coûtant, achats locaux (42–48 % dans l’économie locale), co-formateur local rémunéré, atelier pratique de 5 jours et suivi WhatsApp/Signal de 90 jours.',
+  },
+};
+
+interface SponsorLinkRec {
+  productId: string;
+  paymentLinkUrl: string;
+  amountUsd: number;
+}
+
+const SPONSOR_LINKS: Record<string, SponsorLinkRec> =
+  ((stripeData as unknown as { sponsorLinks?: Record<string, SponsorLinkRec> }).sponsorLinks) || {};
+const STRIPE_MODE: string = stripeData.mode || 'test';
 
 let activeFocus: 'all' | NeedFocus = 'all';
+let currentLang: Lang = 'en';
 const customKits = new Map<string, number>();
 
-// Initialize custom builder from Pilot #1 (Oaxaca & Chiapas)
 for (const k of PILOT_REGIONS[0].matchedKits) {
   customKits.set(k.sku, k.qty);
 }
@@ -38,6 +81,76 @@ function showToast(message: string): void {
   window.setTimeout(() => {
     el.hidden = true;
   }, 2700);
+}
+
+function applyLang(lang: Lang): void {
+  currentLang = lang;
+  window.localStorage.setItem('osae_lang', lang);
+  document.documentElement.lang = lang;
+  const dict = DEPLOY_I18N[lang];
+  document.querySelectorAll<HTMLElement>('[data-dep-i18n]').forEach((el) => {
+    const k = el.dataset.depI18n!;
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-dep-lang]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.depLang === lang));
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-keep-lang]').forEach((a) => {
+    const base = a.getAttribute('href')?.split('?')[0] || './';
+    a.setAttribute('href', lang === 'en' ? base : `${base}?lang=${lang}`);
+  });
+}
+
+function renderSponsorTiers(): void {
+  const grid = document.getElementById('sponsor-grid');
+  if (!grid) return;
+
+  const tiers = [
+    {
+      code: 'SPONSOR-35',
+      amount: 35,
+      title: '1 Rural Open-Source Brain + Shopkeeper Deck',
+      desc: 'Funds 1 pre-flashed ESP32/Pico 2 controller + waterproof EN/ES/FR Shopkeeper Cards for a village trainee.',
+    },
+    {
+      code: 'SPONSOR-145',
+      amount: 145,
+      title: '1 Local 12 V Solar Panel + LiFePO4 Battery',
+      desc: 'Spent directly at a neighborhood solar shop near the pilot village (zero overseas battery hazmat).',
+    },
+    {
+      code: 'SPONSOR-250',
+      amount: 250,
+      title: '1 Village Spare-Parts & Coliform Water-Lab Bank',
+      desc: 'Leaves extra fuses, MOSFETs, SHT40 probes & Coliform/E. coli vials with local technicians for years of repairs.',
+    },
+    {
+      code: 'SPONSOR-1200',
+      amount: 1200,
+      title: '1 Complete Solar Crop/Seed Dryer Station',
+      desc: 'Funds full hardware, local timber/solar, and local co-trainer workshop serving 10–15 smallholder families.',
+    },
+  ];
+
+  grid.innerHTML = tiers
+    .map((t) => {
+      const link = SPONSOR_LINKS[t.code]?.paymentLinkUrl;
+      const btnLabel =
+        STRIPE_MODE === 'live' ? `💚 Sponsor $${t.amount.toLocaleString()} ↗` : `🧪 Test Sponsor $${t.amount.toLocaleString()} ↗`;
+      return `
+        <article class="sponsor-card">
+          <div class="sponsor-amount">$${t.amount.toLocaleString()}</div>
+          <h3>${escapeHtml(t.title)}</h3>
+          <p>${escapeHtml(t.desc)}</p>
+          ${
+            link
+              ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener" class="btn btn-primary" style="text-align:center;">${btnLabel}</a>`
+              : `<button type="button" class="btn btn-primary" disabled>Pending Sandbox Sync</button>`
+          }
+        </article>
+      `;
+    })
+    .join('');
 }
 
 function getPilotBudget(r: PilotRegion) {
@@ -72,9 +185,16 @@ function buildCampaignPitchText(
       return `  - ${k.qty}x [${k.sku}] ${obj ? obj.name : k.sku}`;
     });
 
+  const headerNote =
+    currentLang === 'es'
+      ? 'OPENSOURCEALTERNATIVEENERGY — PROPUESTA DE CAMPAÑA COMUNITARIA (PRESUPUESTO ABIERTO)'
+      : currentLang === 'fr'
+      ? 'OPENSOURCEALTERNATIVEENERGY — DOSSIER DE CAMPAGNE COMMUNAUTAIRE (BUDGET OUVERT)'
+      : 'OPENSOURCEALTERNATIVEENERGY — COMMUNITY DEPLOYMENT CAMPAIGN BRIEF';
+
   return [
     '========================================================================',
-    `OPENSOURCEALTERNATIVEENERGY — COMMUNITY DEPLOYMENT CAMPAIGN BRIEF`,
+    headerNote,
     '========================================================================',
     `Campaign Target Region: ${title}`,
     `Households Served:      ~${b.householdsTarget} smallholder / community households`,
@@ -170,7 +290,7 @@ function renderPilots(): void {
         await navigator.clipboard.writeText(text);
         showToast(`Copied campaign pitch & open budget for ${r.corridor}!`);
       } catch {
-        showToast('Clipboard blocked — see campaign-exports/crowdfunding_and_grant_templates.md');
+        showToast('Clipboard blocked — download Grant & MOU templates');
       }
     });
   });
@@ -191,6 +311,32 @@ function loadPilotIntoBuilder(r: PilotRegion): void {
   for (const k of r.matchedKits) customKits.set(k.sku, k.qty);
   renderKitInputs();
   renderBuilderOutput();
+}
+
+function loadRotary30kPreset(): void {
+  const nameInput = document.getElementById('b-name') as HTMLInputElement | null;
+  const repSelect = document.getElementById('b-rep-model') as HTMLSelectElement | null;
+  const daysInput = document.getElementById('b-days') as HTMLInputElement | null;
+  const hhInput = document.getElementById('b-households') as HTMLInputElement | null;
+  const localSolar = document.getElementById('b-local-solar') as HTMLInputElement | null;
+
+  if (nameInput) nameInput.value = 'Rotary Global Grant 2-County Program — Kenya WASH, Solar Cold Chain & Agroforestry (VTT)';
+  if (repSelect) repSelect.value = 'rotary_vtt_team';
+  if (daysInput) daysInput.value = '12';
+  if (hhInput) hhInput.value = '600';
+  if (localSolar) localSolar.checked = true;
+
+  customKits.clear();
+  customKits.set('OSAE-WATER-05', 16);
+  customKits.set('OSAE-COLDROOM-02', 12);
+  customKits.set('OSAE-AGRO-M1', 16);
+  customKits.set('OSAE-AGRO-M2', 12);
+  customKits.set('OSAE-COOP-6IN1', 6);
+  customKits.set('OSAE-POSTERS-14', 24);
+
+  renderKitInputs();
+  renderBuilderOutput();
+  showToast('Loaded Rotary Global Grant $30K+ 2-County Preset (with VTT Team)!');
 }
 
 function renderKitInputs(): void {
@@ -245,9 +391,11 @@ function renderBuilderOutput(): void {
     includeLocalSolarMaterials: st.includeLocalSolarMaterials,
   });
 
+  const rotaryReady = b.totalCampaignTargetUsd >= 30000;
+
   out.innerHTML = `
     <div class="builder-total-banner">
-      <div class="kpi-label">OPEN-BOOK CAMPAIGN FUNDING TARGET</div>
+      <div class="kpi-label">OPEN-BOOK CAMPAIGN FUNDING TARGET ${rotaryReady ? '· ✅ ROTARY $30K+ ELIGIBLE' : ''}</div>
       <div class="builder-total-big">$${b.totalCampaignTargetUsd.toLocaleString()} USD</div>
       <div style="font-size:0.82rem; color:var(--muted); margin-top:0.2rem;">
         <strong>$${b.costPerHouseholdUsd.toFixed(2)}</strong> per household (${b.householdsTarget} HH) ·
@@ -281,16 +429,16 @@ function setupDialogs(): void {
     const loc = (document.getElementById('nom-loc') as HTMLInputElement | null)?.value.trim() || '[Town / Region / Country]';
     const lang = (document.getElementById('nom-lang') as HTMLInputElement | null)?.value.trim() || '[Languages]';
     const hh = (document.getElementById('nom-hh') as HTMLInputElement | null)?.value.trim() || '80';
-    const contact = (document.getElementById('nom-contact') as HTMLInputElement | null)?.value.trim() || '[Contact]';
+    const contact = (document.getElementById('nom-contact') as HTMLInputElement | null)?.value.trim() || '[Private Contact]';
     const kits = (document.getElementById('nom-kits') as HTMLInputElement | null)?.value.trim() || '[Needed Kits]';
 
-    const body = [
+    const privateBody = [
       '### Community Deployment Nomination (OpenSourceAlternativeEnergy)',
       `- **Community / Co-op:** ${org}`,
       `- **Location:** ${loc}`,
       `- **Primary Language(s):** ${lang}`,
       `- **Households / Farmers Served:** ${hh}`,
-      `- **Local Contact:** ${contact}`,
+      `- **Private Contact:** ${contact}`,
       `- **Requested Kits:** ${kits}`,
       '',
       '**Community Pull & Co-Design Checklist:**',
@@ -299,15 +447,28 @@ function setupDialogs(): void {
       '- [ ] 1–2 local co-trainers nominated (paid stipend from campaign budget)',
     ].join('\n');
 
+    // Public-safe GitHub issue version ALWAYS redacts personal contact PII
+    const publicSafeBody = privateBody.replace(
+      `- **Private Contact:** ${contact}`,
+      '- **Private Contact:** [REDACTED FOR PRIVACY — shared privately via email/WhatsApp]'
+    );
+
     const ta = document.getElementById('nom-preview') as HTMLTextAreaElement | null;
-    if (ta) ta.value = body;
+    if (ta) ta.value = privateBody;
+
+    const mailto = document.getElementById('btn-mailto-nom') as HTMLAnchorElement | null;
+    if (mailto) {
+      mailto.href = `mailto:deploy@opensourcealternativeenergy.org?subject=${encodeURIComponent(
+        `[Community Campaign Nomination] ${org} (${loc})`
+      )}&body=${encodeURIComponent(privateBody)}`;
+    }
     const ghLink = document.getElementById('btn-gh-nom') as HTMLAnchorElement | null;
     if (ghLink) {
       ghLink.href = `https://github.com/yamesAI/open-alternative-energy/issues/new?title=${encodeURIComponent(
         `[Community Campaign] ${org} (${loc})`
-      )}&body=${encodeURIComponent(body)}`;
+      )}&body=${encodeURIComponent(publicSafeBody)}`;
     }
-    return body;
+    return privateBody;
   }
 
   function updateRepPreview(): string {
@@ -316,29 +477,31 @@ function setupDialogs(): void {
     const lang = (document.getElementById('rep-lang') as HTMLInputElement | null)?.value.trim() || '[Languages]';
     const role = (document.getElementById('rep-role') as HTMLSelectElement | null)?.value || 'Paid Local Ambassador / Co-Trainer';
     const skills = (document.getElementById('rep-skills') as HTMLInputElement | null)?.value.trim() || '[Hands-on skills]';
-    const contact = (document.getElementById('rep-contact') as HTMLInputElement | null)?.value.trim() || '[Email / GitHub]';
+    const contact = (document.getElementById('rep-contact') as HTMLInputElement | null)?.value.trim() || '[Private Email / WhatsApp]';
 
     const body = [
-      '### Field Representative / Local Trainer Application',
+      '### Private Field Representative / Local Co-Trainer Application',
       `- **Name:** ${name}`,
       `- **Base Region:** ${loc}`,
       `- **Languages:** ${lang}`,
       `- **Role:** ${role}`,
       `- **Hands-On Skills:** ${skills}`,
-      `- **Contact:** ${contact}`,
+      `- **Private Contact:** ${contact} (kept private — never posted publicly)`,
       '',
-      '**Field Ethics & Safety Pledge:**',
-      '- [ ] I commit to Train-the-Trainer pedagogy (leaving local repair mastery behind, never creating dependency).',
-      '- [ ] I enforce all SAFETY.md gates (10 A fuse-first, phone-photo check, mandatory Coliform test on Kit 05, outdoor-only biochar, non-contact fence monitoring).',
-      '- [ ] I commit to 30/60/90-day post-deployment remote support and honest impact logging.',
+      '**Bench Qualification & Field Ethics Pledge:**',
+      '- [ ] Ready to complete 1 dry-run bench build + phone-photo wiring check before field deployment.',
+      '- [ ] Commit to Train-the-Trainer pedagogy (leaving local repair mastery behind, never creating dependency).',
+      '- [ ] Enforce all SAFETY.md gates (10 A fuse-first, mandatory Coliform test on Kit 05, outdoor-only biochar, non-contact fence monitoring).',
+      '- [ ] Commit to 30/60/90-day WhatsApp/Signal remote support and honest open reporting.',
     ].join('\n');
 
     const ta = document.getElementById('rep-preview') as HTMLTextAreaElement | null;
     if (ta) ta.value = body;
-    const ghLink = document.getElementById('btn-gh-rep') as HTMLAnchorElement | null;
-    if (ghLink) {
-      ghLink.href = `https://github.com/yamesAI/open-alternative-energy/issues/new?title=${encodeURIComponent(
-        `[Field Rep Roster] ${name} — ${loc} (${role})`
+
+    const mailto = document.getElementById('btn-mailto-rep') as HTMLAnchorElement | null;
+    if (mailto) {
+      mailto.href = `mailto:reps@opensourcealternativeenergy.org?subject=${encodeURIComponent(
+        `[Field Rep Application] ${name} — ${loc} (${role})`
       )}&body=${encodeURIComponent(body)}`;
     }
     return body;
@@ -360,15 +523,16 @@ function setupDialogs(): void {
   ['nom-org', 'nom-loc', 'nom-lang', 'nom-hh', 'nom-contact', 'nom-kits'].forEach((id) =>
     document.getElementById(id)?.addEventListener('input', updateNomPreview)
   );
-  ['rep-name', 'rep-loc', 'rep-lang', 'rep-role', 'rep-skills', 'rep-contact'].forEach((id) =>
-    document.getElementById(id)?.addEventListener('input', updateRepPreview)
-  );
+  ['rep-name', 'rep-loc', 'rep-lang', 'rep-role', 'rep-skills', 'rep-contact'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', updateRepPreview);
+    document.getElementById(id)?.addEventListener('change', updateRepPreview);
+  });
 
   document.getElementById('btn-copy-nom')?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(updateNomPreview());
       const st = document.getElementById('nom-status');
-      if (st) st.textContent = '✅ Copied brief!';
+      if (st) st.textContent = '✅ Copied private brief!';
     } catch {
       showToast('Select & copy from the box above.');
     }
@@ -378,7 +542,7 @@ function setupDialogs(): void {
     try {
       await navigator.clipboard.writeText(updateRepPreview());
       const st = document.getElementById('rep-status');
-      if (st) st.textContent = '✅ Copied application!';
+      if (st) st.textContent = '✅ Copied private application!';
     } catch {
       showToast('Select & copy from the box above.');
     }
@@ -401,6 +565,18 @@ function setupTheme(): void {
 function init(): void {
   setupTheme();
   setupDialogs();
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('sponsor') === 'thanks') {
+    const banner = document.getElementById('sponsor-thanks-banner');
+    if (banner) banner.hidden = false;
+  }
+
+  const qLang = params.get('lang') || window.localStorage.getItem('osae_lang') || 'en';
+  applyLang(qLang === 'es' || qLang === 'fr' ? qLang : 'en');
+  document.querySelectorAll<HTMLButtonElement>('[data-dep-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => applyLang((btn.dataset.depLang as Lang) || 'en'));
+  });
 
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
   function activateTab(tab: HTMLButtonElement): void {
@@ -429,6 +605,9 @@ function init(): void {
     document.getElementById(id)?.addEventListener('change', renderBuilderOutput);
   });
 
+  document.getElementById('btn-rotary-30k')?.addEventListener('click', loadRotary30kPreset);
+  document.getElementById('btn-print-brief')?.addEventListener('click', () => window.print());
+
   document.getElementById('btn-copy-campaign')?.addEventListener('click', async () => {
     const st = getBuilderState();
     const text = buildCampaignPitchText(
@@ -443,10 +622,11 @@ function init(): void {
       await navigator.clipboard.writeText(text);
       showToast('Copied Complete Campaign Pitch & Open-Book Budget!');
     } catch {
-      showToast('Clipboard blocked — download campaign-exports/crowdfunding_and_grant_templates.md');
+      showToast('Clipboard blocked — download Grant & MOU templates');
     }
   });
 
+  renderSponsorTiers();
   renderPilots();
   renderKitInputs();
   renderBuilderOutput();

@@ -6,7 +6,7 @@
 import { SHOP_CATALOG, type ShopSku } from './shopCatalog.ts';
 
 export type SourcingRisk = 'genuine_only' | 'alibaba_verified' | 'print_mechanical';
-export type FulfillmentMode = 'shenzhen_3pl_dropship' | 'bulk_air_ddp' | 'bulk_sea_ddp';
+export type FulfillmentMode = 'shenzhen_3pl_dropship' | 'bulk_sea_us3pl' | 'bulk_air_ddp' | 'bulk_sea_ddp';
 
 export interface AlibabaPart {
   partId: string;
@@ -470,11 +470,13 @@ export interface BulkRunQuote {
   sku: ShopSku;
   qty: number;
   mode: FulfillmentMode;
+  tariffRatePct: number;
   discountPct: number;
   unitWholesaleUsd: number;
   unitBomCogsUsd: number;
   unitKittingQcUsd: number;
   unitFreightDdpUsd: number;
+  unitTariffUsd: number;
   unitComplianceReserveUsd: number;
   unitLandedCostUsd: number;
   unitNetToNgoUsd: number;
@@ -490,11 +492,17 @@ export interface BulkRunQuote {
 
 /**
  * Computes realistic volume-tiered manufacturing, Shenzhen kitting/flashing QC,
- * DDP freight/duties, wholesale B2B pricing, and 100% net NGO proceeds.
+ * DDP freight/duties, optional 2026 US tariff sensitivity, wholesale B2B pricing, and 100% net NGO proceeds.
  */
-export function calculateBulkRun(skuCode: string, rawQty: number, mode: FulfillmentMode): BulkRunQuote {
+export function calculateBulkRun(
+  skuCode: string,
+  rawQty: number,
+  mode: FulfillmentMode,
+  rawTariffPct = 0
+): BulkRunQuote {
   const sku = SHOP_CATALOG.find((s) => s.sku === skuCode) ?? SHOP_CATALOG[2];
   const qty = Math.max(10, Math.min(2000, Math.round(rawQty || 25)));
+  const tariffRatePct = Math.max(0, Math.min(100, Number(rawTariffPct) || 0));
 
   // Volume BOM scaling based on verified Alibaba / LCSC tier drops
   const bomFactor = qty >= 1000 ? 0.56 : qty >= 500 ? 0.64 : qty >= 100 ? 0.74 : qty >= 25 ? 0.86 : 0.94;
@@ -513,6 +521,12 @@ export function calculateBulkRun(skuCode: string, rawQty: number, mode: Fulfillm
     // 1-by-1 YunExpress / 4PX DDP parcel directly from Shenzhen 3PL to end customer
     unitFreightDdpUsd = Number(Math.max(9.5, 8.2 + weightKg * 10.5).toFixed(2));
     leadTimeDays = '6–10 days (per order via YunExpress/4PX DDP)';
+  } else if (mode === 'bulk_sea_us3pl') {
+    // Bulk Sea DDP to US domestic 3PL shelf + USPS Ground Advantage ($6.50-$9.50 domestic) — beats single-parcel China tariffs
+    const seaLeg = Math.max(1.2, weightKg * 2.4);
+    const usDomesticLastMile = Math.max(5.8, 4.8 + weightKg * 4.2);
+    unitFreightDdpUsd = Number((seaLeg + usDomesticLastMile).toFixed(2));
+    leadTimeDays = '2–4 days US domestic (after 32d Sea restock)';
   } else if (mode === 'bulk_air_ddp') {
     // Consolidated carton air freight DDP to school / co-op / US-EU hub
     const perKgRate = qty >= 250 ? 6.8 : qty >= 100 ? 7.9 : 9.4;
@@ -525,9 +539,13 @@ export function calculateBulkRun(skuCode: string, rawQty: number, mode: Fulfillm
     leadTimeDays = '32–42 days (build + sea DDP)';
   }
 
-  // Wholesale / B2B volume discount vs retail (0% for single-order 3PL dropship, 15-35% for bulk B2B)
+  // Tariff applied to declared wholesale BOM value (for bulk_sea_us3pl, commercial invoice value is BOM-only vs retail!)
+  const customsBasis = mode === 'shenzhen_3pl_dropship' ? sku.retailUsd * 0.55 : unitBomCogsUsd;
+  const unitTariffUsd = Number((customsBasis * (tariffRatePct / 100)).toFixed(2));
+
+  // Wholesale / B2B volume discount vs retail (0% for single-order 3PL dropship / US 3PL retail, 8-32% for bulk B2B)
   let discountPct = 0;
-  if (mode !== 'shenzhen_3pl_dropship') {
+  if (mode === 'bulk_air_ddp' || mode === 'bulk_sea_ddp') {
     discountPct = qty >= 500 ? 32 : qty >= 250 ? 25 : qty >= 100 ? 20 : qty >= 25 ? 14 : 8;
   }
   const unitWholesaleUsd = Number((sku.retailUsd * (1 - discountPct / 100)).toFixed(2));
@@ -535,7 +553,9 @@ export function calculateBulkRun(skuCode: string, rawQty: number, mode: Fulfillm
   // Scaled compliance / insurance / payment-escrow reserve
   const unitComplianceReserveUsd = Number(Math.max(1.5, sku.complianceReserveUsd * (qty >= 100 ? 0.55 : 0.78)).toFixed(2));
 
-  const unitLandedCostUsd = Number((unitBomCogsUsd + unitKittingQcUsd + unitFreightDdpUsd + unitComplianceReserveUsd).toFixed(2));
+  const unitLandedCostUsd = Number(
+    (unitBomCogsUsd + unitKittingQcUsd + unitFreightDdpUsd + unitTariffUsd + unitComplianceReserveUsd).toFixed(2)
+  );
   const unitNetToNgoUsd = Number(Math.max(0, unitWholesaleUsd - unitLandedCostUsd).toFixed(2));
 
   const totalRevenueUsd = Number((unitWholesaleUsd * qty).toFixed(2));
@@ -547,11 +567,13 @@ export function calculateBulkRun(skuCode: string, rawQty: number, mode: Fulfillm
     sku,
     qty,
     mode,
+    tariffRatePct,
     discountPct,
     unitWholesaleUsd,
     unitBomCogsUsd,
     unitKittingQcUsd,
     unitFreightDdpUsd,
+    unitTariffUsd,
     unitComplianceReserveUsd,
     unitLandedCostUsd,
     unitNetToNgoUsd,

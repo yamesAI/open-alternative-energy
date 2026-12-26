@@ -1,9 +1,12 @@
 # OpenSourceAlternativeEnergy — Complete Technical & SDG Reference (`llms-full.txt`)
 
-> Free, MIT-licensed open-source alternative energy, clean water, off-grid cold storage, clean mobility, and regenerative permaculture hardware kits built from generic local parts on a shared $5 ESP32 or Raspberry Pi Pico 2 controller. Nothing is sold on this hub; all plans are uncertified open blueprints (`not certified`—read each repository's `SAFETY.md` before building).
+> Free, MIT-licensed open-source alternative energy, clean water, off-grid cold storage, clean mobility, and regenerative agroecology hardware kits built from generic local parts on a shared $5 ESP32 or Raspberry Pi Pico 2 controller. All blueprints, firmware, and simulators remain 100% free forever; optional pre-flashed, zero-lithium hardware kits and laminated 14-poster decks are offered at `/shop` (12 Wave 1 SKUs, $29–$495, 100% net proceeds fund our 501(c)(3) NGO). All plans are uncertified open designs (`not certified`—read each repository's `SAFETY.md` before building).
 
 - **Unified Hub (EN / ES / FR):** https://open-alternative-energy.yamesai.workers.dev/
-- **1-Click Browser Firmware Flasher (v1.0.0 ESP Web Tools + Pico 2 `.uf2`):** https://open-alternative-energy.yamesai.workers.dev/#flasher
+- **12-SKU Kit Shop (Zero Lithium, EU IOSS <€150, Stripe Test Sandbox + PO Quotes):** https://open-alternative-energy.yamesai.workers.dev/shop
+- **Alibaba/LCSC 24-Part BOM, Shenzhen 3PL Dropshipping & Bulk Build Ops:** https://open-alternative-energy.yamesai.workers.dev/sourcing
+- **Community Need Corridors, Grant/Campaign Builder & Train-the-Trainer Field Reps:** https://open-alternative-energy.yamesai.workers.dev/deploy
+- **1-Click Browser Firmware Flasher (ESP Web Tools + Pico 2 `.uf2`):** https://open-alternative-energy.yamesai.workers.dev/#flasher
 - **Live Open-Meteo Global Sunlight & Rainfall Kit-Sizer:** https://open-alternative-energy.yamesai.workers.dev/#local-solar
 - **GitHub Organization:** https://github.com/yamesAI
 

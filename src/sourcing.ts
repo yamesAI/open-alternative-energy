@@ -120,7 +120,8 @@ function getSelectedCalc() {
   const mode = ((document.getElementById('calc-mode') as HTMLSelectElement | null)?.value ||
     'shenzhen_3pl_dropship') as FulfillmentMode;
   const qty = Number((document.getElementById('calc-qty') as HTMLInputElement | null)?.value || 100);
-  return calculateBulkRun(sku, qty, mode);
+  const tariff = Number((document.getElementById('calc-tariff') as HTMLSelectElement | null)?.value || 0);
+  return calculateBulkRun(sku, qty, mode, tariff);
 }
 
 function renderCalculator(): void {
@@ -133,9 +134,9 @@ function renderCalculator(): void {
 
   out.innerHTML = `
     <div class="kpi-box">
-      <div class="kpi-label">Unit Landed Cost (DDP)</div>
+      <div class="kpi-label">Unit Landed Cost (Incl. ${q.tariffRatePct}% Tariff)</div>
       <div class="kpi-value">$${q.unitLandedCostUsd.toFixed(2)}</div>
-      <div class="kpi-sub">BOM $${q.unitBomCogsUsd.toFixed(2)} + Kit/QC $${q.unitKittingQcUsd.toFixed(2)} + DDP $${q.unitFreightDdpUsd.toFixed(2)} + Ins $${q.unitComplianceReserveUsd.toFixed(2)}</div>
+      <div class="kpi-sub">BOM $${q.unitBomCogsUsd.toFixed(2)} + Kit/QC $${q.unitKittingQcUsd.toFixed(2)} + Ship $${q.unitFreightDdpUsd.toFixed(2)} + Tariff $${q.unitTariffUsd.toFixed(2)} + Ins $${q.unitComplianceReserveUsd.toFixed(2)}</div>
     </div>
     <div class="kpi-box">
       <div class="kpi-label">${q.discountPct > 0 ? `B2B Wholesale Price (−${q.discountPct}%)` : 'Direct Retail Price'}</div>
@@ -164,6 +165,7 @@ function buildProductionBriefText(): string {
     `SKU:                  ${q.sku.sku} — ${q.sku.name}`,
     `Quantity:             ${q.qty} units`,
     `Fulfillment Mode:     ${q.mode}`,
+    `Tariff Assumption:    ${q.tariffRatePct}% ($${q.unitTariffUsd.toFixed(2)}/unit)`,
     `Lead Time Target:     ${q.leadTimeDays}`,
     `Est. Total Weight:    ${q.totalWeightKg} kg (ZERO LITHIUM BATTERIES / NON-HAZMAT)`,
     `HS Code:              ${q.sku.hsCode}`,
@@ -171,7 +173,8 @@ function buildProductionBriefText(): string {
     'UNIT ECONOMICS (USD):',
     `  Volume BOM COGS:         $${q.unitBomCogsUsd.toFixed(2)}`,
     `  Shenzhen Kit + Flash QC: $${q.unitKittingQcUsd.toFixed(2)}`,
-    `  DDP Freight / Duties:    $${q.unitFreightDdpUsd.toFixed(2)}`,
+    `  DDP Freight / Last-Mile: $${q.unitFreightDdpUsd.toFixed(2)}`,
+    `  Import Tariff Buffer:    $${q.unitTariffUsd.toFixed(2)}`,
     `  QA/Insurance Reserve:    $${q.unitComplianceReserveUsd.toFixed(2)}`,
     `  Total Landed Cost/Unit:  $${q.unitLandedCostUsd.toFixed(2)} (Total Batch Cost: $${q.totalLandedCostUsd.toLocaleString()})`,
     '',
@@ -215,6 +218,7 @@ function init(): void {
   }
 
   document.getElementById('calc-mode')?.addEventListener('change', renderCalculator);
+  document.getElementById('calc-tariff')?.addEventListener('change', renderCalculator);
   const qtyInput = document.getElementById('calc-qty') as HTMLInputElement | null;
   qtyInput?.addEventListener('input', renderCalculator);
 

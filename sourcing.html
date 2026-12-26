@@ -54,10 +54,10 @@
           <span class="trust-pill">🛡️ Anti-Counterfeit LCSC Rules (SCD41/SHT40/ESP32)</span>
           <span class="trust-pill">⚡ Automated Multi-Unit USB Flash &amp; QC Script</span>
         </div>
-        <div class="hero-cta-row">
+    <div class="hero-cta-row">
           <a href="#bulk-calc" class="btn btn-primary">📊 Open Bulk Build &amp; Margin Calculator ↓</a>
-          <a href="https://github.com/yamesAI/open-alternative-energy/blob/main/sourcing-exports/alibaba_master_bom.csv" target="_blank" rel="noopener" class="btn">📥 Download Alibaba Master BOM CSV ↗</a>
-          <a href="https://github.com/yamesAI/open-alternative-energy/blob/main/sourcing-exports/alibaba_rfq_templates.md" target="_blank" rel="noopener" class="btn">✉️ Copy-Paste Alibaba RFQs ↗</a>
+          <a href="./exports/alibaba_master_bom.csv" download class="btn">📥 Download Alibaba Master BOM CSV</a>
+          <a href="./exports/alibaba_rfq_templates.md" download class="btn">✉️ Download Copy-Paste Alibaba RFQs</a>
           <a href="https://github.com/yamesAI/open-alternative-energy/blob/main/docs/ALIBABA-DROPSHIP-BULK-PROTOCOL.md" target="_blank" rel="noopener" class="btn">📘 Full Ops Playbook ↗</a>
         </div>
       </section>
@@ -66,17 +66,17 @@
       <section id="bulk-calc" class="panel" aria-labelledby="bulk-calc-heading">
         <div class="section-head">
           <div>
-            <div class="kicker">LIVE UNIT ECONOMICS · 10 TO 1,000+ UNITS</div>
-            <h2 id="bulk-calc-heading">📊 Bulk Build, Shenzhen 3PL Dropship &amp; Wholesale Margin Calculator</h2>
+            <div class="kicker">LIVE UNIT ECONOMICS · 10 TO 1,000+ UNITS · 2026 TARIFF &amp; US-3PL SENSITIVITY</div>
+            <h2 id="bulk-calc-heading">📊 Bulk Build, Shenzhen 3PL Dropship &amp; US-3PL Margin Calculator</h2>
             <p>
-              Model real Shenzhen kitting/flashing labor, Alibaba/LCSC volume BOM drops, Dec 2026 YunExpress/4PX DDP shipping (~$13.21 median 500 g DDP), Air/Sea bulk freight, B2B wholesale tiers, and 50/50 Trade Assurance escrow milestones.
+              Model real Shenzhen kitting/flashing labor, Alibaba/LCSC volume BOM drops, Dec 2026 YunExpress/4PX DDP shipping (~$13.21 median 500 g DDP), Bulk Sea → US Domestic 3PL buffer (to beat single-parcel China tariffs), and 50/50 Trade Assurance escrow milestones.
             </p>
           </div>
         </div>
 
         <div class="calc-controls">
           <label class="calc-field">
-            <span>Select Kit SKU</span>
+            <span>Select Kit SKU (12 SKUs)</span>
             <select id="calc-sku"></select>
           </label>
 
@@ -84,8 +84,19 @@
             <span>Fulfillment &amp; Sales Mode</span>
             <select id="calc-mode">
               <option value="shenzhen_3pl_dropship">📦 Shenzhen 3PL Dropship (Elecrow/NextSmartShip → 1-by-1 YunExpress DDP)</option>
+              <option value="bulk_sea_us3pl">🇺🇸 Bulk Sea DDP → US Domestic 3PL Buffer (2–4d USPS · Beats Parcel Tariffs)</option>
               <option value="bulk_air_ddp">✈️ Bulk Build + Consolidated Air DDP (Schools / PDCs / Co-ops)</option>
               <option value="bulk_sea_ddp">🚢 Bulk Build + Consolidated Sea DDP (100–1,000+ NGOs / Distributors)</option>
+            </select>
+          </label>
+
+          <label class="calc-field">
+            <span>2026 Import Tariff Stress Test (US Sec. 301 / Duties)</span>
+            <select id="calc-tariff">
+              <option value="0">0% (EU IOSS / Tariff-Exempt Educational / Non-US)</option>
+              <option value="15">15% Standard Import Duty Buffer</option>
+              <option value="25" selected>25% US Section 301 China Electronics Tariff (Realistic 2026)</option>
+              <option value="45">45% Worst-Case Stress Test</option>
             </select>
           </label>
 

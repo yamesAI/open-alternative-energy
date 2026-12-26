@@ -6,9 +6,12 @@ Used by Shenzhen kitting partners (Elecrow/3PL) or local community bulk-build te
 to flash released firmware, verify genuine I2C sensors (anti-counterfeit check),
 and output a traceable AQL QC log CSV + serial barcode manifest.
 
+Setup (Windows / macOS / Linux bench PC):
+  pip install esptool pyserial
+
 Usage:
   python3 scripts/bulk_flash_qc.py --sku OSAE-AGRO-M1 --batch B2026-01 --dry-run --units 5
-  python3 scripts/bulk_flash_qc.py --sku OSAE-AGRO-M1 --batch B2026-01 --port /dev/ttyUSB0 --bin public/firmware/open-agroecology-modules-esp32-merged.bin
+  python3 scripts/bulk_flash_qc.py --sku OSAE-COLDROOM-02 --batch B2026-01 --port COM3 --bin public/firmware/open-solar-coldroom-esp32-merged.bin
 """
 
 from __future__ import annotations
@@ -32,6 +35,7 @@ EXPECTED_CHECKS = {
     "OSAE-AGRO-M5": ["USB_BOOT", "FW_SHA_OK", "SX1262_SPI_ID", "OPTO_ISOLATION_OPEN", "JSN_SR04T_50CM"],
     "OSAE-AGRO-M6": ["USB_BOOT", "FW_SHA_OK", "PSRAM_8MB_OK", "OV2640_FRAME_OK", "DS3231_RTC_0x68"],
     "OSAE-BIOHUB-03": ["USB_BOOT", "FW_SHA_OK", "SHT40_0x44_GENUINE", "SOIL_3V3_SWING", "NC_VALVE_FAIL_CLOSED"],
+    "OSAE-COLDROOM-02": ["USB_BOOT", "FW_SHA_OK", "DS18B20_X2_CRC_OK", "OLED_0x3C", "RELAY_300S_LOCK"],
     "OSAE-WATER-05": ["USB_BOOT", "FW_SHA_OK", "INA219_0x40", "HALL_FLOW_PULSE", "NC_VALVE_FAIL_CLOSED", "COLIFORM_EXP_18M"],
 }
 

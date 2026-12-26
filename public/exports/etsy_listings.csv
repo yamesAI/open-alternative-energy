@@ -1,0 +1,122 @@
+SKU,Title (<=140 chars),Price USD,Weight g,HS Code,Tags (13 max),Description,Primary Image URL
+OSAE-POSTERS-14,Laminated 14-Poster Workshop Deck + EN/ES/FR Shopkeeper Card Book | Off-Grid Solar Permaculture & Agroecology DIY Kit,29,420,4911.99.80,"permaculture kit,solar diy kit,regenerative farm,agroforestry,homestead gift,esp32 kit,off grid solar,garden sensor,open hardware,seed saving,compost monitor,stem kit,eco gift","Waterproof tear-proof IKEA/iFixit visual assembly sheets for all 6 kits + trilingual local hardware shopping cards.
+
+WHAT'S IN THE BOX:
+- 14× waterproof laminated A3/Tabloid polarity-verified build posters
+- Trilingual EN / ES / FR ""Show This to the Shopkeeper"" pocket card ring
+- Safety checklist & phone-photo AI wiring verification card
+- 100% plastic-free recycled kraft mailer
+
+WHY BUY FROM US:
+- 100% of net profits (~$13/kit) go to our 501(c)(3) NGO mission.
+- Ships worldwide with ZERO lithium batteries (no hazmat delays).
+- Free interactive browser simulator: https://open-alternative-energy.yamesai.workers.dev/
+- Local parts note: Zero electronics included — use with free MIT GitHub plans & local hardware stores.
+
+MAKER KIT NOTICE: Printed educational media · Zero electronics / zero customs delay. Educational open-source MIT kit.",https://open-alternative-energy.yamesai.workers.dev/images/agro-3-modules-overview.jpg
+OSAE-BRAIN-01,OSAE Universal Brain & Sensor Dev Pack (ESP32 + Pico 2) | Off-Grid Solar Permaculture & Agroecology DIY Kit,59,340,8543.70.98,"permaculture kit,solar diy kit,regenerative farm,agroforestry,homestead gift,esp32 kit,off grid solar,garden sensor,open hardware,seed saving,compost monitor,stem kit,eco gift","One pre-flashed controller pack that runs ALL 6 open-source kits — zero coding or soldering required.
+
+WHAT'S IN THE BOX:
+- 1× Pre-flashed ESP32-WROOM-32 DevKitC (FCC/CE pre-certified module)
+- 1× Pre-flashed Raspberry Pi Pico 2 (RP2350)
+- 1× 0.96"" I2C OLED + 1× 12 V→5 V 3 A buck converter
+- 2× 12 V 15 A logic-level MOSFET boards + 4× 1N5408 flyback diodes
+- 10 A inline blade fuse holder + WAGO 221 lever connectors + quick-start poster
+
+WHY BUY FROM US:
+- 100% of net profits (~$22/kit) go to our 501(c)(3) NGO mission.
+- Ships worldwide with ZERO lithium batteries (no hazmat delays).
+- Free interactive browser simulator: https://open-alternative-energy.yamesai.workers.dev/#flasher
+- Local parts note: Buy 12 V solar panel & sealed LiFePO4 battery locally using included Shopkeeper Card.
+
+MAKER KIT NOTICE: Pre-certified RF modules · 5 V/12 V DC eval kit · Zero lithium hazmat. Educational open-source MIT kit.",https://open-alternative-energy.yamesai.workers.dev/images/agro-step-by-step-guide.jpg
+OSAE-AGRO-M1,"Solar Crop, Coffee, Cacao & Seed Dryer Controller Kit | Off-Grid Solar Permaculture & Agroecology DIY Kit",89,760,9032.89.60,"permaculture kit,solar diy kit,regenerative farm,agroforestry,homestead gift,esp32 kit,off grid solar,garden sensor,open hardware,seed saving,compost monitor,stem kit,eco gift","Stops 30–50% harvest mold/aflatoxin loss with dual SHT40 sensors, night-dew servo damper & ≤38 °C seed protection.
+
+WHAT'S IN THE BOX:
+- Pre-flashed ESP32 brain + 0.96"" OLED + 12 V→5 V buck + 10 A red-wire fuse
+- 2× IP67 sintered-PTFE SHT40 intake/exhaust temp & humidity probes
+- 2× 12 V dual-ball-bearing 120 mm exhaust fans + 1× MG996R metal-gear damper servo
+- MOSFET switch board + 1N5408 diodes + laminated wiring & food-safety posters
+
+WHY BUY FROM US:
+- 100% of net profits (~$33/kit) go to our 501(c)(3) NGO mission.
+- Ships worldwide with ZERO lithium batteries (no hazmat delays).
+- Free interactive browser simulator: https://open-agroecology-modules.yamesai.workers.dev/
+- Local parts note: Build wooden cabinet, UV poly glazing & stone heat bed locally (lumber/hardware shop).
+
+MAKER KIT NOTICE: 12 V DC maker kit · Zero lithium shipped · Ships worldwide. Educational open-source MIT kit.",https://open-alternative-energy.yamesai.workers.dev/images/agro-3-modules-overview.jpg
+OSAE-AGRO-M2,Agroforestry Tree Nursery VPD Mist Controller Kit | Off-Grid Solar Permaculture & Agroecology DIY Kit,109,820,9032.89.60,"permaculture kit,solar diy kit,regenerative farm,agroforestry,homestead gift,esp32 kit,off grid solar,garden sensor,open hardware,seed saving,compost monitor,stem kit,eco gift","Precision daytime VPD-driven 5–15 s mist bursts + 14-day outplanting hardening; saves 50–75% water vs sprinklers.
+
+WHAT'S IN THE BOX:
+- Pre-flashed ESP32 brain + OLED + 2× 12 V MOSFET boards + 10 A fuse
+- IP67 SHT40 canopy probe + 3D-printed PETG radiation shield
+- BH1750 daylight lux sensor + gold-plated artificial leaf-wetness pad
+- 12 V Normally-Closed water solenoid + 120-mesh strainer + 6× 0.2 mm brass mist nozzles
+
+WHY BUY FROM US:
+- 100% of net profits (~$40/kit) go to our 501(c)(3) NGO mission.
+- Ships worldwide with ZERO lithium batteries (no hazmat delays).
+- Free interactive browser simulator: https://open-agroecology-modules.yamesai.workers.dev/
+- Local parts note: Pair with any local 12 V backpack-sprayer diaphragm pump & 12 V solar kit.
+
+MAKER KIT NOTICE: 12 V DC maker kit · Fail-closed NC valve · Zero lithium shipped. Educational open-source MIT kit.",https://open-alternative-energy.yamesai.workers.dev/images/agro-3-modules-overview.jpg
+OSAE-AGRO-M3,Compost ASP Blower & Kon-Tiki Biochar Thermal Monitor Kit | Off-Grid Solar Permaculture & Agroecology DIY Kit,95,540,9025.80.10,"permaculture kit,solar diy kit,regenerative farm,agroforestry,homestead gift,esp32 kit,off grid solar,garden sensor,open hardware,seed saving,compost monitor,stem kit,eco gift","Logs ≥55 °C pathogen-kill hours, auto-cools compost above 68 °C, & monitors 450–650 °C biochar pyrolysis.
+
+WHAT'S IN THE BOX:
+- Pre-flashed ESP32 brain + OLED + 12 V MOSFET blower driver + 10 A fuse
+- Waterproof DS18B20 core sensor + 4.7 kΩ pull-up + PETG T-handle cap
+- 1 m stainless-braided K-type thermocouple (800 °C) + MAX6675 SPI board
+- Laminated Compost PFRP & Outdoor Biochar Safety Poster Deck
+
+WHY BUY FROM US:
+- 100% of net profits (~$35/kit) go to our 501(c)(3) NGO mission.
+- Ships worldwide with ZERO lithium batteries (no hazmat delays).
+- Free interactive browser simulator: https://open-agroecology-modules.yamesai.workers.dev/
+- Local parts note: Buy 1 m 8 mm stainless tube, 50 mm PVC pipe & 12 V marine bilge blower at local hardware shop.
+
+MAKER KIT NOTICE: 12 V DC eval/maker kit · Outdoor kiln use only · Zero lithium. Educational open-source MIT kit.",https://open-alternative-energy.yamesai.workers.dev/images/agro-3-modules-overview.jpg
+OSAE-AGRO-M6,Zero-Pesticide Solar Pheromone IPM Camera Trap Kit | Off-Grid Solar Permaculture & Agroecology DIY Kit,85,390,8525.89.30,"permaculture kit,solar diy kit,regenerative farm,agroforestry,homestead gift,esp32 kit,off grid solar,garden sensor,open hardware,seed saving,compost monitor,stem kit,eco gift","Dawn/dusk ESP32-S3-CAM sticky-card capture + GDD bio-control timing; replaces $900 SaaS pest traps.
+
+WHAT'S IN THE BOX:
+- Pre-flashed ESP32-S3-CAM (PSRAM + OV2640 macro) + DS3231 RTC wake timer
+- 5 V diffused warm-white LED ring (zero UV bee-zapping!) + 12 V→5 V buck
+- 3D-printed PETG delta-trap camera ridge mount + 5× gridded sticky trap liners
+- Laminated Pollinator-Safe Bio-Control Timing Guide
+
+WHY BUY FROM US:
+- 100% of net profits (~$32/kit) go to our 501(c)(3) NGO mission.
+- Ships worldwide with ZERO lithium batteries (no hazmat delays).
+- Free interactive browser simulator: https://open-agroecology-modules.yamesai.workers.dev/
+- Local parts note: Fold a scrap Coroplast yard sign into the delta roof & buy local target pheromone lures.
+
+MAKER KIT NOTICE: 5 V/12 V DC maker kit · Pre-certified ESP32-S3 RF · Zero lithium. Educational open-source MIT kit.",https://open-alternative-energy.yamesai.workers.dev/images/agro-modules-4-5-6-overview.jpg
+OSAE-BIOHUB-03,Kit 03 Permaculture & Biodiversity Hub 12 V Starter Box | Off-Grid Solar Permaculture & Agroecology DIY Kit,89,790,9032.89.60,"permaculture kit,solar diy kit,regenerative farm,agroforestry,homestead gift,esp32 kit,off grid solar,garden sensor,open hardware,seed saving,compost monitor,stem kit,eco gift","Smart soil-moisture drip irrigation + privacy-safe bird & pollinator bio-acoustics in one IP65 box.
+
+WHAT'S IN THE BOX:
+- Pre-drilled IP65 junction box (bottom glands only) + pre-flashed ESP32 brain
+- 2× waterproof capacitive soil moisture probes + SHT40 microclimate probe
+- 12 V Normally-Closed drip solenoid + 1N4007 flyback diode + 5 A red-wire fuse
+- I2S MEMS biodiversity microphone + laminated 2-poster set
+
+WHY BUY FROM US:
+- 100% of net profits (~$30/kit) go to our 501(c)(3) NGO mission.
+- Ships worldwide with ZERO lithium batteries (no hazmat delays).
+- Free interactive browser simulator: https://open-permaculture-biohub-kit.yamesai.workers.dev/
+- Local parts note: Pair with local 20–30 W 12 V solar panel & 12 V LiFePO4 battery.
+
+MAKER KIT NOTICE: 12 V extra-low-voltage DC · Zero lithium shipped. Educational open-source MIT kit.",https://open-alternative-energy.yamesai.workers.dev/images/biohub-5-pieces-overview.jpg
+OSAE-COLDROOM-02,Kit 02 Solar Cold Room Thermal PCM Controller & Dual-Probe Pack | Off-Grid Solar Permaculture & Agroecology DIY Kit,79,520,9032.89.60,"permaculture kit,solar diy kit,regenerative farm,agroforestry,homestead gift,esp32 kit,off grid solar,garden sensor,open hardware,seed saving,compost monitor,stem kit,eco gift","Turns a used 12 V/24 V chest freezer + 4% salt-water ice jugs into an off-grid solar cold room with 300 s compressor guard.
+
+WHAT'S IN THE BOX:
+- Pre-flashed ESP32 brain + 0.96"" OLED + 12 V→5 V buck + 10 A red-wire fuse
+- 2× waterproof SS304 DS18B20 probes (air box + salt-water ice-jug PCM core)
+- 12 V 15 A logic-level MOSFET / SSR control stage + 300 s anti-short-cycle firmware
+- Door-open reed switch alarm + laminated EN/ES/FR Cold Room posters & Shopkeeper Cards
+
+WHY BUY FROM US:
+- 100% of net profits (~$29/kit) go to our 501(c)(3) NGO mission.
+- Ships worldwide with ZERO lithium batteries (no hazmat delays).
+- Free interactive browser simulator: https://open-solar-coldroom-kit.yamesai.workers.dev/
+- Local parts note: Source used 12 V/24 V DC freezer (or AC freezer w/ licensed electrician), 4% salt-water jugs & 12 V solar locally.
+
+MAKER KIT NOTICE: 12 V DC controller kit · Licensed tech required for any mains AC relay · Zero lithium. Educational open-source MIT kit.",https://open-alternative-energy.yamesai.workers.dev/images/coldroom-5-pieces-overview.jpg

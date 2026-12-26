@@ -41,5 +41,5 @@ test('resolveInitialLang honors URL query, localStorage, then browser locale', (
   assert.equal(resolveInitialLang('', null, 'es-MX'), 'es');
   assert.equal(resolveInitialLang('', null, 'fr-FR'), 'fr');
   assert.equal(resolveInitialLang('', null, 'de-DE'), 'en');
-  assert.equal(t('fr', 'nav.kits'), 'Les 5 Kits');
+  assert.equal(t('fr', 'nav.kits'), 'Les 6 Kits');
 });

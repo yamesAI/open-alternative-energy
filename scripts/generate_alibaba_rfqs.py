@@ -56,18 +56,45 @@ def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     parts = parse_parts()
 
+    qty_matrix = {
+        "MCU-ESP32-DEV": "BRAIN:1, M1:1, M2:1, M3:1, M4:1, M5:1, BIOHUB:1, COLD:1, WATER:1, 6IN1:3",
+        "MCU-PICO2": "BRAIN:1, 6IN1:2",
+        "MCU-ESP32S3-CAM": "M6:1, 6IN1:1",
+        "SENS-SCD41": "M4:1, 6IN1:1",
+        "SENS-SHT40-IP67": "M1:2, M2:1, BIOHUB:1, 6IN1:3",
+        "SENS-BME280": "M4:1, 6IN1:1",
+        "SENS-KTYPE-MAX6675": "M3:1, 6IN1:1",
+        "SENS-DS18B20-WP": "M3:1, COLD:2, 6IN1:1",
+        "SENS-JSN-SR04T": "M5:1, 6IN1:1",
+        "RF-SX1262-LORA": "M5:1, 6IN1:1",
+        "SENS-BH1750-LEAF": "M2:1, 6IN1:1",
+        "SENS-SOIL-CAP-WP": "BIOHUB:2",
+        "SENS-INMP441-MEMS": "BIOHUB:1",
+        "SENS-INA219-HALL": "WATER:1",
+        "DISP-OLED-096": "BRAIN:1, M1:1, M2:1, M3:1, M4:1, COLD:1, 6IN1:3",
+        "PWR-MOSFET-15A": "BRAIN:2, M1:1, M2:2, M3:1, BIOHUB:1, COLD:1, WATER:1, 6IN1:4",
+        "PWR-BUCK-FUSE-WAGO": "All 11 electronics SKUs:1 (6IN1:3)",
+        "ACT-SOLENOID-NC": "M2:1, BIOHUB:1, WATER:1, 6IN1:1",
+        "ACT-FANS-SERVO": "M1:1 set (2 fans+1 servo), 6IN1:1 set",
+        "ACT-MIST-NOZZLES": "M2:1 set (6 nozzles+filter), 6IN1:1 set",
+        "SAFE-FENCE-CLAMP": "M5:1, 6IN1:1",
+        "SAFE-COLIFORM-VIALS": "WATER:1 pack (2 vials)",
+        "MECH-IP65-PETG": "M2:1, M4:1, M6:1, BIOHUB:1, 6IN1:3",
+        "PRINT-POSTER-DECK": "POSTERS-14:14-sheet deck | Kits:2-sheet kit insert | 6IN1:14-sheet deck",
+    }
+
     csv_path = OUT_DIR / "alibaba_master_bom.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow([
             "Part ID", "English Specification", "Chinese Factory Spec (中文规格)",
-            "Used In SKUs", "Sourcing Tier", "Recommended Channel", "Verified MPN / LCSC Ref",
+            "Qty-Per-SKU Matrix", "Used In SKUs", "Sourcing Tier", "Recommended Channel", "Verified MPN / LCSC Ref",
             "Est USD @25", "Est USD @100", "Est USD @500", "Est USD @1000",
             "Weight (g)", "HS Code", "Incoming QC Verification Rule", "Alibaba Search URL",
         ])
         for p in parts:
             w.writerow([
-                p["partId"], p["name"], p["chineseSpec"], p["usedInSkus"], p["risk"],
+                p["partId"], p["name"], p["chineseSpec"], qty_matrix.get(p["partId"], "1/kit"), p["usedInSkus"], p["risk"],
                 p["recommendedChannel"], p["verifiedPartRef"],
                 f"{p['p25']:.2f}", f"{p['p100']:.2f}", f"{p['p500']:.2f}", f"{p['p1000']:.2f}",
                 p["weight_g"], p["hsCode"], p["qcCheckNote"], p["alibabaSearchUrl"],

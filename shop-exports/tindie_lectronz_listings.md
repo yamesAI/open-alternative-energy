@@ -117,7 +117,7 @@
 > - IP67 JSN-SR04T waterproof ultrasonic trough probe + 12 V piezo alert siren
 > - 10 A fuse + laminated Non-Contact Isolation Safety Poster
 >
-> **What You Source Locally:** Monitors an EXISTING IEC 60335-2-76 certified commercial energizer only (energizer not included).
+> **What You Source Locally:** Monitors an EXISTING IEC 60335-2-76 certified energizer only. Pair with a 2nd SX1262/Meshtastic node or local LoRa gateway at the farmhouse.
 > **100% Net Proceeds → 501(c)(3) NGO:** Estimated **$37 net per kit** funds rural open-hardware workshops and water testing.
 > **Maker / Laboratory Kit Disclaimer:** ⚠️ Non-contact isolated monitor ONLY · Zero shock generator · Zero lithium. Open-source MIT hardware & firmware (no cloud lock-in, no subscriptions). Not a certified consumer appliance; follow `SAFETY.md`.
 
@@ -163,6 +163,26 @@
 
 ---
 
+## `OSAE-COLDROOM-02` — Kit 02 Solar Cold Room Thermal PCM Controller & Dual-Probe Pack ($79 USD)
+- **Target Shops:** Direct, Tindie, Lectronz, Etsy · **Weight:** `520 g` · **HS Code:** `9032.89.60`
+- **Primary Photo:** `https://open-alternative-energy.yamesai.workers.dev/images/coldroom-5-pieces-overview.jpg`
+- **Live Simulator:** https://open-solar-coldroom-kit.yamesai.workers.dev/ · **MIT Repo:** https://github.com/yamesAI/open-solar-coldroom-kit
+
+**Listing Description (Copy-Paste):**
+> Turns a used 12 V/24 V chest freezer + 4% salt-water ice jugs into an off-grid solar cold room with 300 s compressor guard.
+>
+> **What's Included:**
+> - Pre-flashed ESP32 brain + 0.96" OLED + 12 V→5 V buck + 10 A red-wire fuse
+> - 2× waterproof SS304 DS18B20 probes (air box + salt-water ice-jug PCM core)
+> - 12 V 15 A logic-level MOSFET / SSR control stage + 300 s anti-short-cycle firmware
+> - Door-open reed switch alarm + laminated EN/ES/FR Cold Room posters & Shopkeeper Cards
+>
+> **What You Source Locally:** Source used 12 V/24 V DC freezer (or AC freezer w/ licensed electrician), 4% salt-water jugs & 12 V solar locally.
+> **100% Net Proceeds → 501(c)(3) NGO:** Estimated **$29 net per kit** funds rural open-hardware workshops and water testing.
+> **Maker / Laboratory Kit Disclaimer:** ⚠️ 12 V DC controller kit · Licensed tech required for any mains AC relay · Zero lithium. Open-source MIT hardware & firmware (no cloud lock-in, no subscriptions). Not a certified consumer appliance; follow `SAFETY.md`.
+
+---
+
 ## `OSAE-WATER-05` — Kit 05 Rainwater UV-C Controller, NC Valve & Coliform Test Pack ($119 USD)
 - **Target Shops:** Direct, Tindie, Lectronz · **Weight:** `840 g` · **HS Code:** `9032.89.60`
 - **Primary Photo:** `https://open-alternative-energy.yamesai.workers.dev/images/water-5-pieces-overview.jpg`
@@ -177,7 +197,7 @@
 > - 2× Coliform / E. coli presence-absence water test vials (mandatory safety verification)
 > - Laminated EN/ES/FR Shopkeeper Cards & Safety Posters
 >
-> **What You Source Locally:** Buy 10" 5 µm sediment + 1 µm carbon housings & sealed 265–275 nm UV-C chamber locally. NOT NSF-55 certified.
+> **What You Source Locally:** CONTROLLER PACK ONLY: Source 10" 5 µm sediment + 1 µm carbon housings & sealed 265–275 nm UV-C LED chamber locally. NOT NSF-55 certified.
 > **100% Net Proceeds → 501(c)(3) NGO:** Estimated **$43 net per kit** funds rural open-hardware workshops and water testing.
 > **Maker / Laboratory Kit Disclaimer:** ⚠️ Experimental water-controller kit · Mandatory Coliform test before drinking. Open-source MIT hardware & firmware (no cloud lock-in, no subscriptions). Not a certified consumer appliance; follow `SAFETY.md`.
 

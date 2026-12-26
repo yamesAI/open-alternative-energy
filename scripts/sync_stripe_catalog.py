@@ -171,6 +171,65 @@ def main() -> int:
             "retailUsd": item["retail_usd"],
         }
 
+    sponsor_tiers = [
+        ("SPONSOR-35", "Sponsor 1 Rural Open-Source Brain Kit + Waterproof Shopkeeper Cards ($35)", 35),
+        ("SPONSOR-145", "Sponsor 1 Local 12V Solar Panel + LiFePO4 Battery Stipend ($145)", 145),
+        ("SPONSOR-250", "Sponsor 1 Village Spare-Parts & Coliform Water-Lab Safety Bank ($250)", 250),
+        ("SPONSOR-1200", "Sponsor 1 Full Community Solar Crop/Seed Dryer Build (10-15 Families) ($1,200)", 1200),
+    ]
+    sponsor_links: dict[str, dict] = {}
+    for code, title, amt in sponsor_tiers:
+        prod = by_sku_prod.get(code)
+        if not prod:
+            prod = stripe_request(
+                key,
+                "POST",
+                "/products",
+                {
+                    "name": title,
+                    "description": "TEST MODE SANDBOX — OpenSourceAlternativeEnergy Field Deployment Micro-Sponsor Tier (zero live charges until 501(c)(3)/fiscal sponsor activates).",
+                    "metadata[osae_sku]": code,
+                },
+            )
+            print(f"  + Created sponsor tier {code}: {prod['id']}")
+        else:
+            print(f"  = Reusing sponsor tier {code}: {prod['id']}")
+
+        link = by_sku_link.get(code)
+        if not link:
+            price = stripe_request(
+                key,
+                "POST",
+                "/prices",
+                {
+                    "product": prod["id"],
+                    "unit_amount": str(amt * 100),
+                    "currency": "usd",
+                    "metadata[osae_sku]": code,
+                },
+            )
+            link = stripe_request(
+                key,
+                "POST",
+                "/payment_links",
+                {
+                    "line_items[0][price]": price["id"],
+                    "line_items[0][quantity]": "1",
+                    "after_completion[type]": "redirect",
+                    "after_completion[redirect][url]": "https://open-alternative-energy.yamesai.workers.dev/deploy?sponsor=thanks",
+                    "metadata[osae_sku]": code,
+                },
+            )
+            print(f"  + Created Sponsor Link {code}: {link['url']}")
+        else:
+            print(f"  = Reusing Sponsor Link {code}: {link['url']}")
+
+        sponsor_links[code] = {
+            "productId": prod["id"],
+            "paymentLinkUrl": link["url"],
+            "amountUsd": amt,
+        }
+
     payload = {
         "mode": mode,
         "generatedFrom": "scripts/sync_stripe_catalog.py",
@@ -178,9 +237,10 @@ def main() -> int:
         if mode == "test"
         else "LIVE Stripe checkout links.",
         "links": out_links,
+        "sponsorLinks": sponsor_links,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved {len(out_links)} Stripe ({mode.upper()}) Payment Links to {OUT_JSON}")
+    print(f"Saved {len(out_links)} SKU links + {len(sponsor_links)} sponsor links ({mode.upper()}) to {OUT_JSON}")
     return 0
 
 

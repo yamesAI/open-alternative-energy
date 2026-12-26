@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { calculateCartSummary, SHOP_CATALOG } from './shopCatalog.ts';
 
-test('all 11 shop SKUs have exact cost breakdowns summing to retailUsd and unique SKU codes', () => {
-  assert.equal(SHOP_CATALOG.length, 11);
+test('all 12 shop SKUs have exact cost breakdowns summing to retailUsd and unique SKU codes', () => {
+  assert.equal(SHOP_CATALOG.length, 12);
   const seen = new Set<string>();
   for (const s of SHOP_CATALOG) {
     assert.ok(!seen.has(s.sku), `Duplicate SKU ${s.sku}`);

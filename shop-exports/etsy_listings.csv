@@ -105,3 +105,18 @@ WHY BUY FROM US:
 - Local parts note: Pair with local 20–30 W 12 V solar panel & 12 V LiFePO4 battery.
 
 MAKER KIT NOTICE: 12 V extra-low-voltage DC · Zero lithium shipped. Educational open-source MIT kit.",https://open-alternative-energy.yamesai.workers.dev/images/biohub-5-pieces-overview.jpg
+OSAE-COLDROOM-02,Kit 02 Solar Cold Room Thermal PCM Controller & Dual-Probe Pack | Off-Grid Solar Permaculture & Agroecology DIY Kit,79,520,9032.89.60,"permaculture kit,solar diy kit,regenerative farm,agroforestry,homestead gift,esp32 kit,off grid solar,garden sensor,open hardware,seed saving,compost monitor,stem kit,eco gift","Turns a used 12 V/24 V chest freezer + 4% salt-water ice jugs into an off-grid solar cold room with 300 s compressor guard.
+
+WHAT'S IN THE BOX:
+- Pre-flashed ESP32 brain + 0.96"" OLED + 12 V→5 V buck + 10 A red-wire fuse
+- 2× waterproof SS304 DS18B20 probes (air box + salt-water ice-jug PCM core)
+- 12 V 15 A logic-level MOSFET / SSR control stage + 300 s anti-short-cycle firmware
+- Door-open reed switch alarm + laminated EN/ES/FR Cold Room posters & Shopkeeper Cards
+
+WHY BUY FROM US:
+- 100% of net profits (~$29/kit) go to our 501(c)(3) NGO mission.
+- Ships worldwide with ZERO lithium batteries (no hazmat delays).
+- Free interactive browser simulator: https://open-solar-coldroom-kit.yamesai.workers.dev/
+- Local parts note: Source used 12 V/24 V DC freezer (or AC freezer w/ licensed electrician), 4% salt-water jugs & 12 V solar locally.
+
+MAKER KIT NOTICE: 12 V DC controller kit · Licensed tech required for any mains AC relay · Zero lithium. Educational open-source MIT kit.",https://open-alternative-energy.yamesai.workers.dev/images/coldroom-5-pieces-overview.jpg

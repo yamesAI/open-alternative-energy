@@ -10,10 +10,46 @@ interface StripeLinkRecord {
   retailUsd: number;
 }
 
+type Lang = 'en' | 'es' | 'fr';
+
+const SHOP_I18N: Record<Lang, Record<string, string>> = {
+  en: {
+    'nav.catalog': 'Catalog (12)',
+    'nav.cart': 'Cart',
+    'hero.title': 'Open Hardware Kits That Fund Free Community Builds Worldwide.',
+    'hero.lead':
+      'Every blueprint, firmware binary, and browser simulator stays 100% free MIT forever. Buy pre-flashed, bench-tested Wave 1 solderless WAGO modular kits or waterproof poster decks—100% of net proceeds fund our 501(c)(3) NGO.',
+    'catalog.title': 'Shop All 12 Open-Source Hardware Kits',
+    'cart.title': '🛒 Impact Cart & NGO Split',
+    'cart.btnPo': '📄 Generate Printable School / Co-op PO Quote',
+  },
+  es: {
+    'nav.catalog': 'Catálogo (12)',
+    'nav.cart': 'Carrito',
+    'hero.title': 'Kits de Hardware Abierto Que Financian Proyectos Comunitarios Gratuitos.',
+    'hero.lead':
+      'Todos los planos MIT, firmware y simuladores son 100% gratis para siempre. Al comprar un kit pre-flasheado sin baterías de litio o los 14 pósteres laminados, el 100% de las utilidades netas financia nuestra ONG 501(c)(3).',
+    'catalog.title': 'Los 12 Kits de Hardware Abierto (Fase 1)',
+    'cart.title': '🛒 Carrito de Impacto y ONG',
+    'cart.btnPo': '📄 Generar Cotización PO Imprimible (Escuelas / Co-ops)',
+  },
+  fr: {
+    'nav.catalog': 'Catalogue (12)',
+    'nav.cart': 'Panier',
+    'hero.title': 'Des Kits Open-Source Qui Financent Des Projets Communautaires Gratuits.',
+    'hero.lead':
+      'Tous les plans MIT, firmwares et simulateurs restent 100 % gratuits pour toujours. En achetant un kit pré-flashé sans lithium ou les 14 posters plastifiés, 100 % des bénéfices nets financent notre ONG 501(c)(3).',
+    'catalog.title': 'Les 12 Kits Matériels Open-Source (Vague 1)',
+    'cart.title': '🛒 Panier d’Impact & Part ONG',
+    'cart.btnPo': '📄 Générer un Devis PO Imprimable (Écoles / Co-ops)',
+  },
+};
+
 const STRIPE_MODE: string = stripeData.mode || 'test';
 const STRIPE_LINKS: Record<string, StripeLinkRecord> = stripeData.links || {};
 
 let activeCategory: ShopCategory = 'all';
+let currentLang: Lang = 'en';
 const cart = new Map<string, number>();
 
 // Pre-seed cart with 1× Day-1 Poster Deck so first-time visitors immediately see live NGO impact math
@@ -57,6 +93,24 @@ function buildCopyListingText(sku: ShopSku): string {
   ].join('\n');
 }
 
+function applyLang(lang: Lang): void {
+  currentLang = lang;
+  window.localStorage.setItem('osae_lang', lang);
+  document.documentElement.lang = lang;
+  const dict = SHOP_I18N[lang];
+  document.querySelectorAll<HTMLElement>('[data-shop-i18n]').forEach((el) => {
+    const k = el.dataset.shopI18n!;
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-shop-lang]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.shopLang === lang));
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-keep-lang]').forEach((a) => {
+    const base = a.getAttribute('href')?.split('?')[0] || './';
+    a.setAttribute('href', lang === 'en' ? base : `${base}?lang=${lang}`);
+  });
+}
+
 function renderCatalog(): void {
   const grid = document.getElementById('sku-grid');
   if (!grid) return;
@@ -72,7 +126,10 @@ function renderCatalog(): void {
       const feesPct = (s.fulfillmentFeesUsd / s.retailUsd) * 100;
       const ngoBarPct = (s.netToNgoUsd / s.retailUsd) * 100;
       const stripeRec = STRIPE_LINKS[s.sku];
-      const checkoutLabel = STRIPE_MODE === 'live' ? `💳 Buy Now ($${s.retailUsd}) ↗` : `🧪 Test Checkout ($${s.retailUsd}) ↗`;
+      const checkoutLabel =
+        STRIPE_MODE === 'live'
+          ? `💳 Direct Buy ($${s.retailUsd}) ↗`
+          : `🧪 Test Checkout ($${s.retailUsd}) ↗`;
 
       const cartControl =
         qty === 0
@@ -86,13 +143,16 @@ function renderCatalog(): void {
       return `
         <article class="sku-card">
           <div class="sku-media">
-            <img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.name)}" loading="lazy" width="640" height="360" />
+            <button type="button" class="sku-zoom-trigger" data-zoom-img="${escapeHtml(s.image)}" data-zoom-title="${escapeHtml(s.name)}" aria-label="Zoom poster for ${escapeHtml(s.name)}">
+              <img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.name)}" loading="lazy" width="640" height="360" />
+            </button>
             <div class="sku-media-badges">
               <span class="sku-code-pill">${escapeHtml(s.sku)}</span>
               <span class="ioss-pill ${s.euIossEligible ? '' : 'b2b'}">${
-                s.euIossEligible ? '🇪🇺 EU IOSS &lt;€150 · Zero Li' : '🏛️ Institutional B2B · Zero Li'
+                s.euIossEligible ? '🇪🇺 Lectronz IOSS &lt;€150 · Zero Li' : '🏛️ Institutional B2B · Zero Li'
               }</span>
             </div>
+            <span class="sku-zoom-badge">🔍 Zoom</span>
           </div>
 
           <div class="sku-body">
@@ -106,6 +166,11 @@ function renderCatalog(): void {
             </div>
 
             <p class="sku-tagline">${escapeHtml(s.shortTagline)}</p>
+
+            <!-- Always-visible local sourcing & scope note so buyers never get surprised -->
+            <div class="local-callout">
+              <strong>📍 Buy Locally / Scope:</strong> ${escapeHtml(s.buyLocallyNote)}
+            </div>
 
             <div class="cost-bar-wrap" aria-label="Price breakdown for ${escapeHtml(s.sku)}">
               <div class="cost-bar">
@@ -123,16 +188,20 @@ function renderCatalog(): void {
             </div>
 
             <details class="sku-details">
-              <summary>📦 What's in the Box &amp; Local Parts (${s.weightGrams} g · HS ${escapeHtml(s.hsCode)})</summary>
+              <summary>📦 What's in the Box (${s.weightGrams} g · HS ${escapeHtml(s.hsCode)})</summary>
               <ul>
                 ${s.whatsInBox.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
               </ul>
-              <p class="sku-meta-note"><strong>Buy locally:</strong> ${escapeHtml(s.buyLocallyNote)}</p>
               <p class="sku-meta-note"><strong>Notice:</strong> ${escapeHtml(s.complianceBadge)}</p>
             </details>
 
             <div class="channel-chips" aria-label="Planned sales channels">
               ${s.shops.map((sh) => `<span class="channel-chip">${escapeHtml(sh)}</span>`).join('')}
+              ${
+                s.euIossEligible
+                  ? `<span class="channel-chip">US/Global: Stripe · EU VAT: Lectronz</span>`
+                  : `<span class="channel-chip">PO / Net-30 Available</span>`
+              }
             </div>
 
             <div class="sku-actions">
@@ -147,8 +216,12 @@ function renderCatalog(): void {
                 }
               </div>
               <div class="sku-actions-secondary">
-                <button type="button" class="btn-mini" data-copy-listing="${escapeHtml(s.sku)}">📋 Copy Tindie/Etsy Listing</button>
-                <a href="${escapeHtml(s.simUrl)}" target="_blank" rel="noopener" class="btn-mini" style="text-decoration:none;">🔬 Free Sim ↗</a>
+                <button type="button" class="btn-mini" data-copy-listing="${escapeHtml(s.sku)}">📋 Copy Listing</button>
+                ${
+                  s.sku === 'OSAE-POSTERS-14'
+                    ? `<a href="./#visual-guides" class="btn-mini" style="text-decoration:none;">🖼️ Preview All 14 Posters ↗</a>`
+                    : `<a href="${escapeHtml(s.simUrl)}" target="_blank" rel="noopener" class="btn-mini" style="text-decoration:none;">🔬 Free Sim ↗</a>`
+                }
               </div>
             </div>
           </div>
@@ -184,6 +257,22 @@ function renderCatalog(): void {
     });
   });
 
+  grid.querySelectorAll<HTMLButtonElement>('[data-zoom-img]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dlg = document.getElementById('shop-zoom-dialog') as HTMLDialogElement | null;
+      const img = document.getElementById('shop-zoom-img') as HTMLImageElement | null;
+      const title = document.getElementById('shop-zoom-title');
+      const raw = document.getElementById('shop-zoom-raw') as HTMLAnchorElement | null;
+      if (img) {
+        img.src = btn.dataset.zoomImg || '';
+        img.alt = btn.dataset.zoomTitle || '';
+      }
+      if (title) title.textContent = btn.dataset.zoomTitle || 'Kit Poster';
+      if (raw) raw.href = btn.dataset.zoomImg || '#';
+      dlg?.showModal();
+    });
+  });
+
   grid.querySelectorAll<HTMLButtonElement>('[data-copy-listing]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const skuCode = btn.dataset.copyListing!;
@@ -193,7 +282,7 @@ function renderCatalog(): void {
         await navigator.clipboard.writeText(buildCopyListingText(found));
         showToast(`Copied ${skuCode} listing for Tindie/Lectronz/Etsy!`);
       } catch {
-        showToast('Clipboard blocked — view full listings in shop-exports/');
+        showToast('Clipboard blocked — download CSVs below');
       }
     });
   });
@@ -217,7 +306,7 @@ function renderCart(): void {
   if (clearBtn) clearBtn.hidden = summary.totalUnits === 0;
 
   if (summary.totalUnits === 0) {
-    itemsEl.innerHTML = `<div class="cart-empty">Your Impact Cart is empty. Add any kit on the left to calculate live 501(c)(3) NGO proceeds or generate a School/Co-op PO Quote.</div>`;
+    itemsEl.innerHTML = `<div class="cart-empty">Your Impact Cart is empty. Add any kit on the left to calculate live 501(c)(3) NGO proceeds or generate a Printable School/Co-op PO Quote.</div>`;
   } else {
     itemsEl.innerHTML = entries
       .map(({ sku, qty }) => {
@@ -287,13 +376,14 @@ function buildPoQuoteText(): string {
 
   const lines = [
     '====================================================================',
-    'OPENSOURCEALTERNATIVEENERGY — INSTITUTIONAL / CO-OP PO QUOTE REQUEST',
+    'OPENSOURCEALTERNATIVEENERGY — INSTITUTIONAL / CO-OP PO QUOTE',
     '====================================================================',
     `Date:           ${dateStr}`,
     `Organization:   ${org}`,
     `Contact:        ${contact}`,
     `Ship-To Country:${country}`,
-    `Status:         Pre-Launch PBC Planning Quote (Zero Live Charge)`,
+    `Status:         Pre-Launch PBC Planning Quote (W-9 & Net-30 Available at Launch)`,
+    `Lead Time:      14–18 days Air DDP (1–25 kits) | 32–42 days Sea DDP (100+)`,
     '',
     'LINE ITEMS:',
   ];
@@ -318,7 +408,7 @@ function buildPoQuoteText(): string {
     'SHIPPING & SAFETY DECLARATIONS:',
     '- ZERO lithium-ion / LiFePO4 batteries shipped (non-hazmat air/ground parcel).',
     '- Educational / laboratory MIT open-source hardware kits (not UL/CE/FCC/NSF certified).',
-    '- Full open BOM, CAD, firmware & simulators: https://open-alternative-energy.yamesai.workers.dev/',
+    '- Full open BOM, physics calibration refs & simulators: https://open-alternative-energy.yamesai.workers.dev/',
     '===================================================================='
   );
   return lines.join('\n');
@@ -372,15 +462,16 @@ function setupTheme(): void {
   });
 }
 
-function setupPoDialog(): void {
-  const dialog = document.getElementById('po-dialog') as HTMLDialogElement | null;
-  const openBtns = [document.getElementById('btn-open-po'), document.getElementById('btn-open-po-top')];
-  const statusEl = document.getElementById('po-status');
+function setupDialogs(): void {
+  const poDialog = document.getElementById('po-dialog') as HTMLDialogElement | null;
+  const wlDialog = document.getElementById('waitlist-dialog') as HTMLDialogElement | null;
+  const poStatus = document.getElementById('po-status');
+  const wlStatus = document.getElementById('wl-status');
 
-  openBtns.forEach((btn) =>
+  [document.getElementById('btn-open-po'), document.getElementById('btn-open-po-top')].forEach((btn) =>
     btn?.addEventListener('click', () => {
       updatePoQuoteText();
-      dialog?.showModal();
+      poDialog?.showModal();
     })
   );
 
@@ -388,13 +479,16 @@ function setupPoDialog(): void {
     document.getElementById(id)?.addEventListener('input', updatePoQuoteText);
   });
 
+  document.getElementById('btn-print-po')?.addEventListener('click', () => {
+    window.print();
+  });
+
   document.getElementById('btn-copy-po')?.addEventListener('click', async () => {
-    const text = buildPoQuoteText();
     try {
-      await navigator.clipboard.writeText(text);
-      if (statusEl) statusEl.textContent = '✅ Copied to clipboard!';
+      await navigator.clipboard.writeText(buildPoQuoteText());
+      if (poStatus) poStatus.textContent = '✅ Copied PO to clipboard!';
     } catch {
-      if (statusEl) statusEl.textContent = 'Select & copy from the box above.';
+      if (poStatus) poStatus.textContent = 'Select & copy from the box above.';
     }
   });
 
@@ -406,7 +500,50 @@ function setupPoDialog(): void {
     a.download = `OSAE-PO-Quote-${new Date().toISOString().slice(0, 10)}.txt`;
     a.click();
     URL.revokeObjectURL(url);
-    if (statusEl) statusEl.textContent = '⬇️ Downloaded .txt quote!';
+    if (poStatus) poStatus.textContent = '⬇️ Downloaded .txt quote!';
+  });
+
+  function buildWaitlistNote(): string {
+    const name = (document.getElementById('wl-name') as HTMLInputElement | null)?.value.trim() || '[Your Name]';
+    const contact = (document.getElementById('wl-contact') as HTMLInputElement | null)?.value.trim() || '[Email / WhatsApp]';
+    const chan = (document.getElementById('wl-channel') as HTMLSelectElement | null)?.value || 'Direct Stripe';
+    const items = getCartEntries().map((e) => `${e.qty}x ${e.sku}`).join(', ') || 'OSAE-POSTERS-14';
+    const note = [
+      'OpenSourceAlternativeEnergy — Batch #1 Launch Alert Request',
+      `Name:     ${name}`,
+      `Contact:  ${contact} (private — never posted publicly)`,
+      `Channel:  ${chan}`,
+      `Interested SKUs: ${items}`,
+      'Zero obligation today — notify me when live PBC / Lectronz IOSS / Etsy stock opens!',
+    ].join('\n');
+    const ta = document.getElementById('wl-preview') as HTMLTextAreaElement | null;
+    if (ta) ta.value = note;
+    const mailto = document.getElementById('btn-mailto-wl') as HTMLAnchorElement | null;
+    if (mailto) {
+      mailto.href = `mailto:kits@opensourcealternativeenergy.org?subject=${encodeURIComponent(
+        `[Batch #1 Waitlist] ${items}`
+      )}&body=${encodeURIComponent(note)}`;
+    }
+    return note;
+  }
+
+  document.getElementById('btn-open-waitlist')?.addEventListener('click', () => {
+    buildWaitlistNote();
+    wlDialog?.showModal();
+  });
+
+  ['wl-name', 'wl-contact', 'wl-channel'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', buildWaitlistNote);
+    document.getElementById(id)?.addEventListener('change', buildWaitlistNote);
+  });
+
+  document.getElementById('btn-copy-wl')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(buildWaitlistNote());
+      if (wlStatus) wlStatus.textContent = '✅ Copied private waitlist note!';
+    } catch {
+      if (wlStatus) wlStatus.textContent = 'Select & copy from the box above.';
+    }
   });
 }
 
@@ -423,15 +560,34 @@ function init(): void {
     if (banner) banner.hidden = false;
   }
 
+  const qLang = params.get('lang') || window.localStorage.getItem('osae_lang') || 'en';
+  applyLang(qLang === 'es' || qLang === 'fr' ? qLang : 'en');
+  document.querySelectorAll<HTMLButtonElement>('[data-shop-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => applyLang((btn.dataset.shopLang as Lang) || 'en'));
+  });
+
   document.getElementById('btn-clear-cart')?.addEventListener('click', () => {
     cart.clear();
     renderAll();
     showToast('Cleared Impact Cart');
   });
 
+  document.getElementById('btn-preset-school')?.addEventListener('click', () => {
+    cart.clear();
+    cart.set('OSAE-COOP-6IN1', 1);
+    renderAll();
+    showToast('Loaded Complete 6-in-1 School Workshop Bundle ($495)');
+  });
+
+  document.getElementById('btn-preset-posters')?.addEventListener('click', () => {
+    cart.set('OSAE-POSTERS-14', (cart.get('OSAE-POSTERS-14') || 0) + 1);
+    renderAll();
+    showToast('Added 14-Poster Waterproof Deck ($29)');
+  });
+
   setupTheme();
   setupTabs();
-  setupPoDialog();
+  setupDialogs();
   renderAll();
 }
 
