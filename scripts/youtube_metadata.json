@@ -1,0 +1,50 @@
+[
+  {
+    "file": "00-launch-trailer-16x9.mp4",
+    "thumbnail": "youtube-launch-thumbnail.jpg",
+    "title": "One $5 ESP32/Pico 2 Brain → 5 Open-Source Off-Grid Kits (100% Free MIT Plans!)",
+    "description": "Most off-grid clean-tech costs $1,500–$40,000+ and locks you into proprietary parts. We built 5 free, MIT-licensed open-source kits designed for non-engineers — all sharing one $5 ESP32 or Raspberry Pi Pico 2 brain, 1-click browser USB flashing, illustrated IKEA-style safety posters, and printable EN / ES / FR 'Show This to the Shopkeeper' cards!\n\n🔗 TRY ALL 5 LIVE SIMULATORS & 1-CLICK FLASHER (FREE):\nUnified Hub (EN / ES / FR): https://open-alternative-energy.yamesai.workers.dev/\nKit 01 — 48V E-Bike & Solar Conversion: https://open-ebike-kit.yamesai.workers.dev/\nKit 02 — Solar Cold Room (Ice-Jug PCM Battery): https://open-solar-coldroom-kit.yamesai.workers.dev/\nKit 03 — 12V Permaculture Soil & Bio-Acoustics Hub: https://open-permaculture-biohub-kit.yamesai.workers.dev/\nKit 04 — 48V Electric Farm & Permaculture Cart: https://open-electric-farm-cart-kit.yamesai.workers.dev/\nKit 05 — 12V Solar Rainwater UV-C LED Purifier: https://open-solar-rainwater-purifier-kit.yamesai.workers.dev/\n\n⏱️ CHAPTERS:\n0:00 One $5 Brain → 5 Off-Grid Open-Source Kits\n0:07 Kit 01: 48V E-Bike Conversion + 3D Simulator\n0:14 Kit 02: Solar Cold Room With Salt-Water Ice Jugs\n0:21 Kit 03: 12V Permaculture Drip & Bird Bio-Acoustics\n0:29 Kit 04: 48V Motorized Farm Cart (Shared Battery!)\n0:36 Kit 05: 12V Solar Rainwater UV-C LED Purifier\n0:44 10 Illustrated Posters, EN/ES/FR Shop Cards & 1-Click Flasher\n\n⚠️ SAFETY & CERTIFICATION NOTICE:\nThese are free, MIT-licensed educational blueprints only (NOT UL/CE/FCC/NSF/WHO certified). Always read each repository's SAFETY.md, hire licensed pros for HVAC/high-voltage steps, and pass a Coliform / E. coli water lab test before drinking from any DIY rainwater purifier.\n\n#OpenSourceHardware #OffGrid #SolarEnergy #Permaculture #ESP32 #RaspberryPiPico #DIY #CleanWater #EBike #UNSDGs",
+    "tags": [
+      "open source hardware",
+      "off grid solar",
+      "esp32",
+      "raspberry pi pico 2",
+      "diy ebike conversion",
+      "solar cold room",
+      "permaculture drip irrigation",
+      "solar rainwater uv purifier",
+      "electric wheelbarrow diy",
+      "solarpunk"
+    ]
+  },
+  {
+    "file": "short-01-ebike.mp4",
+    "title": "Stop Paying $3,000 for Locked E-Bikes — Build an Open 48V Kit (Free MIT Plans) #Shorts",
+    "description": "Convert any standard bicycle into a repairable 48V e-bike with generic local parts, a VESC controller, 60V+ red-wire fuse, fail-safe brake cut-offs, and a $5 ESP32/Pico 2 brain.\n\nFree 3D Simulator & Bike-Shop Cards: https://open-ebike-kit.yamesai.workers.dev/\nAll 5 Kits + 1-Click USB Flasher: https://open-alternative-energy.yamesai.workers.dev/\n\n⚠️ Open educational plans only (not certified). Use a sealed BMS pack only and test wheel-off-ground first.\n\n#EBike #DIY #OpenSource #SolarMobility #Shorts",
+    "tags": ["ebike conversion", "diy ebike", "vesc", "open source hardware", "esp32", "shorts"]
+  },
+  {
+    "file": "short-02-coldroom.mp4",
+    "title": "How Plastic Ice Jugs Replace $3,000 Solar Cold Room Batteries ❄️ #Shorts",
+    "description": "Instead of buying $3,000+ of lithium batteries to keep farm produce cool overnight, freeze 5L food-grade jugs of 4% salt water during midday sun! Free 48-hour thermal simulator + local parts BOM.\n\nFree 48h Cold Room Simulator: https://open-solar-coldroom-kit.yamesai.workers.dev/\nAll 5 Kits + 1-Click USB Flasher: https://open-alternative-energy.yamesai.workers.dev/\n\n⚠️ Always include an interior walk-in release latch, mount electronics OUTSIDE the cold box, and hire a licensed HVAC technician for refrigerant.\n\n#SolarColdRoom #OffGrid #Permaculture #AgTech #OpenSource #Shorts",
+    "tags": ["solar cold room", "thermal battery", "pcm ice jugs", "off grid farming", "open source", "shorts"]
+  },
+  {
+    "file": "short-03-biohub.mp4",
+    "title": "Cut Garden Water 50% + Track Birds on a $5 Solar ESP32 🌱 #Shorts",
+    "description": "Our safest 12V solar first build! Waters raised beds only when root-zone soil actually dries out—and measures 2–8 kHz bird & pollinator return privately on-device with zero voice recording.\n\nFree 7-Day Soil Simulator & Shop Cards: https://open-permaculture-biohub-kit.yamesai.workers.dev/\nAll 5 Kits + 1-Click USB Flasher: https://open-alternative-energy.yamesai.workers.dev/\n\n#Permaculture #SolarGarden #ESP32 #Biodiversity #DripIrrigation #Shorts",
+    "tags": ["permaculture", "solar drip irrigation", "esp32 garden", "biodiversity", "open source hardware", "shorts"]
+  },
+  {
+    "file": "short-04-farmcart.mp4",
+    "title": "One 48V Battery Powers Your E-Bike AND a Motorized Farm Cart 🚜 #Shorts",
+    "description": "Haul 150 kg of compost or harvest up muddy hills effortlessly using the exact same swappable 48V battery, VESC controller, and $5 brain as our Open E-Bike Kit! Features bolted steel torque arms, hold-to-run dead-man lever, and 6 km/h walk speed cap.\n\nFree Hill-Slope & Torque Simulator: https://open-electric-farm-cart-kit.yamesai.workers.dev/\nAll 5 Kits + 1-Click USB Flasher: https://open-alternative-energy.yamesai.workers.dev/\n\n#ElectricWheelbarrow #MarketGarden #Permaculture #DIY #OpenSource #Shorts",
+    "tags": ["electric wheelbarrow", "farm cart", "market garden", "48v hub motor", "open source hardware", "shorts"]
+  },
+  {
+    "file": "short-05-rainwater-uvc.mp4",
+    "title": "12V Solar Rainwater UV-C Purifier With a Fail-Safe Shutoff Valve 💧 #Shorts",
+    "description": "Mercury-free 265–275nm UV-C LED + 5µm sediment + 1µm carbon block on a tiny 20W solar panel. If turbidity passes 1 NTU, flow exceeds 2 L/min, or UV current drops, the Normally-Closed (NC) solenoid valve slams SHUT automatically!\n\nFree Live UV-C Interlock Simulator + EN/ES/FR Shop Cards: https://open-solar-rainwater-purifier-kit.yamesai.workers.dev/\nAll 5 Kits + 1-Click USB Flasher: https://open-alternative-energy.yamesai.workers.dev/\n\n⚠️ NOT NSF/ANSI 55 or WHO certified. Never look at an active UV-C LED and ALWAYS pass a Coliform / E. coli water test before drinking!\n\n#RainwaterHarvesting #CleanWater #SolarPower #OffGrid #OpenSource #Shorts",
+    "tags": ["rainwater harvesting", "uvc water purifier", "solar water filter", "off grid water", "esp32", "shorts"]
+  }
+]
