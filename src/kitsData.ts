@@ -30,31 +30,31 @@ export interface KitEntry {
 export const LIVE_KITS: KitEntry[] = [
   {
     id: 'agro',
-    number: 'KIT 06 · 3-IN-1 AGROECOLOGY MODULES',
-    name: 'Open Agroecology Modules (Dryer · Nursery Mist · Compost/Biochar)',
-    tagline: 'Solar Crop & Seed Dehydrator · Tree Nursery VPD Mist · ASP Compost & Kon-Tiki Biochar on One $5 Brain',
+    number: 'KIT 06 · 6-IN-1 AGROECOLOGY MODULES (v1.1.0)',
+    name: 'Open Agroecology Modules (6 Regenerative Farm Tools on One $5 Brain)',
+    tagline: 'Solar Crop Dryer · Tree Nursery Mist · Compost/Biochar · Soil CO₂ FluxBox · Silvopasture · Zero-Pesticide IPM',
     categories: ['permaculture', 'food', 'easiest'],
     voltage: '12 V Solar DC (LiFePO4)',
     skillTier: 'easy',
-    skillBadge: '🟢 12 V Solar Modular Build',
+    skillBadge: '🟢 12 V Solar 6-Module Platform',
     sdgs: ['SDG 2', 'SDG 6', 'SDG 12', 'SDG 13', 'SDG 15'],
     summary:
-      'Solves the top 3 underserved bottlenecks in regenerative farming & agroforestry on one shared $5 ESP32/Pico 2: aflatoxin-safe solar crop/seed drying with night-dew servo lock, VPD-driven tree nursery misting, and thermophilic ASP compost / Kon-Tiki biochar thermal control.',
-    partsCostNote: '~$48–$95 per plug-in module (UNVERIFIED)',
-    commercialNote: 'Replaces $450–$4,000+ commercial dryers, mist controllers & compost probes',
+      'Solves all 6 top underserved bottlenecks in regenerative farming & agroforestry on one shared $5 ESP32/Pico 2: Solar Crop/Seed Dehydrator, Tree Nursery VPD Mist, ASP Compost & Kon-Tiki Biochar, Open FluxBox Soil CO₂ & Infiltration, Non-Contact Silvopasture Fence/Trough Guardian, and Zero-Pesticide Pheromone IPM Trap.',
+    partsCostNote: '~$45–$125 per plug-in module (UNVERIFIED)',
+    commercialNote: 'Replaces $450–$25,000 commercial ag hardware (LI-COR, Gallagher, Trapview, Reotemp)',
     safetyHighlight:
-      '10 A fuse on RED (+) wire, 1N5408 flyback diodes (silver stripe to +12 V), keep heirloom seeds <= 38 C, and run biochar kilns strictly outdoors >= 10 m clear.',
+      '10 A fuse on RED (+), 1N5408 diodes (silver stripe to +12 V), seeds <= 38 C, biochar kilns outdoors >= 10 m, and non-contact fence monitoring ONLY (never DIY shockers).',
     simUrl: 'https://open-agroecology-modules.yamesai.workers.dev/',
     beginnerUrl: 'https://github.com/yamesAI/open-agroecology-modules/blob/main/START-HERE.md',
     repoUrl: 'https://github.com/yamesAI/open-agroecology-modules',
     overviewImg: './images/agro-3-modules-overview.jpg',
     overviewAlt:
-      'Open Agroecology Modules overview poster showing one 50W 12V solar panel, 10A fuse, and $5 ESP32/Pico 2 IP65 control box branching into Module 1 Solar Crop & Seed Dryer, Module 2 Tree Nursery VPD Mist, and Module 3 Compost ASP & Kon-Tiki Biochar Kiln',
-    stepsImg: './images/agro-step-by-step-guide.jpg',
+      'Open Agroecology Modules overview poster showing one 50W 12V solar panel, 10A fuse, and $5 ESP32/Pico 2 IP65 control box branching into Solar Crop Dryer, Tree Nursery VPD Mist, and Compost ASP / Biochar Kiln',
+    stepsImg: './images/agro-modules-4-5-6-overview.jpg',
     stepsAlt:
-      '4-step safe setup poster for Open Agroecology Modules covering 10A red fuse and 5.0V buck check, 1N5408 diode with silver stripe to +12V, bottom cable glands with drip loops, and seed drying, 120-mesh filter, and outdoor biochar quench checks',
+      'Open Agroecology Modules 4 to 6 overview poster showing Open FluxBox Soil CO2 and Infiltration, Silvopasture Non-Contact Fence and Water-Trough Guardian, and Zero-Pesticide Solar Pheromone IPM Camera Trap',
     stepsCaption:
-      '10 A red-wire fuse & 5.0 V check, 1N5408 diode silver stripe to +12 V, bottom drip loops, & crop/nursery/biochar safety checks.',
+      'Modules 4–6: Open FluxBox Soil CO₂ & Infiltration, Non-Contact Silvopasture Guardian, & Pollinator-Safe Pheromone IPM Trap.',
   },
   {
     id: 'biohub',

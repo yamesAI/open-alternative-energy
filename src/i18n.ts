@@ -22,18 +22,18 @@ export interface KitCopyOverride {
 export const KIT_TRANSLATIONS: Record<Exclude<Lang, 'en'>, Record<KitEntry['id'], KitCopyOverride>> = {
   es: {
     agro: {
-      number: 'KIT 06 · MÓDULOS AGROECOLÓGICOS 3 EN 1',
-      name: 'Módulos Abiertos de Agroecología (Secador · Vivero · Composta/Biochar)',
-      tagline: 'Secador Solar de Cosechas y Semillas · Nebulización VPD de Viveros · Composta ASP y Horno Biochar en un Cerebro de $5',
-      skillBadge: '🟢 Montaje Modular Solar 12 V',
+      number: 'KIT 06 · MÓDULOS AGROECOLÓGICOS 6 EN 1 (v1.1.0)',
+      name: 'Módulos Abiertos de Agroecología (6 Herramientas en un Cerebro de $5)',
+      tagline: 'Secador Solar · Vivero VPD · Composta/Biochar · FluxBox CO₂ · Silvopastoreo · Trampa IPM Sin Pesticidas',
+      skillBadge: '🟢 Plataforma Modular Solar 12 V (6 Módulos)',
       summary:
-        'Resuelve los 3 mayores cuellos de botella de la agricultura regenerativa y agroforestería con un solo ESP32/Pico 2 de $5: secado solar sin aflatoxinas con compuerta anti-rocío, nebulización VPD para viveros de árboles y control térmico de composta ASP / biochar Kon-Tiki.',
-      partsCostNote: '~$48–$95 por módulo enchufable (NO VERIFICADO)',
-      commercialNote: 'Reemplaza secadores, controladores de niebla y sondas comerciales de $450–$4,000+',
+        'Resuelve los 6 mayores cuellos de botella de la agricultura regenerativa y agroforestería con un solo ESP32/Pico 2 de $5: secado solar anti-aflatoxinas, nebulización VPD de viveros, composta ASP / biochar Kon-Tiki, cámara CO₂ de suelo FluxBox, monitor de cerca/bebedero silvopastoril y trampa IPM solar.',
+      partsCostNote: '~$45–$125 por módulo enchufable (NO VERIFICADO)',
+      commercialNote: 'Reemplaza equipos comerciales de $450–$25,000 (LI-COR, Gallagher, Trapview, Reotemp)',
       safetyHighlight:
-        'Fusible de 10 A en el cable ROJO (+), diodos 1N5408 (franja plateada a +12 V), semillas ≤ 38 °C y horno biochar solo al aire libre a ≥ 10 m.',
+        'Fusible 10 A en ROJO (+), diodos 1N5408 (franja plateada a +12 V), semillas ≤ 38 °C, biochar al aire libre ≥ 10 m y monitor de cerca SIN contacto (jamás energizador casero).',
       stepsCaption:
-        'Fusible 10 A y verificación 5.0 V, diodo 1N5408 franja plateada a +12 V, lazos de goteo inferiores y controles de seguridad.',
+        'Módulos 4–6: FluxBox CO₂ e infiltración, monitor silvopastoril sin contacto y trampa IPM segura para polinizadores.',
     },
     biohub: {
       number: 'KIT 03 · PRIMER PROYECTO MÁS SEGURO',
@@ -108,18 +108,18 @@ export const KIT_TRANSLATIONS: Record<Exclude<Lang, 'en'>, Record<KitEntry['id']
   },
   fr: {
     agro: {
-      number: 'KIT 06 · MODULES AGROÉCOLOGIQUES 3-EN-1',
-      name: 'Modules Ouverts d’Agroécologie (Séchoir · Pépinière · Compost/Biochar)',
-      tagline: 'Séchoir Solaire Récoltes & Semences · Brumisation VPD Pépinière · Compost ASP & Four Biochar sur un Cerveau à 5 $',
-      skillBadge: '🟢 Montage Modulaire Solaire 12 V',
+      number: 'KIT 06 · MODULES AGROÉCOLOGIQUES 6-EN-1 (v1.1.0)',
+      name: 'Modules Ouverts d’Agroécologie (6 Outils sur un Cerveau à 5 $)',
+      tagline: 'Séchoir Solaire · Pépinière VPD · Compost/Biochar · FluxBox CO₂ · Sylvopastoralisme · Piège IPM Zéro-Pesticide',
+      skillBadge: '🟢 Plateforme Modulaire Solaire 12 V (6 Modules)',
       summary:
-        'Résout les 3 grands verrous de l’agriculture régénératrice et de l’agroforesterie sur un seul ESP32/Pico 2 à 5 $ : séchage solaire anti-aflatoxines à volet anti-rosée, brumisation VPD de pépinière d’arbres et suivi thermique compost ASP / biochar Kon-Tiki.',
-      partsCostNote: '~48–95 $ par module enfichable (NON VÉRIFIÉ)',
-      commercialNote: 'Remplace des séchoirs, brumisateurs et sondes commerciaux à 450–4 000 $+',
+        'Résout les 6 grands verrous de l’agriculture régénératrice et de l’agroforesterie sur un seul ESP32/Pico 2 à 5 $ : séchoir solaire anti-aflatoxines, brumisation VPD pépinière, compost ASP / biochar Kon-Tiki, chambre CO₂ FluxBox, garde-clôture/abreuvoir sylvopastoral et piège IPM solaire.',
+      partsCostNote: '~45–125 $ par module enfichable (NON VÉRIFIÉ)',
+      commercialNote: 'Remplace du matériel commercial à 450–25 000 $ (LI-COR, Gallagher, Trapview, Reotemp)',
       safetyHighlight:
-        'Fusible 10 A sur le fil ROUGE (+), diodes 1N5408 (bande argent vers +12 V), semences ≤ 38 °C et four biochar strictement en extérieur à ≥ 10 m.',
+        'Fusible 10 A sur ROUGE (+), diodes 1N5408 (bande argent vers +12 V), semences ≤ 38 °C, biochar en extérieur ≥ 10 m et capteur clôture SANS contact (jamais d’électrificateur DIY).',
       stepsCaption:
-        'Fusible 10 A et test 5,0 V, diode 1N5408 bande argent vers +12 V, boucles d’égouttement par le bas et contrôles sécurité.',
+        'Modules 4–6 : FluxBox CO₂ & infiltration, garde-clôture sans contact et piège IPM sûr pour les pollinisateurs.',
     },
     biohub: {
       number: 'KIT 03 · PREMIER PROJET LE PLUS SÛR',
