@@ -1,0 +1,62 @@
+{
+  "mode": "test",
+  "generatedFrom": "scripts/sync_stripe_catalog.py",
+  "note": "TEST mode sandbox links \u2014 zero real card charges. Re-run with sk_live_ + --confirm-live when PBC launches.",
+  "links": {
+    "OSAE-POSTERS-14": {
+      "productId": "prod_VskG7k6SKueEES",
+      "paymentLinkUrl": "https://buy.stripe.com/test_cNieVf1or7WJdn4exs6g800",
+      "retailUsd": 29
+    },
+    "OSAE-BRAIN-01": {
+      "productId": "prod_VskGdcplj0MuBV",
+      "paymentLinkUrl": "https://buy.stripe.com/test_8x26oJ3wz1yl6YGdto6g801",
+      "retailUsd": 59
+    },
+    "OSAE-AGRO-M1": {
+      "productId": "prod_VskGN2lmYrbSqA",
+      "paymentLinkUrl": "https://buy.stripe.com/test_3cI5kFd795OB4Qyahc6g802",
+      "retailUsd": 89
+    },
+    "OSAE-AGRO-M2": {
+      "productId": "prod_VskHhLvQ5WqYBG",
+      "paymentLinkUrl": "https://buy.stripe.com/test_dRmcN75EHa4R0Ai4WS6g803",
+      "retailUsd": 109
+    },
+    "OSAE-AGRO-M3": {
+      "productId": "prod_VskH7pldlfAJbt",
+      "paymentLinkUrl": "https://buy.stripe.com/test_fZu28tebd0uh1Em9d86g804",
+      "retailUsd": 95
+    },
+    "OSAE-AGRO-M4": {
+      "productId": "prod_VskHXUycl6tqtp",
+      "paymentLinkUrl": "https://buy.stripe.com/test_5kQaEZ2sv2Cp1Emdto6g805",
+      "retailUsd": 129
+    },
+    "OSAE-AGRO-M5": {
+      "productId": "prod_VskHr2roKvkyqi",
+      "paymentLinkUrl": "https://buy.stripe.com/test_dRmaEZ8QTdh382Kahc6g806",
+      "retailUsd": 99
+    },
+    "OSAE-AGRO-M6": {
+      "productId": "prod_VskHqEOvTTeHXV",
+      "paymentLinkUrl": "https://buy.stripe.com/test_28EfZj0kn3Gt6YGahc6g807",
+      "retailUsd": 85
+    },
+    "OSAE-BIOHUB-03": {
+      "productId": "prod_VskHJ8qR0bFtls",
+      "paymentLinkUrl": "https://buy.stripe.com/test_14AaEZebdfpb82Kahc6g808",
+      "retailUsd": 89
+    },
+    "OSAE-WATER-05": {
+      "productId": "prod_VskHz5FWZRUwEO",
+      "paymentLinkUrl": "https://buy.stripe.com/test_28E7sN2sv5OB82K1KG6g809",
+      "retailUsd": 119
+    },
+    "OSAE-COOP-6IN1": {
+      "productId": "prod_VskH6cuC1proA7",
+      "paymentLinkUrl": "https://buy.stripe.com/test_00w7sN6ILb8V96Oahc6g80a",
+      "retailUsd": 495
+    }
+  }
+}

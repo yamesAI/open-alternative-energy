@@ -5,3 +5,5 @@ dist/
 *.log
 youtube-dist/
 public/media/
+__pycache__/
+*.pyc

@@ -1,11 +1,12 @@
 # OpenSourceAlternativeEnergy — Unified Open-Source Hardware Kits Hub
 
-> Free, MIT-licensed open-source alternative energy, off-grid self-sufficiency, and regenerative biodiversity kits designed to be understood, locally sourced, and safely built in any country. Nothing is sold here.
+> Free, MIT-licensed open-source alternative energy, off-grid self-sufficiency, and regenerative biodiversity kits designed to be understood, locally sourced, and safely built in any country. All blueprints stay 100% free forever; optional pre-flashed hardware kits are previewed at `/shop` with 100% of net proceeds funding our 501(c)(3) NGO.
 
 - Unified Hub Portal: https://open-alternative-energy.yamesai.workers.dev/
+- 11-SKU Kit Shop & Multi-Channel Pack (Test Mode Sandbox): https://open-alternative-energy.yamesai.workers.dev/shop
 - Unified Hub GitHub: https://github.com/yamesAI/open-alternative-energy
 
-## Live Open-Source Kits (All 5 with v1.0.0 Binaries & Live Simulators)
+## Live Open-Source Kits (All 6 with Releases & Live Simulators)
 1. **Open E-Bike Conversion Kit (48V + Optional Solar)** — SDG 7, 11, 13
    - Live 3D Simulator & Shopkeeper Cards: https://open-ebike-kit.yamesai.workers.dev/
    - GitHub Repo & v1.0.0 Release: https://github.com/yamesAI/open-ebike-kit
