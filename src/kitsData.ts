@@ -4,7 +4,7 @@
 export type KitCategory = 'all' | 'mobility' | 'food' | 'permaculture' | 'easiest';
 
 export interface KitEntry {
-  id: 'ebike' | 'coldroom' | 'biohub' | 'farmcart' | 'water';
+  id: 'ebike' | 'coldroom' | 'biohub' | 'farmcart' | 'water' | 'agro';
   number: string;
   name: string;
   tagline: string;
@@ -28,6 +28,34 @@ export interface KitEntry {
 }
 
 export const LIVE_KITS: KitEntry[] = [
+  {
+    id: 'agro',
+    number: 'KIT 06 · 3-IN-1 AGROECOLOGY MODULES',
+    name: 'Open Agroecology Modules (Dryer · Nursery Mist · Compost/Biochar)',
+    tagline: 'Solar Crop & Seed Dehydrator · Tree Nursery VPD Mist · ASP Compost & Kon-Tiki Biochar on One $5 Brain',
+    categories: ['permaculture', 'food', 'easiest'],
+    voltage: '12 V Solar DC (LiFePO4)',
+    skillTier: 'easy',
+    skillBadge: '🟢 12 V Solar Modular Build',
+    sdgs: ['SDG 2', 'SDG 6', 'SDG 12', 'SDG 13', 'SDG 15'],
+    summary:
+      'Solves the top 3 underserved bottlenecks in regenerative farming & agroforestry on one shared $5 ESP32/Pico 2: aflatoxin-safe solar crop/seed drying with night-dew servo lock, VPD-driven tree nursery misting, and thermophilic ASP compost / Kon-Tiki biochar thermal control.',
+    partsCostNote: '~$48–$95 per plug-in module (UNVERIFIED)',
+    commercialNote: 'Replaces $450–$4,000+ commercial dryers, mist controllers & compost probes',
+    safetyHighlight:
+      '10 A fuse on RED (+) wire, 1N5408 flyback diodes (silver stripe to +12 V), keep heirloom seeds <= 38 C, and run biochar kilns strictly outdoors >= 10 m clear.',
+    simUrl: 'https://open-agroecology-modules.yamesai.workers.dev/',
+    beginnerUrl: 'https://github.com/yamesAI/open-agroecology-modules/blob/main/START-HERE.md',
+    repoUrl: 'https://github.com/yamesAI/open-agroecology-modules',
+    overviewImg: './images/agro-3-modules-overview.jpg',
+    overviewAlt:
+      'Open Agroecology Modules overview poster showing one 50W 12V solar panel, 10A fuse, and $5 ESP32/Pico 2 IP65 control box branching into Module 1 Solar Crop & Seed Dryer, Module 2 Tree Nursery VPD Mist, and Module 3 Compost ASP & Kon-Tiki Biochar Kiln',
+    stepsImg: './images/agro-step-by-step-guide.jpg',
+    stepsAlt:
+      '4-step safe setup poster for Open Agroecology Modules covering 10A red fuse and 5.0V buck check, 1N5408 diode with silver stripe to +12V, bottom cable glands with drip loops, and seed drying, 120-mesh filter, and outdoor biochar quench checks',
+    stepsCaption:
+      '10 A red-wire fuse & 5.0 V check, 1N5408 diode silver stripe to +12 V, bottom drip loops, & crop/nursery/biochar safety checks.',
+  },
   {
     id: 'biohub',
     number: 'KIT 03 · SAFEST FIRST BUILD',

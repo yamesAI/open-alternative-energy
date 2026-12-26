@@ -21,6 +21,20 @@ export interface KitCopyOverride {
 
 export const KIT_TRANSLATIONS: Record<Exclude<Lang, 'en'>, Record<KitEntry['id'], KitCopyOverride>> = {
   es: {
+    agro: {
+      number: 'KIT 06 · MÓDULOS AGROECOLÓGICOS 3 EN 1',
+      name: 'Módulos Abiertos de Agroecología (Secador · Vivero · Composta/Biochar)',
+      tagline: 'Secador Solar de Cosechas y Semillas · Nebulización VPD de Viveros · Composta ASP y Horno Biochar en un Cerebro de $5',
+      skillBadge: '🟢 Montaje Modular Solar 12 V',
+      summary:
+        'Resuelve los 3 mayores cuellos de botella de la agricultura regenerativa y agroforestería con un solo ESP32/Pico 2 de $5: secado solar sin aflatoxinas con compuerta anti-rocío, nebulización VPD para viveros de árboles y control térmico de composta ASP / biochar Kon-Tiki.',
+      partsCostNote: '~$48–$95 por módulo enchufable (NO VERIFICADO)',
+      commercialNote: 'Reemplaza secadores, controladores de niebla y sondas comerciales de $450–$4,000+',
+      safetyHighlight:
+        'Fusible de 10 A en el cable ROJO (+), diodos 1N5408 (franja plateada a +12 V), semillas ≤ 38 °C y horno biochar solo al aire libre a ≥ 10 m.',
+      stepsCaption:
+        'Fusible 10 A y verificación 5.0 V, diodo 1N5408 franja plateada a +12 V, lazos de goteo inferiores y controles de seguridad.',
+    },
     biohub: {
       number: 'KIT 03 · PRIMER PROYECTO MÁS SEGURO',
       name: 'Centro Solar Abierto de Permacultura y Biodiversidad',
@@ -93,6 +107,20 @@ export const KIT_TRANSLATIONS: Record<Exclude<Lang, 'en'>, Record<KitEntry['id']
     },
   },
   fr: {
+    agro: {
+      number: 'KIT 06 · MODULES AGROÉCOLOGIQUES 3-EN-1',
+      name: 'Modules Ouverts d’Agroécologie (Séchoir · Pépinière · Compost/Biochar)',
+      tagline: 'Séchoir Solaire Récoltes & Semences · Brumisation VPD Pépinière · Compost ASP & Four Biochar sur un Cerveau à 5 $',
+      skillBadge: '🟢 Montage Modulaire Solaire 12 V',
+      summary:
+        'Résout les 3 grands verrous de l’agriculture régénératrice et de l’agroforesterie sur un seul ESP32/Pico 2 à 5 $ : séchage solaire anti-aflatoxines à volet anti-rosée, brumisation VPD de pépinière d’arbres et suivi thermique compost ASP / biochar Kon-Tiki.',
+      partsCostNote: '~48–95 $ par module enfichable (NON VÉRIFIÉ)',
+      commercialNote: 'Remplace des séchoirs, brumisateurs et sondes commerciaux à 450–4 000 $+',
+      safetyHighlight:
+        'Fusible 10 A sur le fil ROUGE (+), diodes 1N5408 (bande argent vers +12 V), semences ≤ 38 °C et four biochar strictement en extérieur à ≥ 10 m.',
+      stepsCaption:
+        'Fusible 10 A et test 5,0 V, diode 1N5408 bande argent vers +12 V, boucles d’égouttement par le bas et contrôles sécurité.',
+    },
     biohub: {
       number: 'KIT 03 · PREMIER PROJET LE PLUS SÛR',
       name: 'Station Solaire Ouverte Permaculture & Biodiversité',

@@ -21,9 +21,12 @@
 5. **Open 12V Solar Rainwater UV-LED Purifier Kit (Mercury-Free UV-C + Fail-Safe NC Valve)** — SDG 6, 7, 12, 13
    - Live UV-C Fluence Simulator & EN/ES/FR Shopkeeper Cards: https://open-solar-rainwater-purifier-kit.yamesai.workers.dev/
    - GitHub Repo & v1.0.0 Release: https://github.com/yamesAI/open-solar-rainwater-purifier-kit
+6. **Open Agroecology Modules (3-in-1: Solar Crop/Seed Dehydrator, Agroforestry Tree Nursery VPD Mist, Compost ASP & Kon-Tiki Biochar)** — SDG 2, 6, 12, 13, 15
+   - Live 3-Module Interactive Physics Lab: https://open-agroecology-modules.yamesai.workers.dev/
+   - GitHub Repo & v1.0.0 Release: https://github.com/yamesAI/open-agroecology-modules
 
 ## Shared Design Principles
-- Same $5 ESP32 or Raspberry Pi Pico 2 brain across all 5 kits, flashable in 1 click via ESP Web Tools or drag-and-drop `.uf2`
-- Plain-English START-HERE.md + printable "Show This to the Shopkeeper" cards + 10 illustrated 16:9 IKEA/iFixit-style posters
+- Same $5 ESP32 or Raspberry Pi Pico 2 brain across all 6 kits, flashable in 1 click via ESP Web Tools or drag-and-drop `.uf2`
+- Plain-English START-HERE.md + printable "Show This to the Shopkeeper" cards + 12 illustrated 16:9 IKEA/iFixit-style posters
 - Circularity 15-column BOM.csv + honest open `sdg-impact-v1` telemetry (`verified: false`)
 - All plans are uncertified open-source designs; read each kit's `SAFETY.md` first.

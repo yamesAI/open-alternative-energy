@@ -23,8 +23,8 @@ test('all EN UI string keys exist in ES and FR with non-empty text', () => {
   }
 });
 
-test('all 5 live kits have ES and FR localized copy overrides', () => {
-  assert.equal(LIVE_KITS.length, 5);
+test('all 6 live kits have ES and FR localized copy overrides', () => {
+  assert.equal(LIVE_KITS.length, 6);
   for (const kit of LIVE_KITS) {
     for (const lang of ['es', 'fr'] as const) {
       assert.ok(KIT_TRANSLATIONS[lang][kit.id], `Missing ${lang} override for kit ${kit.id}`);
