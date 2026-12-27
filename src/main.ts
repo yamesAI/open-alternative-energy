@@ -30,6 +30,7 @@ import {
   WAVE1_SKUS,
   type StoreSkuId,
 } from './storePreview.ts';
+import { CUSTOMER_GOALS, type CustomerGoalId } from './solutionsData.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -39,9 +40,10 @@ let activeLang: Lang = resolveInitialLang(
   navigator.language || 'en'
 );
 let activeCategory: KitCategory = 'all';
+let activeGoalId: CustomerGoalId = 'dry_harvests';
 let activeEcoCat: EcoCategory = 'all';
 let activePosterKitId: KitEntry['id'] = 'biohub';
-let heroKitId: KitEntry['id'] = 'ebike';
+let heroKitId: KitEntry['id'] = 'agro';
 let inspectMode: InspectMode = 'wiring';
 let currentPhotoDataUrl: string | null = null;
 let lastSolarData: LocalClimateSizing | null = null;
@@ -331,6 +333,67 @@ function renderStorePreview() {
   `;
 }
 
+function renderGoalMatcher() {
+  const pillsEl = document.getElementById('goal-pills');
+  const resultEl = document.getElementById('goal-result');
+  if (!pillsEl || !resultEl) return;
+
+  const kicker = document.getElementById('goal-kicker');
+  const head = document.getElementById('goal-matcher-heading');
+  const sub = document.getElementById('goal-sub');
+  if (activeLang === 'es') {
+    if (kicker) kicker.textContent = 'EMPIEZA AQUÍ · SIN CONOCIMIENTOS TÉCNICOS';
+    if (head) head.textContent = '🎯 ¿Qué Problema Quieres Resolver Hoy?';
+    if (sub) sub.textContent = 'Cada persona llega con una meta diferente. Toca la tuya abajo para ir directo a la solución en lenguaje claro.';
+  } else if (activeLang === 'fr') {
+    if (kicker) kicker.textContent = 'COMMENCEZ ICI · AUCUNE COMPÉTENCE TECHNIQUE REQUISE';
+    if (head) head.textContent = '🎯 Quel Problème Voulez-Vous Résoudre Aujourd’hui ?';
+    if (sub) sub.textContent = 'Chaque visiteur a un objectif différent. Choisissez le vôtre pour accéder directement à la solution simple.';
+  } else {
+    if (kicker) kicker.textContent = 'START HERE · NO TECHNICAL KNOWLEDGE NEEDED';
+    if (head) head.textContent = '🎯 What Problem Are You Trying to Solve Today?';
+    if (sub) sub.textContent = 'Every person arrives with a different goal. Tap yours below to jump straight to the right plain-English solution—no jargon, no guessing.';
+  }
+
+  pillsEl.innerHTML = CUSTOMER_GOALS.map((g) => {
+    const sel = g.id === activeGoalId;
+    return `<button type="button" role="tab" class="goal-pill-btn" data-goal-id="${g.id}" aria-selected="${sel}" tabindex="${sel ? 0 : -1}">${g.emoji} ${g.label[activeLang]}</button>`;
+  }).join('');
+
+  const cur = CUSTOMER_GOALS.find((g) => g.id === activeGoalId) ?? CUSTOMER_GOALS[0];
+  const langSuffix = activeLang === 'en' ? '' : `${cur.primaryCtaUrl.includes('?') ? '&' : '?'}lang=${activeLang}`;
+  const ctaUrl = `${cur.primaryCtaUrl}${langSuffix}`;
+  const simLabel = activeLang === 'es' ? '🔬 Probar Simulador Gratis ↗' : activeLang === 'fr' ? '🔬 Essayer le Simulateur Gratuit ↗' : '🔬 Try Free Browser Simulator ↗';
+  const diyLabel = activeLang === 'es' ? '📖 Ver Pósteres Gratis ↓' : activeLang === 'fr' ? '📖 Voir les Posters Gratuits ↓' : '📖 View Free Picture Guides ↓';
+  const whoLabel = activeLang === 'es' ? 'Ideal para:' : activeLang === 'fr' ? 'Idéal pour :' : 'Best for:';
+
+  resultEl.innerHTML = `
+    <div class="goal-result-top">
+      <div>
+        <div class="goal-badge">${cur.emoji} ${cur.label[activeLang]}</div>
+        <h3>${cur.headline[activeLang]}</h3>
+        <p class="goal-desc">${cur.problemSolved[activeLang]}</p>
+      </div>
+    </div>
+    <div class="goal-meta-strip">
+      <span><strong>✅ ${cur.easyPromise[activeLang]}</strong></span>
+      <span><strong>${whoLabel}</strong> ${cur.whoItsFor[activeLang]}</span>
+    </div>
+    <div class="goal-result-actions">
+      <a href="${ctaUrl}" class="btn btn-primary">${cur.primaryCtaLabel[activeLang]}</a>
+      ${cur.simUrl.startsWith('http') ? `<a href="${cur.simUrl}" target="_blank" rel="noopener" class="btn">${simLabel}</a>` : ''}
+      <a href="#visual-guides" class="btn">${diyLabel}</a>
+    </div>
+  `;
+
+  pillsEl.querySelectorAll<HTMLButtonElement>('[data-goal-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeGoalId = (btn.dataset.goalId as CustomerGoalId) || 'dry_harvests';
+      renderGoalMatcher();
+    });
+  });
+}
+
 function applyLanguage(lang: Lang, persist = true) {
   activeLang = lang;
   document.documentElement.lang = lang;
@@ -357,7 +420,12 @@ function applyLanguage(lang: Lang, persist = true) {
   document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
   });
+  document.querySelectorAll<HTMLAnchorElement>('[data-keep-lang]').forEach((a) => {
+    const base = a.getAttribute('href')?.split('?')[0] || './';
+    a.setAttribute('href', lang === 'en' ? base : `${base}?lang=${lang}`);
+  });
 
+  renderGoalMatcher();
   renderHeroVisual();
   renderKitCards();
   renderPosterStudio();

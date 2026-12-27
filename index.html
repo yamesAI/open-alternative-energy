@@ -155,9 +155,9 @@
           <a href="#kits" data-i18n="nav.kits">All 6 Kits</a>
           <a href="#flasher" data-i18n="nav.flasher">⚡ Flasher</a>
           <a href="#visual-guides" data-i18n="nav.posters">14 Posters</a>
-          <a href="./shop">🛒 Kit Shop</a>
-          <a href="./sourcing">🏭 Alibaba &amp; Bulk</a>
-          <a href="./deploy">🌍 Field Campaigns</a>
+          <a href="./shop" data-keep-lang>🛒 Kit Shop</a>
+          <a href="./sourcing" data-keep-lang>🏭 Alibaba &amp; Bulk</a>
+          <a href="./deploy" data-keep-lang>🌍 Field Campaigns</a>
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" data-lang="en" aria-pressed="true">EN</button>
             <button type="button" data-lang="es" aria-pressed="false">ES</button>
@@ -169,24 +169,24 @@
     </header>
 
     <main id="top" class="container">
-      <!-- Unified Editorial Hero -->
+      <!-- Unified Editorial Hero (Outcome-First for Real Non-Technical Humans) -->
       <section class="hero" aria-label="Introduction">
         <div>
-          <div class="kicker" data-i18n="hero.kicker">OPEN-SOURCE HARDWARE · ZERO VENDOR LOCK-IN · BUILT FOR REAL HUMANS</div>
-          <h1 data-i18n="hero.title">Simple, Affordable Off-Grid Energy, Water &amp; Permaculture Kits — Built Anywhere.</h1>
+          <div class="kicker" data-i18n="hero.kicker">PRACTICAL SOLAR SOLUTIONS · ZERO TECHNICAL SKILLS NEEDED · NO MONTHLY FEES</div>
+          <h1 data-i18n="hero.title">Simple Solar Tools for Food, Clean Water, Farms &amp; Mobility — Built for Real Humans.</h1>
           <p class="hero-lead" data-i18n="hero.lead">
-            Free, MIT-licensed blueprints for clean mobility, electric farm hauling, solar rainwater UV-C purification, solar food cold storage, permaculture hubs, and 6-in-1 regenerative agroecology modules. Build 100% locally for free—or order pre-flashed zero-lithium kits at /shop (100% net proceeds fund rural NGO deployments).
+            Stop rain from ruining harvests, turn rainwater into safe drinking water, keep food cold on sunlight, automate a tree nursery or garden, or electrify a bicycle—without expensive brands or monthly subscriptions. Order a pre-programmed ready-to-wire kit (100% of profits fund rural villages) or build free with picture guides.
           </p>
           <div class="trust-pills">
-            <span class="trust-pill" data-i18n="hero.pill1">🆓 100% Free MIT Plans Forever</span>
-            <span class="trust-pill" data-i18n="hero.pill2">🧠 Shared $5 ESP32 / Pico 2 Brain</span>
-            <span class="trust-pill" data-i18n="hero.pill3">⚡ 1-Click Browser Flasher (v1.1.0)</span>
-            <span class="trust-pill" data-i18n="hero.pill4">💚 Optional Kits at /shop → 501(c)(3) NGO</span>
+            <span class="trust-pill" data-i18n="hero.pill1">🛠️ Zero Coding or Soldering (Snap-In Clips)</span>
+            <span class="trust-pill" data-i18n="hero.pill2">📖 Picture Guides &amp; Local Shopping Cards (EN/ES/FR)</span>
+            <span class="trust-pill" data-i18n="hero.pill3">💚 100% of Kit Profits Fund Rural Villages</span>
+            <span class="trust-pill" data-i18n="hero.pill4">🆓 Free DIY Plans Forever</span>
           </div>
           <div class="hero-actions">
-            <a href="#kits" class="btn btn-primary" data-i18n="hero.cta1">Explore All 6 Live Kits ↓</a>
-            <a href="./shop" class="btn">🛒 Shop 12 Pre-Flashed Kits →</a>
-            <a href="#visual-guides" class="btn" data-i18n="hero.cta3">View All 14 Posters</a>
+            <a href="#goal-matcher" class="btn btn-primary" data-i18n="hero.cta1">🎯 Pick Your Goal Below ↓</a>
+            <a href="./shop" data-keep-lang class="btn">🛒 Shop 12 Ready-to-Wire Kits →</a>
+            <a href="./deploy" data-keep-lang class="btn">🌍 Bring Kits to a Community</a>
           </div>
         </div>
 
@@ -195,26 +195,40 @@
             <button type="button" id="hero-zoom-btn" title="Click to zoom full-size cutaway">
               <img
                 id="hero-img"
-                src="./images/ebike-5-pieces-overview.jpg"
-                alt="48V electric bicycle conversion kit beginner overview showing 5 numbered pieces"
+                src="./images/agro-3-modules-overview.jpg"
+                alt="Solar crop dryer, tree nursery misting, and compost thermal monitor plain-English overview poster"
                 fetchpriority="high"
                 width="1280"
                 height="720"
               />
             </button>
             <figcaption>
-              <strong id="hero-cap-title">Open 48 V E-Bike &amp; Solar Conversion Kit — 5-Piece Overview</strong>
+              <strong id="hero-cap-title">6-in-1 Regenerative Farm Solutions — Plain-English Overview</strong>
               <span data-i18n="hero.zoomHint">🔍 Tap to zoom</span>
             </figcaption>
           </figure>
           <div class="hero-switcher" role="group" aria-label="Preview kit overview diagrams">
-            <button type="button" class="btn-mini btn" data-hero-kit="ebike" aria-pressed="true">🚲 48V E-Bike</button>
-            <button type="button" class="btn-mini btn" data-hero-kit="farmcart" aria-pressed="false">🚜 Farm Cart</button>
-            <button type="button" class="btn-mini btn" data-hero-kit="water" aria-pressed="false">💧 UV-C Water</button>
+            <button type="button" class="btn-mini btn" data-hero-kit="agro" aria-pressed="true">🌾 Farm Tools</button>
+            <button type="button" class="btn-mini btn" data-hero-kit="water" aria-pressed="false">💧 Clean Water</button>
             <button type="button" class="btn-mini btn" data-hero-kit="coldroom" aria-pressed="false">❄️ Cold Room</button>
-            <button type="button" class="btn-mini btn" data-hero-kit="biohub" aria-pressed="false">🌱 BioHub</button>
+            <button type="button" class="btn-mini btn" data-hero-kit="biohub" aria-pressed="false">🌱 Smart Garden</button>
+            <button type="button" class="btn-mini btn" data-hero-kit="ebike" aria-pressed="false">🚲 E-Bike</button>
+            <button type="button" class="btn-mini btn" data-hero-kit="farmcart" aria-pressed="false">🚜 Farm Cart</button>
           </div>
         </div>
+      </section>
+
+      <!-- Interactive 3-Second "What's Your Goal?" Solution Matcher -->
+      <section id="goal-matcher" class="panel goal-matcher" aria-labelledby="goal-matcher-heading">
+        <div class="section-head">
+          <div>
+            <div class="kicker" id="goal-kicker">START HERE · NO TECHNICAL KNOWLEDGE NEEDED</div>
+            <h2 id="goal-matcher-heading">🎯 What Problem Are You Trying to Solve Today?</h2>
+            <p id="goal-sub">Every person arrives with a different goal. Tap yours below to jump straight to the right plain-English solution—no jargon, no guessing.</p>
+          </div>
+        </div>
+        <div id="goal-pills" class="goal-pills" role="tablist" aria-label="Choose your goal"></div>
+        <div id="goal-result" class="goal-result-card" role="tabpanel" aria-live="polite"></div>
       </section>
 
       <!-- All 6 Live Kits Consolidated Showcase -->

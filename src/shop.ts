@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 import './style.css';
 import './shop.css';
-import { calculateCartSummary, SHOP_CATALOG, type ShopCategory, type ShopSku } from './shopCatalog.ts';
+import { calculateCartSummary, SHOP_CATALOG, type ShopSku } from './shopCatalog.ts';
+import { HUMAN_SKU_COPY } from './solutionsData.ts';
 import stripeData from './stripeLinks.json';
 
 interface StripeLinkRecord {
@@ -11,35 +12,36 @@ interface StripeLinkRecord {
 }
 
 type Lang = 'en' | 'es' | 'fr';
+type GoalTab = 'all' | 'food_harvest' | 'water_garden' | 'farm_pasture' | 'guides_schools';
 
 const SHOP_I18N: Record<Lang, Record<string, string>> = {
   en: {
-    'nav.catalog': 'Catalog (12)',
+    'nav.catalog': 'Solutions (12)',
     'nav.cart': 'Cart',
-    'hero.title': 'Open Hardware Kits That Fund Free Community Builds Worldwide.',
+    'hero.title': 'Pick Your Goal. Snap Together a Solar Solution in an Afternoon.',
     'hero.lead':
-      'Every blueprint, firmware binary, and browser simulator stays 100% free MIT forever. Buy pre-flashed, bench-tested Wave 1 solderless WAGO modular kits or waterproof poster decks—100% of net proceeds fund our 501(c)(3) NGO.',
-    'catalog.title': 'Shop All 12 Open-Source Hardware Kits',
+      'You don’t need to be an engineer or write a single line of code. Every kit arrives pre-programmed & tested with snap-in wire clips (zero soldering) and picture guides—and 100% of net profits fund free kits for rural communities.',
+    'catalog.title': 'Find the Right Solution for Your Goal (12 Kits)',
     'cart.title': '🛒 Impact Cart & NGO Split',
     'cart.btnPo': '📄 Generate Printable School / Co-op PO Quote',
   },
   es: {
-    'nav.catalog': 'Catálogo (12)',
+    'nav.catalog': 'Soluciones (12)',
     'nav.cart': 'Carrito',
-    'hero.title': 'Kits de Hardware Abierto Que Financian Proyectos Comunitarios Gratuitos.',
+    'hero.title': 'Elige Tu Meta. Arma Una Solución Solar En Una Tarde Sin Ser Ingeniero.',
     'hero.lead':
-      'Todos los planos MIT, firmware y simuladores son 100% gratis para siempre. Al comprar un kit pre-flasheado sin baterías de litio o los 14 pósteres laminados, el 100% de las utilidades netas financia nuestra ONG 501(c)(3).',
-    'catalog.title': 'Los 12 Kits de Hardware Abierto (Fase 1)',
+      'No necesitas programar ni soldar. Cada kit llega preprogramado y probado con conectores rápidos y pósteres ilustrados—y el 100% de las utilidades netas financia kits gratuitos para comunidades rurales.',
+    'catalog.title': 'Encuentra la Solución Para Tu Meta (12 Kits)',
     'cart.title': '🛒 Carrito de Impacto y ONG',
     'cart.btnPo': '📄 Generar Cotización PO Imprimible (Escuelas / Co-ops)',
   },
   fr: {
-    'nav.catalog': 'Catalogue (12)',
+    'nav.catalog': 'Solutions (12)',
     'nav.cart': 'Panier',
-    'hero.title': 'Des Kits Open-Source Qui Financent Des Projets Communautaires Gratuits.',
+    'hero.title': 'Choisissez Votre Objectif. Montez Votre Solution Solaire En Un Après-Midi.',
     'hero.lead':
-      'Tous les plans MIT, firmwares et simulateurs restent 100 % gratuits pour toujours. En achetant un kit pré-flashé sans lithium ou les 14 posters plastifiés, 100 % des bénéfices nets financent notre ONG 501(c)(3).',
-    'catalog.title': 'Les 12 Kits Matériels Open-Source (Vague 1)',
+      'Aucun besoin de coder ni de souder. Chaque kit arrive préprogrammé avec borniers à levier et posters illustrés—et 100 % des bénéfices nets financent des kits gratuits pour les villages ruraux.',
+    'catalog.title': 'Trouvez la Solution Adaptée à Votre Objectif (12 Kits)',
     'cart.title': '🛒 Panier d’Impact & Part ONG',
     'cart.btnPo': '📄 Générer un Devis PO Imprimable (Écoles / Co-ops)',
   },
@@ -48,11 +50,10 @@ const SHOP_I18N: Record<Lang, Record<string, string>> = {
 const STRIPE_MODE: string = stripeData.mode || 'test';
 const STRIPE_LINKS: Record<string, StripeLinkRecord> = stripeData.links || {};
 
-let activeCategory: ShopCategory = 'all';
+let activeCategory: GoalTab = 'all';
 let currentLang: Lang = 'en';
 const cart = new Map<string, number>();
 
-// Pre-seed cart with 1× Day-1 Poster Deck so first-time visitors immediately see live NGO impact math
 cart.set('OSAE-POSTERS-14', 1);
 
 function escapeHtml(value: string): string {
@@ -115,10 +116,14 @@ function renderCatalog(): void {
   const grid = document.getElementById('sku-grid');
   if (!grid) return;
 
-  const items = activeCategory === 'all' ? SHOP_CATALOG : SHOP_CATALOG.filter((s) => s.category === activeCategory);
+  const items =
+    activeCategory === 'all'
+      ? SHOP_CATALOG
+      : SHOP_CATALOG.filter((s) => (HUMAN_SKU_COPY[s.sku]?.goalGroup || 'guides_schools') === activeCategory);
 
   grid.innerHTML = items
     .map((s) => {
+      const human = HUMAN_SKU_COPY[s.sku];
       const qty = cart.get(s.sku) || 0;
       const ngoPct = Math.round((s.netToNgoUsd / s.retailUsd) * 100);
       const cogsPct = (s.cogsUsd / s.retailUsd) * 100;
@@ -128,7 +133,7 @@ function renderCatalog(): void {
       const stripeRec = STRIPE_LINKS[s.sku];
       const checkoutLabel =
         STRIPE_MODE === 'live'
-          ? `💳 Direct Buy ($${s.retailUsd}) ↗`
+          ? `💳 Buy Now ($${s.retailUsd}) ↗`
           : `🧪 Test Checkout ($${s.retailUsd}) ↗`;
 
       const cartControl =
@@ -143,66 +148,61 @@ function renderCatalog(): void {
       return `
         <article class="sku-card">
           <div class="sku-media">
-            <button type="button" class="sku-zoom-trigger" data-zoom-img="${escapeHtml(s.image)}" data-zoom-title="${escapeHtml(s.name)}" aria-label="Zoom poster for ${escapeHtml(s.name)}">
+            <button type="button" class="sku-zoom-trigger" data-zoom-img="${escapeHtml(s.image)}" data-zoom-title="${escapeHtml(human?.solutionHeadline || s.name)}" aria-label="Zoom poster for ${escapeHtml(s.name)}">
               <img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.name)}" loading="lazy" width="640" height="360" />
             </button>
             <div class="sku-media-badges">
               <span class="sku-code-pill">${escapeHtml(s.sku)}</span>
               <span class="ioss-pill ${s.euIossEligible ? '' : 'b2b'}">${
-                s.euIossEligible ? '🇪🇺 Lectronz IOSS &lt;€150 · Zero Li' : '🏛️ Institutional B2B · Zero Li'
+                s.euIossEligible ? '✈️ Ships Worldwide · No Battery Delays' : '🏫 School / Co-op Bulk Box'
               }</span>
             </div>
-            <span class="sku-zoom-badge">🔍 Zoom</span>
+            <span class="sku-zoom-badge">🔍 Zoom Guide</span>
           </div>
 
           <div class="sku-body">
-            <div class="sku-wave">${escapeHtml(s.wave)}</div>
+            <div class="human-skill-pill">${escapeHtml(human?.skillBadge || s.wave)}</div>
+
             <div class="sku-title-row">
-              <h3 class="sku-title">${escapeHtml(s.name)}</h3>
+              <div>
+                <h3 class="sku-title">${escapeHtml(human?.solutionHeadline || s.name)}</h3>
+                <div class="sku-subname">${escapeHtml(s.name)}</div>
+              </div>
               <div class="sku-price-col">
                 <div class="sku-price">$${s.retailUsd}</div>
-                <span class="sku-ngo-badge">💚 $${s.netToNgoUsd} (${ngoPct}%) → NGO</span>
+                <span class="sku-ngo-badge">💚 $${s.netToNgoUsd} (${ngoPct}%) → Villages</span>
               </div>
             </div>
 
-            <p class="sku-tagline">${escapeHtml(s.shortTagline)}</p>
+            <div class="who-for-line"><strong>Best for:</strong> ${escapeHtml(human?.whoItsFor || s.shortTagline)}</div>
 
-            <!-- Always-visible local sourcing & scope note so buyers never get surprised -->
+            <!-- Plain-English local-parts scope note -->
             <div class="local-callout">
-              <strong>📍 Buy Locally / Scope:</strong> ${escapeHtml(s.buyLocallyNote)}
+              <strong>🛍️ What You Get Locally:</strong> ${escapeHtml(human?.plainLocalNote || s.buyLocallyNote)}
             </div>
 
-            <div class="cost-bar-wrap" aria-label="Price breakdown for ${escapeHtml(s.sku)}">
-              <div class="cost-bar">
-                <span class="seg-cogs" style="width:${cogsPct.toFixed(1)}%" title="COGS $${s.cogsUsd}"></span>
-                <span class="seg-comp" style="width:${compPct.toFixed(1)}%" title="Compliance/QA $${s.complianceReserveUsd}"></span>
-                <span class="seg-fees" style="width:${feesPct.toFixed(1)}%" title="Fees/Pack $${s.fulfillmentFeesUsd}"></span>
-                <span class="seg-ngo" style="width:${ngoBarPct.toFixed(1)}%" title="Net to 501(c)(3) NGO $${s.netToNgoUsd}"></span>
-              </div>
-              <div class="cost-legend">
-                <span>Parts: <strong>$${s.cogsUsd}</strong></span>
-                <span>QA/Ins: <strong>$${s.complianceReserveUsd}</strong></span>
-                <span>Pack/Fee: <strong>$${s.fulfillmentFeesUsd}</strong></span>
-                <span>NGO: <strong>$${s.netToNgoUsd}</strong></span>
-              </div>
-            </div>
-
+            <!-- Collapsible Technical & Open-Book Transparency Drawer (so normal shoppers aren't overwhelmed) -->
             <details class="sku-details">
-              <summary>📦 What's in the Box (${s.weightGrams} g · HS ${escapeHtml(s.hsCode)})</summary>
+              <summary>📦 What’s Inside, Cost Breakdown &amp; Technical Specs</summary>
               <ul>
                 ${s.whatsInBox.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
               </ul>
-              <p class="sku-meta-note"><strong>Notice:</strong> ${escapeHtml(s.complianceBadge)}</p>
+              <div class="cost-bar-wrap" style="margin:0.55rem 0;" aria-label="Price breakdown for ${escapeHtml(s.sku)}">
+                <div class="cost-bar">
+                  <span class="seg-cogs" style="width:${cogsPct.toFixed(1)}%"></span>
+                  <span class="seg-comp" style="width:${compPct.toFixed(1)}%"></span>
+                  <span class="seg-fees" style="width:${feesPct.toFixed(1)}%"></span>
+                  <span class="seg-ngo" style="width:${ngoBarPct.toFixed(1)}%"></span>
+                </div>
+                <div class="cost-legend">
+                  <span>Parts: <strong>$${s.cogsUsd}</strong></span>
+                  <span>QA/Ins: <strong>$${s.complianceReserveUsd}</strong></span>
+                  <span>Pack/Fee: <strong>$${s.fulfillmentFeesUsd}</strong></span>
+                  <span>NGO: <strong>$${s.netToNgoUsd}</strong></span>
+                </div>
+              </div>
+              <p class="sku-meta-note"><strong>Technical / Customs:</strong> ${s.weightGrams} g · HS ${escapeHtml(s.hsCode)} · ${s.euIossEligible ? 'EU VAT-prepaid via Lectronz IOSS (<€150)' : 'Institutional PO / Net-30'} · ${escapeHtml(s.complianceBadge)}</p>
             </details>
-
-            <div class="channel-chips" aria-label="Planned sales channels">
-              ${s.shops.map((sh) => `<span class="channel-chip">${escapeHtml(sh)}</span>`).join('')}
-              ${
-                s.euIossEligible
-                  ? `<span class="channel-chip">US/Global: Stripe · EU VAT: Lectronz</span>`
-                  : `<span class="channel-chip">PO / Net-30 Available</span>`
-              }
-            </div>
 
             <div class="sku-actions">
               <div class="sku-actions-primary">
@@ -216,12 +216,12 @@ function renderCatalog(): void {
                 }
               </div>
               <div class="sku-actions-secondary">
-                <button type="button" class="btn-mini" data-copy-listing="${escapeHtml(s.sku)}">📋 Copy Listing</button>
                 ${
                   s.sku === 'OSAE-POSTERS-14'
                     ? `<a href="./#visual-guides" class="btn-mini" style="text-decoration:none;">🖼️ Preview All 14 Posters ↗</a>`
-                    : `<a href="${escapeHtml(s.simUrl)}" target="_blank" rel="noopener" class="btn-mini" style="text-decoration:none;">🔬 Free Sim ↗</a>`
+                    : `<a href="${escapeHtml(s.simUrl)}" target="_blank" rel="noopener" class="btn-mini" style="text-decoration:none;">🔬 Try Free First ↗</a>`
                 }
+                <button type="button" class="btn-mini" data-copy-listing="${escapeHtml(s.sku)}">📋 Reseller Listing</button>
               </div>
             </div>
           </div>
@@ -427,7 +427,7 @@ function renderAll(): void {
 function setupTabs(): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
   function activate(tab: HTMLButtonElement): void {
-    activeCategory = (tab.dataset.cat as ShopCategory) || 'all';
+    activeCategory = (tab.dataset.cat as GoalTab) || 'all';
     tabs.forEach((t) => {
       const selected = t === tab;
       t.setAttribute('aria-selected', String(selected));
@@ -447,6 +447,12 @@ function setupTabs(): void {
       }
     });
   });
+
+  const urlGoal = new URLSearchParams(window.location.search).get('goal');
+  if (urlGoal) {
+    const match = tabs.find((t) => t.dataset.cat === urlGoal);
+    if (match) activate(match);
+  }
 }
 
 function setupTheme(): void {
