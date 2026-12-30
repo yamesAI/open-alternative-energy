@@ -90,6 +90,18 @@
                 "position": 6,
                 "name": "Open Agroecology Modules v1.1.0 (6-in-1 Solar Dryer, Nursery VPD Mist, Compost/Biochar, Soil CO2 FluxBox, Silvopasture, IPM Trap)",
                 "url": "https://open-agroecology-modules.yamesai.workers.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "name": "Open Hand-Powered Percussion (Cable-Tool) Water Well Drill Guide + Free 8-Page PDF",
+                "url": "https://open-alternative-energy.yamesai.workers.dev/water-well-drill"
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "name": "Free Off-Grid & Water Well PDF Field Manuals Library (8 Printable MIT Guides)",
+                "url": "https://open-alternative-energy.yamesai.workers.dev/guides"
               }
             ]
           },
@@ -109,7 +121,15 @@
                 "name": "Are physical hardware kits available to buy, or are the plans free?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Every blueprint, firmware binary, CAD file, and browser simulator is 100% free under the MIT license forever so anyone can build locally. For schools, co-ops, and builders who prefer pre-flashed, zero-lithium hardware kits or waterproof laminated poster decks, 12 Wave 1 SKUs ($29–$495) are available at https://open-alternative-energy.yamesai.workers.dev/shop with 100% of net proceeds funding our 501(c)(3) NGO."
+                  "text": "Every blueprint, firmware binary, CAD file, printable PDF manual, and browser simulator is 100% free under the MIT license forever so anyone can build locally. For schools, co-ops, and builders who prefer pre-flashed, zero-lithium hardware kits or waterproof laminated poster decks, 12 Wave 1 SKUs ($29–$495) are available at https://open-alternative-energy.yamesai.workers.dev/shop with 100% of net proceeds funding our 501(c)(3) NGO."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I download free printable PDF field manuals including the hand-powered percussion water well drill?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Visit https://open-alternative-energy.yamesai.workers.dev/guides to download all 8 free MIT-licensed illustrated PDF field manuals—including our 8-page Hand-Powered Percussion (Cable-Tool) Water Well Drill manual ($80–$250 scrap steel, 10–40 m depth), 12V solar rainwater purifier, ice-jug cold room, agroecology 6-in-1, e-bike, farm cart, and the Complete 7-System Starter Pack."
                 }
               },
               {
@@ -153,10 +173,10 @@
         </a>
         <nav class="nav-links" aria-label="Main navigation">
           <a href="#kits" data-i18n="nav.kits">All 6 Kits</a>
+          <a href="./guides">📚 Free PDFs (8)</a>
+          <a href="./water-well-drill">💧 Well Drill</a>
           <a href="#flasher" data-i18n="nav.flasher">⚡ Flasher</a>
-          <a href="#visual-guides" data-i18n="nav.posters">14 Posters</a>
           <a href="./shop" data-keep-lang>🛒 Kit Shop</a>
-          <a href="./sourcing" data-keep-lang>🏭 Alibaba &amp; Bulk</a>
           <a href="./deploy" data-keep-lang>🌍 Field Campaigns</a>
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -175,18 +195,19 @@
           <div class="kicker" data-i18n="hero.kicker">PRACTICAL SOLAR SOLUTIONS · ZERO TECHNICAL SKILLS NEEDED · NO MONTHLY FEES</div>
           <h1 data-i18n="hero.title">Simple Solar Tools for Food, Clean Water, Farms &amp; Mobility — Built for Real Humans.</h1>
           <p class="hero-lead" data-i18n="hero.lead">
-            Stop rain from ruining harvests, turn rainwater into safe drinking water, keep food cold on sunlight, automate a tree nursery or garden, or electrify a bicycle—without expensive brands or monthly subscriptions. Order a pre-programmed ready-to-wire kit (100% of profits fund rural villages) or build free with picture guides.
+            Stop rain from ruining harvests, drill a hand-powered community water well, turn rainwater into safe drinking water, keep food cold on sunlight, automate a tree nursery or garden, or electrify a bicycle—without expensive brands or monthly subscriptions. Download 8 free illustrated PDF manuals or order a ready-to-wire kit (100% of profits fund rural villages).
           </p>
           <div class="trust-pills">
             <span class="trust-pill" data-i18n="hero.pill1">🛠️ Zero Coding or Soldering (Snap-In Clips)</span>
-            <span class="trust-pill" data-i18n="hero.pill2">📖 Picture Guides &amp; Local Shopping Cards (EN/ES/FR)</span>
+            <span class="trust-pill" data-i18n="hero.pill2">📖 8 Free Printable PDF Manuals &amp; EN/ES/FR Shop Cards</span>
             <span class="trust-pill" data-i18n="hero.pill3">💚 100% of Kit Profits Fund Rural Villages</span>
-            <span class="trust-pill" data-i18n="hero.pill4">🆓 Free DIY Plans Forever</span>
+            <span class="trust-pill" data-i18n="hero.pill4">🆓 Free MIT Plans Forever</span>
           </div>
           <div class="hero-actions">
             <a href="#goal-matcher" class="btn btn-primary" data-i18n="hero.cta1">🎯 Pick Your Goal Below ↓</a>
+            <a href="./guides" class="btn">📚 Free PDF Field Manuals (8)</a>
+            <a href="./water-well-drill" class="btn">💧 Hand Well Drill Manual</a>
             <a href="./shop" data-keep-lang class="btn">🛒 Shop 12 Ready-to-Wire Kits →</a>
-            <a href="./deploy" data-keep-lang class="btn">🌍 Bring Kits to a Community</a>
           </div>
         </div>
 
@@ -229,6 +250,28 @@
         </div>
         <div id="goal-pills" class="goal-pills" role="tablist" aria-label="Choose your goal"></div>
         <div id="goal-result" class="goal-result-card" role="tabpanel" aria-live="polite"></div>
+      </section>
+
+      <!-- NEW: Free Printable PDF Field Library & Percussion Water Well Drill Spotlight -->
+      <section id="free-pdfs" class="panel" aria-labelledby="free-pdfs-heading">
+        <div class="section-head">
+          <div>
+            <div class="kicker">NEW · FREE PRINT-READY MIT FIELD LIBRARY (8 ILLUSTRATED PDFs)</div>
+            <h2 id="free-pdfs-heading">📚 Free Printable Off-Grid &amp; Water-Well PDF Field Manuals</h2>
+            <p>
+              Print and keep offline—every manual includes crisp technical diagrams, safety rules, and trilingual
+              <strong>EN / ES / FR</strong> <em>"Show This to the Shopkeeper"</em> cards. Now featuring our
+              <strong>8-page Hand-Powered Percussion (Cable-Tool) Water Well Drill Manual</strong> ($80–$250 local scrap
+              steel, 10–40 m depth, zero fuel) alongside all 6 solar &amp; agroecology kits.
+            </p>
+          </div>
+        </div>
+        <div class="hero-actions" style="margin-top: 0.75rem;">
+          <a href="./guides#signup" class="btn btn-primary">⬇ Sign Up Free — Get 7-System Starter Pack PDF</a>
+          <a href="./water-well-drill" class="btn">💧 Read Percussion Water Well Drill Guide</a>
+          <a href="./pdfs/open-percussion-water-well-drill-manual.pdf" download class="btn">📄 Direct Well Drill PDF (8 pp)</a>
+          <a href="./guides" class="btn">📚 Browse All 8 Free PDFs →</a>
+        </div>
       </section>
 
       <!-- All 6 Live Kits Consolidated Showcase -->
@@ -712,7 +755,11 @@
           </details>
           <details open>
             <summary>Are physical hardware kits available to buy, or are the plans free?</summary>
-            <p>Every MIT blueprint, firmware binary, CAD file, and simulator is <strong>100% free forever</strong>. For schools, co-ops, and builders who prefer pre-flashed zero-lithium hardware kits or waterproof laminated poster decks, 12 Wave 1 SKUs ($29–$495) are available at <a href="./shop"><strong>/shop</strong></a> (100% of net proceeds fund our 501(c)(3) NGO). None of these open-source designs are UL/CE/FCC/NSF-55 certified.</p>
+            <p>Every MIT blueprint, firmware binary, CAD file, printable PDF manual, and simulator is <strong>100% free forever</strong>. For schools, co-ops, and builders who prefer pre-flashed zero-lithium hardware kits or waterproof laminated poster decks, 12 Wave 1 SKUs ($29–$495) are available at <a href="./shop"><strong>/shop</strong></a> (100% of net proceeds fund our 501(c)(3) NGO). None of these open-source designs are UL/CE/FCC/NSF-55 certified.</p>
+          </details>
+          <details open>
+            <summary>Can I download free printable PDF field manuals including the hand-powered percussion water well drill?</summary>
+            <p>Yes. Visit <a href="./guides"><strong>/guides</strong></a> to download all 8 free MIT-licensed illustrated PDF field manuals—including our 8-page <a href="./water-well-drill"><strong>Hand-Powered Percussion (Cable-Tool) Water Well Drill</strong></a> manual ($80–$250 scrap steel, 10–40 m depth), 12 V solar rainwater purifier, ice-jug cold room, agroecology 6-in-1, e-bike, farm cart, and the Complete 7-System Starter Pack.</p>
           </details>
           <details>
             <summary>Can I drink rainwater after the 12 V UV-C LED filter without boiling?</summary>
@@ -741,12 +788,16 @@
     <footer class="site-footer">
       <span>MIT License · OpenSourceAlternativeEnergy · Inspired by real-world solar mobility &amp; community resilience</span>
       <span>
+        <a href="./guides">Free PDFs (8)</a> ·
+        <a href="./water-well-drill">Well Drill</a> ·
         <a href="https://open-ebike-kit.yamesai.workers.dev/" target="_blank" rel="noopener">E-Bike</a> ·
         <a href="https://open-electric-farm-cart-kit.yamesai.workers.dev/" target="_blank" rel="noopener">Farm Cart</a> ·
         <a href="https://open-solar-rainwater-purifier-kit.yamesai.workers.dev/" target="_blank" rel="noopener">Rainwater UV-C</a> ·
         <a href="https://open-solar-coldroom-kit.yamesai.workers.dev/" target="_blank" rel="noopener">Cold Room</a> ·
         <a href="https://open-permaculture-biohub-kit.yamesai.workers.dev/" target="_blank" rel="noopener">BioHub</a> ·
         <a href="https://open-agroecology-modules.yamesai.workers.dev/" target="_blank" rel="noopener">Agroecology Modules</a> ·
+        <a href="./sourcing">Alibaba &amp; Bulk</a> ·
+        <a href="./llms.txt">llms.txt</a> ·
         <a href="https://github.com/yamesAI/open-alternative-energy" target="_blank" rel="noopener">Hub Repo ↗</a>
       </span>
     </footer>

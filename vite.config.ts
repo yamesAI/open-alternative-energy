@@ -12,6 +12,8 @@ export default defineConfig({
         shop: resolve(__dirname, 'shop.html'),
         sourcing: resolve(__dirname, 'sourcing.html'),
         deploy: resolve(__dirname, 'deploy.html'),
+        guides: resolve(__dirname, 'guides.html'),
+        waterWellDrill: resolve(__dirname, 'water-well-drill.html'),
       },
     },
   },
