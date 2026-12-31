@@ -5,10 +5,14 @@
 - Unified Hub Portal: https://open-alternative-energy.yamesai.workers.dev/
 - Free Printable PDF Field Library (8 Manuals + Starter Pack): https://open-alternative-energy.yamesai.workers.dev/guides
 - Hand-Powered Percussion (Cable-Tool) Water Well Drill Manual (Web + 8-page PDF): https://open-alternative-energy.yamesai.workers.dev/water-well-drill
+- DIY 12 V Solar Rainwater UV-C Filtration Guide: https://open-alternative-energy.yamesai.workers.dev/solar-rainwater-purifier
+- DIY Off-Grid Solar Cold Room & Walk-In Cooler Guide: https://open-alternative-energy.yamesai.workers.dev/solar-cold-room
+- DIY Solar Crop Dryer & Food Dehydrator Guide: https://open-alternative-energy.yamesai.workers.dev/solar-crop-dryer
 - 12-SKU Kit Shop & Multi-Channel Pack: https://open-alternative-energy.yamesai.workers.dev/shop
 - Alibaba Sourcing, Shenzhen Dropshipping & Bulk Build Protocol: https://open-alternative-energy.yamesai.workers.dev/sourcing
 - Field Campaigns, Community Funding & Train-the-Trainer Deployment: https://open-alternative-energy.yamesai.workers.dev/deploy
 - Unified Hub GitHub: https://github.com/yamesAI/open-alternative-energy
+- Percussion Water Well Drill GitHub Repo (CAD, BOM, EN/ES/FR): https://github.com/yamesAI/open-percussion-water-well-drill
 
 ## Free Printable PDF Field Manuals (Direct MIT Downloads)
 - [Complete 7-System Off-Grid & Clean Water Starter Pack (2 pp)](https://open-alternative-energy.yamesai.workers.dev/pdfs/osae-complete-offgrid-starter-pack.pdf): Side-by-side matrix, budgets, universal safety rules & directory.

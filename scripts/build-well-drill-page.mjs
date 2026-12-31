@@ -568,6 +568,7 @@ const html = `<!doctype html>
           data-default-pdf="./pdfs/open-percussion-water-well-drill-manual.pdf"
           data-default-filename="open-percussion-water-well-drill-manual.pdf"
         >
+          <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
           <div class="signup-field">
             <label for="w-name">First Name (optional)</label>
             <input id="w-name" name="name" type="text" autocomplete="given-name" placeholder="Your name" />
@@ -589,9 +590,9 @@ const html = `<!doctype html>
         </form>
         <p class="signup-note">
           Or grab the direct PDF without signing up:
-          <a href="./pdfs/open-percussion-water-well-drill-manual.pdf" download>open-percussion-water-well-drill-manual.pdf</a>.
-          Pair your well with our
-          <a href="./pdfs/open-solar-rainwater-purifier-manual.pdf" download>12 V Solar UV-C Water Purifier PDF</a>!
+          <a href="./pdfs/open-percussion-water-well-drill-manual.pdf" download>open-percussion-water-well-drill-manual.pdf</a> ·
+          <a href="https://github.com/yamesAI/open-percussion-water-well-drill" target="_blank" rel="noopener">GitHub Repo (OpenSCAD + BOM + EN/ES/FR) ↗</a> ·
+          Pair your well with our <a href="./solar-rainwater-purifier">12 V Solar UV-C Water Purifier Guide</a>!
         </p>
         <div class="signup-unlocked" data-signup-unlocked hidden role="status" aria-live="polite">
           <h3>✅ Free Well Drill PDF &amp; Library Unlocked!</h3>

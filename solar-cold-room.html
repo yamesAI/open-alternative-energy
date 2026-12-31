@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DIY Off-Grid Solar Cold Room &amp; Walk-In Cooler Guide + PDF</title>
+    <meta
+      name="description"
+      content="Cheapest way to build an off-grid solar cold room or walk-in cooler: freeze 4% saltwater thermal ice jugs by day to hold 2-8 C overnight without huge lithium banks. Free MIT PDF &amp; simulator."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://open-alternative-energy.yamesai.workers.dev/solar-cold-room" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="OpenSourceAlternativeEnergy" />
+    <meta property="og:title" content="DIY Off-Grid Solar Cold Room (Thermal Ice-Jug PCM Battery) + Free PDF" />
+    <meta
+      property="og:description"
+      content="Cut post-harvest spoilage 30-50% using saltwater ice jugs instead of expensive lithium banks. Works on a used chest freezer or 2-5 ton farm walk-in cooler. Free MIT PDF &amp; EN/ES/FR shop cards."
+    />
+    <meta property="og:url" content="https://open-alternative-energy.yamesai.workers.dev/solar-cold-room" />
+    <meta property="og:image" content="https://open-alternative-energy.yamesai.workers.dev/images/coldroom-5-pieces-overview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DIY Off-Grid Solar Cold Room &amp; Walk-In Cooler Guide + PDF" />
+    <meta
+      name="twitter:description"
+      content="Build an off-grid solar cold room using saltwater ice jugs, 3 DS18B20 probes, and a $55 open controller. Free MIT PDF, 48h thermal simulator &amp; R290 safety checklist."
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/guides.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://open-alternative-energy.yamesai.workers.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Free PDF Field Manuals", "item": "https://open-alternative-energy.yamesai.workers.dev/guides" },
+              { "@type": "ListItem", "position": 3, "name": "Solar Cold Room (Thermal Ice-Jug PCM)", "item": "https://open-alternative-energy.yamesai.workers.dev/solar-cold-room" }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "DIY Off-Grid Solar Cold Room & Walk-In Cooler Using Saltwater Thermal Ice Jugs",
+            "description": "Open-source MIT guide explaining how to build a low-cost off-grid solar cold room or retrofitted freezer cooler using 3-5% saltwater phase-change thermal ice jugs, 3 DS18B20 probes, NC door switch, and licensed-pro R290 HVAC safety boundaries.",
+            "author": { "@type": "Organization", "name": "OpenSourceAlternativeEnergy", "url": "https://open-alternative-energy.yamesai.workers.dev/" },
+            "publisher": { "@type": "Organization", "name": "OpenSourceAlternativeEnergy", "url": "https://open-alternative-energy.yamesai.workers.dev/" },
+            "datePublished": "2026-12-31",
+            "dateModified": "2026-12-31",
+            "inLanguage": "en",
+            "license": "https://opensource.org/licenses/MIT",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://open-alternative-energy.yamesai.workers.dev/solar-cold-room" },
+            "associatedMedia": {
+              "@type": "DigitalDocument",
+              "name": "Open Solar Cold Room (Thermal Ice-Jug PCM Battery) Field Manual (PDF)",
+              "encodingFormat": "application/pdf",
+              "url": "https://open-alternative-energy.yamesai.workers.dev/pdfs/open-solar-coldroom-manual.pdf"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "How to Build an Off-Grid Solar Cold Room with Saltwater Thermal Ice Jugs",
+            "description": "Retrofit an insulated room or chest freezer with 3-5% saltwater PCM ice jugs and an ESP32/Pico 2 solar cold-chain controller.",
+            "estimatedCost": { "@type": "MonetaryAmount", "currency": "USD", "minValue": "55", "maxValue": "2500" },
+            "step": [
+              { "@type": "HowToStep", "name": "Build or retrofit a vapor-sealed insulated chamber", "text": "Use a used chest freezer for small farms or 100 mm PIR/XPS insulated panels taped airtight with aluminum foil vapor-barrier tape for a 2-5 ton walk-in room. Fit a glow-in-the-dark inside mechanical push-release handle." },
+              { "@type": "HowToStep", "name": "Prepare the 3-5% saltwater thermal ice-jug bank (90% fill)", "text": "Mix 30-50 g of table salt per liter of water in food-grade HDPE jugs, leaving 10% expansion headspace so freezing never splits the jugs. Space jugs with airflow gaps beside the evaporator." },
+              { "@type": "HowToStep", "name": "Wire the $5 ESP32/Pico 2 controller outside the cold box", "text": "Mount all relays, 3x DS18B20 probes (room, coil, PCM), NC magnetic door reed switch, 4.7 kOhm pull-up, and 10 kOhm pull-down resistor on COMP_EN strictly outside the cold box." },
+              { "@type": "HowToStep", "name": "Have a licensed HVAC technician connect the cooling unit", "text": "Have a certified HVAC technician install the R290/DC cooling unit and wire the >=2x compressor LRA SSR or DIN-rail contactor with 30 mA GFCI/RCD protection." },
+              { "@type": "HowToStep", "name": "Run a 24-hour unloaded pull-down & overnight PCM hold test", "text": "Flash firmware in 1 click, confirm the 300-second anti-short-cycle lock and NC door alarm, freeze the saltwater jugs during daytime sun, and verify 2-8 C overnight hold before loading harvests." }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is the cheapest way to build an off-grid solar cold room or walk-in cooler?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The cheapest proven approach replaces most overnight lithium batteries with a Phase-Change Material (PCM) thermal battery: simple food-grade HDPE jugs filled 90% with 3-5% saltwater brine frozen during peak sun. Pairing our $55-$90 open controller with a used 12V/24V DC chest freezer costs under $400-$800, while a 2-5 ton farm walk-in room costs $2,500-$6,500 vs $15,000-$40,000 turnkey."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much does a commercial solar cold room cost compared to an open-source build?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Turnkey commercial 2-5 metric ton solar cold rooms in Africa, South Asia, or North America typically cost $15,000-$40,000 USD plus proprietary monitoring fees. Our MIT open-source controller core costs $55-$90 in local parts (or $79 pre-flashed at /shop), letting cooperatives build locally with standard insulation and local HVAC technicians for 60-80% less."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why use 3-5% saltwater ice jugs instead of plain water or big lithium batteries?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Plain water freezes at 0 C, which melts slowly when holding a cold room at 2-4 C. Adding 3-5% table salt lowers the freezing point to roughly -2 to -3 C, creating a stronger overnight cooling gradient while costing pennies per kWh of thermal storage—cutting overnight lithium battery size by up to 70%."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I convert a regular chest freezer into a solar cold room?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Converting a used 12V/24V DC compressor freezer (or an inverter-backed AC chest freezer wired by a licensed electrician) with our ESP32/Pico 2 thermostat and 300-second anti-short-cycle lock is the fastest weekend build for smallholders storing milk, berries, greens, or mushrooms."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What safety rules are mandatory for walk-in solar cold rooms?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Four rules are non-negotiable: (1) only a licensed HVAC technician may handle flammable R290/R600a refrigerant pipes, (2) mount all electronics, relays, and batteries outside the chamber, (3) fit a glow-in-the-dark mechanical inside push-to-open release handle plus independent emergency bell on every walk-in door, and (4) use a relay/contactor rated >=2x compressor LRA."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use this DIY solar cold room for vaccines or medical cold storage?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. This MIT open-source design is strictly for agricultural produce, dairy pre-cooling, and food preservation—not certified medical or vaccine cold chains (WHO PQS). Medical cold storage requires certified, alarm-validated equipment."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="site-nav-inner">
+        <a href="./" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>OpenSourceAlternativeEnergy</span>
+          <span class="brand-tag">❄️ Solar Cold Room Guide</span>
+        </a>
+        <nav class="nav-links" aria-label="Solar cold room navigation">
+          <a href="./">← All Kits Hub</a>
+          <a href="./guides">📚 All 8 Free PDFs</a>
+          <a href="./water-well-drill">💧 Well Drill</a>
+          <a href="#faq">FAQ</a>
+          <a href="./shop">🛒 Kit Shop</a>
+          <button type="button" id="btn-theme" class="btn-mini">🌓 Theme</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="guide-shell">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="./">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="./guides">Free PDF Field Manuals</a>
+        <span aria-hidden="true">/</span>
+        <span>DIY Off-Grid Solar Cold Room</span>
+      </nav>
+
+      <section class="guide-hero">
+        <div class="guide-kicker">MIT Open-Source Cold-Chain Guide · Updated December 31, 2026</div>
+        <h1>DIY Off-Grid Solar Cold Room &amp; Walk-In Cooler (Saltwater Ice-Jug Thermal Battery)</h1>
+        <p class="guide-lead">
+          The <strong>Open Solar Cold Room Kit</strong> keeps milk, vegetables, fish, and farm harvests at
+          <strong>2–8 °C all night</strong> without buying thousands of dollars of lithium batteries. During sunny
+          hours, solar panels run a compressor that freezes simple <strong>3–5% saltwater thermal ice jugs</strong>
+          (Phase-Change Material, freezing at ~−2 to −3 °C); at night, the frozen jugs keep the insulated chamber cold
+          while the compressor rests. Controller parts cost <strong>$55–$90 USD</strong> (or $79 pre-flashed), saving
+          60–80% versus commercial solar cold rooms.
+        </p>
+        <div class="hero-pills">
+          <span class="hero-pill">💰 Controller Parts: $55–$90</span>
+          <span class="hero-pill">🧊 3–5% Saltwater PCM Ice Jugs</span>
+          <span class="hero-pill">📉 Cuts Spoilage 30–50%</span>
+          <span class="hero-pill">📄 Free 4-Page PDF + 48h Simulator</span>
+        </div>
+        <div class="cta-row">
+          <a href="./pdfs/open-solar-coldroom-manual.pdf" download class="btn btn-primary"
+            >⬇ Download Free 4-Page PDF Manual</a
+          >
+          <a href="https://open-solar-coldroom-kit.yamesai.workers.dev/" target="_blank" rel="noopener" class="btn"
+            >🧪 Try Live 48h Thermal Simulator ↗</a
+          >
+          <a href="https://github.com/yamesAI/open-solar-coldroom-kit" target="_blank" rel="noopener" class="btn"
+            >GitHub Repo (EN/ES/FR) ↗</a
+          >
+        </div>
+      </section>
+
+      <div class="safety-callout">
+        <strong>Mandatory Pro-Boundary &amp; Entrapment Safety Rules:</strong>
+        (1) <strong>Licensed HVAC Tech ONLY for R290/R600a refrigerant</strong>—never open refrigerant lines; mount
+        all relays, electronics, and batteries OUTSIDE the cold chamber.
+        (2) <strong>Walk-In Entrapment Release:</strong> Fit a glow-in-the-dark mechanical inside push-to-open handle +
+        independent emergency bell on every walk-in door.
+        (3) <strong>Compressor Protection:</strong> Use an SSR/contactor rated ≥2× LRA + 10 kΩ pull-down on
+        <code>COMP_EN</code> + 300 s anti-short-cycle lock. Not for vaccines/medical cold chain.
+      </div>
+
+      <section class="article-section">
+        <h2>1. Solar Cold Room Price &amp; Architecture Comparison (Cheapest Off-Grid Builds)</h2>
+        <p class="direct-answer">
+          <strong>Direct Answer:</strong> Commercial 2–5 ton solar cold rooms cost $15,000–$40,000 primarily because
+          huge lithium banks are sized to run compressors all night. Storing daytime solar cold inside 3–5% saltwater
+          ice jugs cuts lithium capacity by up to 70%—enabling $400–$800 chest-freezer retrofits or $2,500–$6,500
+          locally built cooperative walk-in rooms.
+        </p>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Solar Cold-Storage Option</th>
+                <th>Typical Cost (USD)</th>
+                <th>Overnight Cooling Strategy</th>
+                <th>Best Fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Retrofitted Used Chest Freezer + Open Controller</strong></td>
+                <td>$400–$800</td>
+                <td>4% saltwater ice jugs + 300 s anti-short-cycle thermostat</td>
+                <td>Smallholder farms, dairy, mushrooms, market stalls</td>
+              </tr>
+              <tr>
+                <td><strong>Locally Built 2–5 Ton Cooperative Room (PIR/XPS + PCM)</strong></td>
+                <td>$2,500–$6,500</td>
+                <td>Daytime solar freeze of 150–300 L brine jugs + night fan</td>
+                <td>20–60 farmers pay-as-you-store crate market hub</td>
+              </tr>
+              <tr>
+                <td><strong>Commercial Turnkey Solar Cold Room (Proprietary)</strong></td>
+                <td>$15,000–$40,000</td>
+                <td>Vendor-locked controller + large lithium bank + cloud fee</td>
+                <td>Large commercial exporters with vendor service contracts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="diagram-frame">
+          <img
+            src="./images/coldroom-5-pieces-overview.jpg"
+            alt="Open Solar Cold Room 5-piece thermal ice-jug PCM battery and external controller cutaway"
+            style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border)"
+            width="1280"
+            height="720"
+          />
+          <figcaption>
+            Figure 1 — Saltwater thermal ice-jug bank absorbs daytime solar cooling and keeps produce at 2–8 °C through
+            the night while electronics stay safely outside the cold box.
+          </figcaption>
+        </figure>
+        <figure class="diagram-frame">
+          <img
+            src="./images/coldroom-step-by-step-guide.jpg"
+            alt="Open Solar Cold Room 4-step beginner assembly and safety checklist poster"
+            style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border)"
+            width="1280"
+            height="720"
+          />
+          <figcaption>
+            Figure 2 — 4-step build checklist: fill brine jugs only to 90% for ice expansion, calibrate DS18B20 probes
+            at 0.0 °C ice-water bath, and verify licensed HVAC sign-off.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="signup" class="signup-card" data-pdf-signup aria-labelledby="cr-signup-heading">
+        <h2 id="cr-signup-heading">⬇ Download the Free Solar Cold Room PDF Manual + 7-System Off-Grid Starter Pack</h2>
+        <p>
+          Includes both high-res illustrated posters, 3–5% brine PCM sizing guide, R290/electrical safety boundaries,
+          and printable <strong>EN / ES / FR</strong> hardware &amp; HVAC shopkeeper cards.
+        </p>
+        <form
+          class="signup-form"
+          data-pdf-signup-form
+          data-default-pdf="./pdfs/open-solar-coldroom-manual.pdf"
+          data-default-filename="open-solar-coldroom-manual.pdf"
+        >
+          <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+          <div class="signup-field">
+            <label for="cr-name">First Name (optional)</label>
+            <input id="cr-name" name="name" type="text" autocomplete="given-name" placeholder="Your name" />
+          </div>
+          <div class="signup-field">
+            <label for="cr-email">Email Address *</label>
+            <input id="cr-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+          <input type="hidden" name="interest" value="cooling-farming" />
+          <div class="signup-field">
+            <label for="cr-lang">Language</label>
+            <select id="cr-lang" name="lang">
+              <option value="en">English (EN)</option>
+              <option value="es">Español (ES)</option>
+              <option value="fr">Français (FR)</option>
+            </select>
+          </div>
+          <button type="submit" class="signup-submit">⬇ Download Free Cold Room PDF</button>
+        </form>
+        <p class="signup-note">
+          Need a pre-flashed controller kit with 3 waterproof probes?
+          <a href="./shop">View OSAE-COLDROOM-02 ($79) in /shop</a>, or download directly:
+          <a href="./pdfs/open-solar-coldroom-manual.pdf" download>open-solar-coldroom-manual.pdf</a>.
+        </p>
+        <div class="signup-unlocked" data-signup-unlocked hidden role="status" aria-live="polite">
+          <h3>✅ Free Solar Cold Room PDF &amp; Library Unlocked!</h3>
+          <p data-signup-status></p>
+          <div class="cta-row">
+            <a href="./pdfs/open-solar-coldroom-manual.pdf" download class="btn btn-primary">⬇ Cold Room PDF (4 pp)</a>
+            <a href="./pdfs/osae-complete-offgrid-starter-pack.pdf" download class="btn">📦 7-System Starter Pack PDF</a>
+            <button type="button" class="btn" data-download-bundle-index>📋 Save All-8-PDFs Link Sheet (.txt)</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="article-section" aria-labelledby="cr-faq-heading">
+        <h2 id="cr-faq-heading">2. Frequently Asked Questions: Off-Grid Solar Cold Rooms</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>What is the cheapest way to build an off-grid solar cold room or walk-in cooler?</h3>
+            <p>
+              The cheapest proven approach replaces most overnight lithium batteries with a Phase-Change Material (PCM)
+              thermal battery: simple food-grade HDPE jugs filled 90% with 3–5% saltwater brine frozen during peak sun.
+              Pairing our $55–$90 open controller with a used 12 V/24 V DC chest freezer costs under $400–$800, while a
+              2–5 ton farm walk-in room costs $2,500–$6,500 vs $15,000–$40,000 turnkey.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>How much does a commercial solar cold room cost compared to an open-source build?</h3>
+            <p>
+              Turnkey commercial 2–5 metric ton solar cold rooms in Africa, South Asia, or North America typically cost
+              $15,000–$40,000 USD plus proprietary monitoring fees. Our MIT open-source controller core costs $55–$90 in
+              local parts (or $79 pre-flashed at /shop), letting cooperatives build locally with standard insulation and
+              local HVAC technicians for 60–80% less.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Why use 3–5% saltwater ice jugs instead of plain water or big lithium batteries?</h3>
+            <p>
+              Plain water freezes at 0 °C, which melts slowly when holding a cold room at 2–4 °C. Adding 3–5% table salt
+              lowers the freezing point to roughly −2 to −3 °C, creating a stronger overnight cooling gradient while
+              costing pennies per kWh of thermal storage—cutting overnight lithium battery size by up to 70%.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I convert a regular chest freezer into a solar cold room?</h3>
+            <p>
+              Yes. Converting a used 12 V/24 V DC compressor freezer (or an inverter-backed AC chest freezer wired by a
+              licensed electrician) with our ESP32/Pico 2 thermostat and 300-second anti-short-cycle lock is the fastest
+              weekend build for smallholders storing milk, berries, greens, or mushrooms.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>What safety rules are mandatory for walk-in solar cold rooms?</h3>
+            <p>
+              Four rules are non-negotiable: (1) only a licensed HVAC technician may handle flammable R290/R600a
+              refrigerant pipes, (2) mount all electronics, relays, and batteries outside the chamber, (3) fit a
+              glow-in-the-dark mechanical inside push-to-open release handle plus independent emergency bell on every
+              walk-in door, and (4) use a relay/contactor rated ≥2× compressor LRA.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I use this DIY solar cold room for vaccines or medical cold storage?</h3>
+            <p>
+              No. This MIT open-source design is strictly for agricultural produce, dairy pre-cooling, and food
+              preservation—not certified medical or vaccine cold chains (WHO PQS). Medical cold storage requires
+              certified, alarm-validated equipment.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <p>
+          <strong>OpenSourceAlternativeEnergy</strong> — Free MIT open-source solar cold-chain &amp; off-grid hardware.
+          <a href="./">Home Hub</a> · <a href="./guides">All 8 Free PDFs</a> ·
+          <a href="./water-well-drill">Percussion Well Drill</a> ·
+          <a href="./solar-rainwater-purifier">Rainwater UV-C</a> · <a href="./solar-crop-dryer">Solar Crop Dryer</a>
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/guides.ts"></script>
+  </body>
+</html>

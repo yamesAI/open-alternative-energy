@@ -4,7 +4,10 @@
 
 - **Unified Hub (EN / ES / FR):** https://open-alternative-energy.yamesai.workers.dev/
 - **Free Printable PDF Field Library (8 Illustrated MIT Manuals):** https://open-alternative-energy.yamesai.workers.dev/guides
-- **Hand-Powered Percussion (Cable-Tool) Water Well Drill Guide + 8-Page PDF:** https://open-alternative-energy.yamesai.workers.dev/water-well-drill
+- **Hand-Powered Percussion (Cable-Tool) Water Well Drill Guide + 8-Page PDF:** https://open-alternative-energy.yamesai.workers.dev/water-well-drill (Repo: https://github.com/yamesAI/open-percussion-water-well-drill)
+- **DIY 12 V Solar Rainwater UV-C Filtration Guide:** https://open-alternative-energy.yamesai.workers.dev/solar-rainwater-purifier
+- **DIY Off-Grid Solar Cold Room & Walk-In Cooler Guide:** https://open-alternative-energy.yamesai.workers.dev/solar-cold-room
+- **DIY Solar Crop Dryer & Food Dehydrator Guide:** https://open-alternative-energy.yamesai.workers.dev/solar-crop-dryer
 - **12-SKU Kit Shop (Zero Lithium, EU IOSS <€150, Stripe Test Sandbox + PO Quotes):** https://open-alternative-energy.yamesai.workers.dev/shop
 - **Alibaba/LCSC 24-Part BOM, Shenzhen 3PL Dropshipping & Bulk Build Ops:** https://open-alternative-energy.yamesai.workers.dev/sourcing
 - **Community Need Corridors, Grant/Campaign Builder & Train-the-Trainer Field Reps:** https://open-alternative-energy.yamesai.workers.dev/deploy

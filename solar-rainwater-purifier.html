@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DIY Solar Rainwater UV-C Filtration System Guide + Free PDF</title>
+    <meta
+      name="description"
+      content="How to make collected rainwater safe to drink off-grid using a 12V solar UV-C LED filter (265-275 nm), 5 um + 1 um carbon pre-filters, fail-closed NC valve &amp; mandatory Coliform test. Free MIT PDF."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://open-alternative-energy.yamesai.workers.dev/solar-rainwater-purifier" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="OpenSourceAlternativeEnergy" />
+    <meta property="og:title" content="DIY 12V Solar Rainwater UV-C Filtration System for Drinking Water + Free PDF" />
+    <meta
+      property="og:description"
+      content="Build a mercury-free 12V solar rainwater drinking-water purifier for $140-$220 in local parts: first-flush diverter, twin pre-filters, 265-275 nm UV-C LED, fail-closed valve &amp; EN/ES/FR shop cards."
+    />
+    <meta property="og:url" content="https://open-alternative-energy.yamesai.workers.dev/solar-rainwater-purifier" />
+    <meta property="og:image" content="https://open-alternative-energy.yamesai.workers.dev/images/water-5-pieces-overview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DIY Solar Rainwater UV-C Filtration System Guide + Free PDF" />
+    <meta
+      name="twitter:description"
+      content="Turn roof rainwater into clear, disinfected drinking water strictly on safe 12V solar DC. Free MIT manual PDF, live UV-C fluence simulator &amp; EN/ES/FR shopping cards."
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/guides.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://open-alternative-energy.yamesai.workers.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Free PDF Field Manuals", "item": "https://open-alternative-energy.yamesai.workers.dev/guides" },
+              { "@type": "ListItem", "position": 3, "name": "Solar Rainwater UV-C Purifier", "item": "https://open-alternative-energy.yamesai.workers.dev/solar-rainwater-purifier" }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "DIY 12V Solar Rainwater UV-C Filtration System for Drinking Water",
+            "description": "Step-by-step MIT open-source guide for building a 12V solar rainwater purification station using a first-flush diverter, 5 um sediment + 1 um solid carbon block pre-filters, sealed 265-275 nm UV-C LED reactor, fail-closed NC solenoid, and mandatory Coliform/E. coli testing.",
+            "author": { "@type": "Organization", "name": "OpenSourceAlternativeEnergy", "url": "https://open-alternative-energy.yamesai.workers.dev/" },
+            "publisher": { "@type": "Organization", "name": "OpenSourceAlternativeEnergy", "url": "https://open-alternative-energy.yamesai.workers.dev/" },
+            "datePublished": "2026-12-31",
+            "dateModified": "2026-12-31",
+            "inLanguage": "en",
+            "license": "https://opensource.org/licenses/MIT",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://open-alternative-energy.yamesai.workers.dev/solar-rainwater-purifier" },
+            "associatedMedia": {
+              "@type": "DigitalDocument",
+              "name": "Open 12 V Solar Rainwater UV-C LED Purifier Field Manual (PDF)",
+              "encodingFormat": "application/pdf",
+              "url": "https://open-alternative-energy.yamesai.workers.dev/pdfs/open-solar-rainwater-purifier-manual.pdf"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "How to Build a 12V Solar Rainwater UV-C Drinking-Water Filtration System",
+            "description": "Assemble an off-grid 12V solar rainwater purifier with 5 um + 1 um pre-filtration, 265-275 nm UV-C LED disinfection, and automatic fail-closed safety interlocks.",
+            "estimatedCost": { "@type": "MonetaryAmount", "currency": "USD", "minValue": "140", "maxValue": "220" },
+            "step": [
+              { "@type": "HowToStep", "name": "Verify roof safety and install a First-Flush Diverter", "text": "Confirm your roof uses unpainted metal, clay tile, or food-safe catchment (never asbestos, lead flashing, or fresh tar) and install a PVC first-flush diverter discarding the first 1-2 L per m2 of dusty runoff." },
+              { "@type": "HowToStep", "name": "Mount twin 10-inch food-grade pre-filters and flush carbon", "text": "Install a 5-micron polypropylene sediment cartridge followed by a 1-micron solid coconut-shell CTO carbon block and a 1.5 L/min mechanical flow restrictor. Flush 10-15 L to waste before attaching the UV-C reactor." },
+              { "@type": "HowToStep", "name": "Connect the sealed 265-275 nm UV-C LED chamber and NC solenoid", "text": "Plumb the sealed stainless 12V UV-C LED reactor (never UV-A), YF-S201 Hall flow sensor, and 12V food-grade Normally-Closed (NC) solenoid valve using NSF-61 drinking-water tubing and lead-free tap." },
+              { "@type": "HowToStep", "name": "Wire the IP65 dry control box above the plumbing", "text": "Mount the ESP32 or Pico 2 brain, INA219 current sensor, MOSFET drivers, 1N4007 flyback diode, and 10 A RED (+) blade fuse inside an IP65 dry box physically above all water pipes with U-shaped cable drip loops." },
+              { "@type": "HowToStep", "name": "Flash firmware in 1 click and pass Coliform / E. coli testing", "text": "Flash firmware via browser ESP Web Tools or Pico 2 .uf2, verify the NC valve locks shut when UV-C or flow faults occur, and pass a mandatory 48-hour Coliform / E. coli water test before drinking." }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do you make collected rainwater safe to drink off-grid?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Safe off-grid rainwater purification requires four layers in strict order: (1) a clean roof + first-flush diverter to discard dusty runoff, (2) 5-micron sediment + 1-micron solid activated carbon pre-filters to drop turbidity below 1 NTU, (3) a sealed 265-275 nm UV-C LED reactor delivering >=40 mJ/cm2 at <=1.5 L/min, and (4) a mandatory Coliform/E. coli biological water test."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How effective is UV-C LED water treatment compared to boiling or chlorine?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "At a verified dose of >=40 mJ/cm2 in clear (<1 NTU) water, deep UV-C light (265-275 nm) inactivates >=99.99% (4-log) of bacteria, viruses, and chlorine-resistant cysts like Cryptosporidium and Giardia in seconds without altering taste or using firewood. However, UV leaves no chemical residual in storage tanks, so treat water right at the dispensing tap."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is a UV water purifier safe, and what is the difference between UV-C and UV-A?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "UV-C water purifiers are safe to drink from because UV light adds zero chemicals and does not make water radioactive. However, direct 265-275 nm UV-C light burns human eyes in seconds, so the LED must stay sealed inside its stainless steel housing. Never buy cheap 365-405 nm purple UV-A LEDs—they do NOT kill waterborne pathogens."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much does a DIY 12V solar rainwater filtration system cost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sourcing generic local plumbing, twin 10-inch filter housings, a 20-30 W 12V solar panel, sealed 12V 10 Ah LiFePO4 battery, sealed 265-275 nm UV-C LED reactor, NC solenoid, and $5 ESP32/Pico 2 controller typically costs $140-$220 USD—saving 80-90% compared to $1,200-$3,500 proprietary commercial UV stations."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if the UV-C LED burns out or the solar battery runs low?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Our open firmware enforces six defense-in-depth fail-safe interlocks: an INA219 sensor watches live UV-C LED current, a Hall turbine tracks flow rate, and a spring-loaded Normally-Closed (NC) solenoid valve snaps physically shut on power loss, LED burnout, over-flow (>2 L/min), low battery, or freeze (<2 C) so untreated water cannot dispense."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which roof materials are unsafe for collecting drinking rainwater?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Never drink rainwater harvested from asbestos-cement sheets, roofs with lead flashing or lead solder, copper-treated wood shakes, or freshly tarred bitumen roofs. UV-C light kills living microbes only—it cannot remove dissolved heavy metals, pesticides, or industrial chemical runoff."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this open-source solar rainwater purifier NSF-55 certified?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. OpenSourceAlternativeEnergy plans are uncertified MIT-licensed educational hardware designs (not NSF-55, WHO, or UL certified). You must always run a Coliform / E. coli presence-absence test vial or municipal water lab test at commissioning and every 6 months before drinking."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="site-nav-inner">
+        <a href="./" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>OpenSourceAlternativeEnergy</span>
+          <span class="brand-tag">💧 Rainwater UV-C Guide</span>
+        </a>
+        <nav class="nav-links" aria-label="Rainwater guide navigation">
+          <a href="./">← All Kits Hub</a>
+          <a href="./guides">📚 All 8 Free PDFs</a>
+          <a href="./water-well-drill">💧 Well Drill</a>
+          <a href="#faq">FAQ</a>
+          <a href="./shop">🛒 Kit Shop</a>
+          <button type="button" id="btn-theme" class="btn-mini">🌓 Theme</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="guide-shell">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="./">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="./guides">Free PDF Field Manuals</a>
+        <span aria-hidden="true">/</span>
+        <span>DIY Solar Rainwater UV-C Purifier</span>
+      </nav>
+
+      <section class="guide-hero">
+        <div class="guide-kicker">MIT Open-Source Clean-Water Guide · Updated December 31, 2026</div>
+        <h1>DIY 12 V Solar Rainwater UV-C Filtration System for Drinking Water</h1>
+        <p class="guide-lead">
+          The <strong>Open 12 V Solar Rainwater UV-C Purifier</strong> turns collected roof rainwater into clear,
+          disinfected drinking water strictly on safe extra-low-voltage <strong>12 V solar DC</strong> (zero mains AC,
+          zero toxic mercury glass lamps). Built from generic 10-inch plumbing filters (<code>5 µm</code> sediment +
+          <code>1 µm</code> solid carbon block), a sealed <strong>265–275 nm deep UV-C LED reactor</strong>, and a
+          spring-closed <strong>Normally-Closed (NC)</strong> safety valve guarded by a $5 ESP32/Pico 2 brain, a local
+          build costs <strong>$140–$220 USD</strong> and is 100% open-source under the MIT license.
+        </p>
+        <div class="hero-pills">
+          <span class="hero-pill">💰 Local Build: $140–$220</span>
+          <span class="hero-pill">☀️ 12 V Solar DC (20–30 W)</span>
+          <span class="hero-pill">🛡️ 6 Fail-Safe Interlocks</span>
+          <span class="hero-pill">📄 Free 4-Page PDF + EN/ES/FR Cards</span>
+        </div>
+        <div class="cta-row">
+          <a href="./pdfs/open-solar-rainwater-purifier-manual.pdf" download class="btn btn-primary"
+            >⬇ Download Free 4-Page PDF Manual</a
+          >
+          <a
+            href="https://open-solar-rainwater-purifier-kit.yamesai.workers.dev/"
+            target="_blank"
+            rel="noopener"
+            class="btn"
+            >🧪 Try Live UV-C Fluence Simulator ↗</a
+          >
+          <a href="https://github.com/yamesAI/open-solar-rainwater-purifier-kit" target="_blank" rel="noopener" class="btn"
+            >GitHub Repo (EN/ES/FR) ↗</a
+          >
+        </div>
+        <nav class="toc-strip" aria-label="Jump to section">
+          <a href="#how-it-works">1. Exact 5-Stage Order</a>
+          <a href="#uvc-vs-uva">2. UV-C vs UV-A &amp; Interlocks</a>
+          <a href="#roof-safety">3. Roof &amp; Water Testing Rules</a>
+          <a href="#shopkeeper">4. EN/ES/FR Shop Cards</a>
+          <a href="#signup">5. Free PDF Bundle</a>
+          <a href="#faq">6. FAQ</a>
+        </nav>
+      </section>
+
+      <div class="safety-callout">
+        <strong>Critical Safety &amp; Public-Health Notice (NOT NSF-55 Certified):</strong>
+        (1) <strong>NEVER look at an energized UV-C LED</strong>—direct 265–275 nm light causes painful eye burns
+        ("welder's flash") in seconds; keep it sealed inside its metal flow cell before applying power.
+        (2) <strong>NEVER bypass pre-filtration</strong>—water must be crystal-clear (&lt;1 NTU) before UV-C.
+        (3) <strong>Mandatory Biological Test:</strong> Always pass a 48-hour <strong>Coliform / E. coli</strong> test
+        before drinking the first glass and every 6 months afterward.
+      </div>
+
+      <section id="how-it-works" class="article-section">
+        <h2>1. How Do You Make Collected Rainwater Safe to Drink Off-Grid?</h2>
+        <p class="direct-answer">
+          <strong>Direct Answer:</strong> Safe off-grid rainwater purification follows four strict stages in order:
+          (1) discard the first dusty roof runoff with a PVC first-flush diverter, (2) clarify water below 1 NTU using
+          a 5-micron sediment cartridge and 1-micron solid activated carbon block, (3) expose water to ≥40 mJ/cm² of
+          265–275 nm UV-C LED light at ≤1.5 L/min, and (4) verify safety with a Coliform / E. coli test.
+        </p>
+        <figure class="diagram-frame">
+          <img
+            src="./images/water-5-pieces-overview.jpg"
+            alt="Open 12V Solar Rainwater UV-C Purifier 5-piece plumbing and upper dry electronics cutaway diagram"
+            style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border)"
+            width="1280"
+            height="720"
+          />
+          <figcaption>
+            Figure 1 — Upper dry IP65 electronics zone mounted physically ABOVE the lower food-grade plumbing zone with
+            U-shaped cable drip loops.
+          </figcaption>
+        </figure>
+        <figure class="diagram-frame">
+          <img
+            src="./images/water-step-by-step-guide.jpg"
+            alt="4-step safe assembly poster for 12V solar rainwater UV-C purifier"
+            style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border)"
+            width="1280"
+            height="720"
+          />
+          <figcaption>
+            Figure 2 — 4-step assembly &amp; commissioning safety checklist (flush carbon 15 L before connecting UV-C;
+            connect battery first with a 10 A RED (+) fuse; verify NC fail-closed shutoff).
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="uvc-vs-uva" class="article-section">
+        <h2>2. UV-C (265–275 nm) vs. Fake UV-A &amp; Our 6 Fail-Safe Interlocks</h2>
+        <p class="direct-answer">
+          <strong>Direct Answer:</strong> Only deep <strong>UV-C (265–275 nm)</strong> breaks microbial DNA to achieve
+          4-log (99.99%) pathogen inactivation; cheap purple UV-A (365–405 nm) LEDs do NOT sterilize water. Because
+          humans cannot see whether a sealed UV-C LED is alive, our controller monitors live LED current (INA219) and
+          flow speed (YF-S201) and physically snaps a Normally-Closed valve shut on any fault.
+        </p>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Purification Method</th>
+                <th>Power / Consumable</th>
+                <th>Kills Bacteria, Viruses &amp; Cysts?</th>
+                <th>Key Off-Grid Advantage &amp; Limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Deep UV-C LED (265–275 nm) + Pre-Filters</strong></td>
+                <td>4–8 W at 12 V DC (20–30 W solar panel)</td>
+                <td>Yes (≥40 mJ/cm² in &lt;1 NTU clear water)</td>
+                <td>Zero mercury glass, instant-on, 5,000–10,000 h LED life, no taste change; requires clear pre-filtered water</td>
+              </tr>
+              <tr>
+                <td><strong>Purple UV-A LED (365–405 nm)</strong></td>
+                <td>Cheap nail/blacklight strips</td>
+                <td><strong>NO — UNSAFE!</strong></td>
+                <td>Does NOT sterilize drinking water; #1 dangerous mistake on online marketplaces</td>
+              </tr>
+              <tr>
+                <td><strong>Boiling (Firewood / Gas)</strong></td>
+                <td>~1 kg firewood per 1–2 L</td>
+                <td>Yes (1 min rolling boil)</td>
+                <td>Works in emergencies, but causes indoor smoke, deforestation, and high fuel cost</td>
+              </tr>
+              <tr>
+                <td><strong>Household Chlorination</strong></td>
+                <td>Unscented bleach / NaOCl</td>
+                <td>Bacteria &amp; viruses (weak on Cryptosporidium)</td>
+                <td>Adds storage residual; ideal companion for tank shock-disinfection and well treatment</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="roof-safety" class="article-section">
+        <h2>3. Roof Material Safety &amp; Mandatory Water Testing</h2>
+        <p class="direct-answer">
+          <strong>Direct Answer:</strong> UV-C light neutralizes living germs only—it cannot remove dissolved heavy
+          metals or industrial chemicals. Harvest rainwater strictly from clean unpainted metal, baked clay/slate tile,
+          or food-safe surfaces, discard the first flush, and verify potability with a Coliform / E. coli test before
+          drinking.
+        </p>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Catchment Roof Type</th>
+                <th>Drinking-Water Suitability</th>
+                <th>Action / Precaution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Painted/Galvanized Steel (Lead-Free) or Clay Tile</strong></td>
+                <td>✅ Good</td>
+                <td>Fit leaf screen + 1–2 L/m² first-flush diverter; rinse gutters seasonally</td>
+              </tr>
+              <tr>
+                <td><strong>Asphalt / Bitumen Shingles</strong></td>
+                <td>⚠️ Caution</td>
+                <td>Avoid fresh tar; solid 1 µm coconut CTO carbon block mandatory + test water</td>
+              </tr>
+              <tr>
+                <td><strong>Asbestos Cement, Lead Flashing, Copper-Treated Wood</strong></td>
+                <td>❌ NEVER for Drinking</td>
+                <td>Use strictly for garden irrigation (Kit 03 BioHub), never drinking water</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="shopkeeper" class="article-section">
+        <h2>4. Printable "Show This to the Shopkeeper" Cards (EN / ES / FR)</h2>
+        <div class="shop-cards-grid">
+          <div class="shop-counter-card">
+            <h3>🔧 English — Plumbing &amp; Solar Shops</h3>
+            <p>
+              "I am building a 12 V rainwater drinking filter. I need: two 10-inch food-grade filter housings, one 5 µm
+              sediment + one 1 µm solid coconut carbon block (CTO), a 1.5 L/min flow limiter, NSF-61 tubing, PTFE tape,
+              a lead-free tap, a 20–30 W 12 V solar panel + 10 A LiFePO4 controller + sealed 12 V 10 Ah LiFePO4 battery
+              with BMS, 10 A fuse, 12 V food-grade Normally-Closed (NC) solenoid + 1N4007 diode, sealed 265–275 nm UV-C
+              LED water reactor, and Coliform/E. coli test vials."
+            </p>
+            <div class="dont-buy-strip">
+              ❌ DO NOT BUY garden hose vinyl, leaded brass, loose carbon granules, Normally-Open (NO) valves, or UV-A LEDs.
+            </div>
+          </div>
+          <div class="shop-counter-card">
+            <h3>🔧 Español — Ferretería y Tienda Solar</h3>
+            <p>
+              "Necesito: 2 portafiltros de 10 pulgadas grado alimenticio, cartucho sedimentos 5 µm + bloque de carbón
+              activado 1 µm (CTO), restrictor 1.5 L/min, manguera agua potable, grifo inox sin plomo, panel 12 V 20–30 W,
+              batería sellada 12 V LiFePO4 con BMS, fusible 10 A, electroválvula 12 V Normalmente Cerrada (NC) + diodo
+              1N4007, reactor UV-C 265–275 nm sellado (NO UV-A), y pruebas de Coliformes/E. coli."
+            </p>
+            <div class="dont-buy-strip">
+              ❌ NO COMPRAR manguera de jardín, latón con plomo, válvula Normalmente Abierta (NO), ni LED UV-A.
+            </div>
+          </div>
+          <div class="shop-counter-card">
+            <h3>🔧 Français — Plomberie &amp; Solaire</h3>
+            <p>
+              "Il me faut : 2 porte-filtres 10 pouces alimentaires, cartouche sédiments 5 µm + bloc charbon actif 1 µm
+              (CTO), limiteur 1,5 L/min, tuyau eau potable, robinet inox sans plomb, panneau 12 V 20–30 W, batterie
+              12 V LiFePO4 scellée avec BMS, fusible 10 A, électrovanne 12 V Normalement Fermée (NF/NC) + diode 1N4007,
+              réacteur LED UV-C étanche 265–275 nm (JAMAIS UV-A), et flacons test Coliformes/E. coli."
+            </p>
+            <div class="dont-buy-strip">
+              ❌ NE PAS ACHETER de tuyau d'arrosage, laiton au plomb, vanne Normalement Ouverte (NO), ni LED UV-A.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="signup" class="signup-card" data-pdf-signup aria-labelledby="rw-signup-heading">
+        <h2 id="rw-signup-heading">⬇ Get the Free 4-Page Solar Rainwater Purifier PDF + Complete 7-System Bundle</h2>
+        <p>
+          Sign up free to download the print-ready PDF manual (with both high-res illustrated posters and EN/ES/FR shop
+          cards) plus our <strong>Complete 7-System Off-Grid Starter Pack</strong> (including our Hand-Powered
+          Percussion Water Well Drill manual).
+        </p>
+        <form
+          class="signup-form"
+          data-pdf-signup-form
+          data-default-pdf="./pdfs/open-solar-rainwater-purifier-manual.pdf"
+          data-default-filename="open-solar-rainwater-purifier-manual.pdf"
+        >
+          <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+          <div class="signup-field">
+            <label for="rw-name">First Name (optional)</label>
+            <input id="rw-name" name="name" type="text" autocomplete="given-name" placeholder="Your name" />
+          </div>
+          <div class="signup-field">
+            <label for="rw-email">Email Address *</label>
+            <input id="rw-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+          <input type="hidden" name="interest" value="water" />
+          <div class="signup-field">
+            <label for="rw-lang">Language</label>
+            <select id="rw-lang" name="lang">
+              <option value="en">English (EN)</option>
+              <option value="es">Español (ES)</option>
+              <option value="fr">Français (FR)</option>
+            </select>
+          </div>
+          <button type="submit" class="signup-submit">⬇ Download Free Rainwater PDF</button>
+        </form>
+        <p class="signup-note">
+          Prefer a ready-to-wire controller kit with 2 water tests included?
+          <a href="./shop">View OSAE-WATER-05 ($119) in /shop</a> (100% of net profits fund rural builds), or download
+          directly: <a href="./pdfs/open-solar-rainwater-purifier-manual.pdf" download>open-solar-rainwater-purifier-manual.pdf</a>.
+        </p>
+        <div class="signup-unlocked" data-signup-unlocked hidden role="status" aria-live="polite">
+          <h3>✅ Free Rainwater Purifier PDF &amp; Field Library Unlocked!</h3>
+          <p data-signup-status></p>
+          <div class="cta-row">
+            <a href="./pdfs/open-solar-rainwater-purifier-manual.pdf" download class="btn btn-primary">⬇ Rainwater PDF (4 pp)</a>
+            <a href="./pdfs/osae-complete-offgrid-starter-pack.pdf" download class="btn">📦 7-System Starter Pack PDF</a>
+            <button type="button" class="btn" data-download-bundle-index>📋 Save All-8-PDFs Link Sheet (.txt)</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="article-section" aria-labelledby="rw-faq-heading">
+        <h2 id="rw-faq-heading">5. Frequently Asked Questions: DIY Solar Rainwater UV-C Filtration</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>How do you make collected rainwater safe to drink off-grid?</h3>
+            <p>
+              Safe off-grid rainwater purification requires four layers in strict order: (1) a clean roof + first-flush
+              diverter to discard dusty runoff, (2) 5-micron sediment + 1-micron solid activated carbon pre-filters to
+              drop turbidity below 1 NTU, (3) a sealed 265–275 nm UV-C LED reactor delivering ≥40 mJ/cm² at ≤1.5 L/min,
+              and (4) a mandatory Coliform / E. coli biological water test.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>How effective is UV-C LED water treatment compared to boiling or chlorine?</h3>
+            <p>
+              At a verified dose of ≥40 mJ/cm² in clear (&lt;1 NTU) water, deep UV-C light (265–275 nm) inactivates
+              ≥99.99% (4-log) of bacteria, viruses, and chlorine-resistant cysts like Cryptosporidium and Giardia in
+              seconds without altering taste or using firewood. However, UV leaves no chemical residual in storage
+              tanks, so treat water right at the dispensing tap.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Is a UV water purifier safe, and what is the difference between UV-C and UV-A?</h3>
+            <p>
+              UV-C water purifiers are safe to drink from because UV light adds zero chemicals and does not make water
+              radioactive. However, direct 265–275 nm UV-C light burns human eyes in seconds, so the LED must stay
+              sealed inside its stainless steel housing. Never buy cheap 365–405 nm purple UV-A LEDs—they do NOT kill
+              waterborne pathogens.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>How much does a DIY 12V solar rainwater filtration system cost?</h3>
+            <p>
+              Sourcing generic local plumbing, twin 10-inch filter housings, a 20–30 W 12 V solar panel, sealed 12 V
+              10 Ah LiFePO4 battery, sealed 265–275 nm UV-C LED reactor, NC solenoid, and $5 ESP32/Pico 2 controller
+              typically costs $140–$220 USD—saving 80–90% compared to $1,200–$3,500 proprietary commercial UV stations.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens if the UV-C LED burns out or the solar battery runs low?</h3>
+            <p>
+              Our open firmware enforces six defense-in-depth fail-safe interlocks: an INA219 sensor watches live UV-C
+              LED current, a Hall turbine tracks flow rate, and a spring-loaded Normally-Closed (NC) solenoid valve
+              snaps physically shut on power loss, LED burnout, over-flow (&gt;2 L/min), low battery, or freeze
+              (&lt;2 °C) so untreated water cannot dispense.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Which roof materials are unsafe for collecting drinking rainwater?</h3>
+            <p>
+              Never drink rainwater harvested from asbestos-cement sheets, roofs with lead flashing or lead solder,
+              copper-treated wood shakes, or freshly tarred bitumen roofs. UV-C light kills living microbes only—it
+              cannot remove dissolved heavy metals, pesticides, or industrial chemical runoff.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Is this open-source solar rainwater purifier NSF-55 certified?</h3>
+            <p>
+              No. OpenSourceAlternativeEnergy plans are uncertified MIT-licensed educational hardware designs (not
+              NSF-55, WHO, or UL certified). You must always run a Coliform / E. coli presence-absence test vial or
+              municipal water lab test at commissioning and every 6 months before drinking.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <p>
+          <strong>OpenSourceAlternativeEnergy</strong> — Free MIT open-source clean-water &amp; solar hardware.
+          <a href="./">Home Hub</a> · <a href="./guides">All 8 Free PDFs</a> ·
+          <a href="./water-well-drill">Percussion Well Drill</a> · <a href="./solar-cold-room">Solar Cold Room</a> ·
+          <a href="./solar-crop-dryer">Solar Crop Dryer</a>
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/guides.ts"></script>
+  </body>
+</html>

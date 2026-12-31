@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "generate:pdfs": "node scripts/generate-pdfs.mjs && node scripts/build-well-drill-page.mjs",
-    "test": "node --experimental-strip-types --test src/i18n.test.ts src/storePreview.test.ts src/shopCatalog.test.ts src/sourcingData.test.ts src/deployData.test.ts src/solutionsData.test.ts src/guidesData.test.ts"
+    "test": "node --experimental-strip-types --test src/i18n.test.ts src/storePreview.test.ts src/shopCatalog.test.ts src/sourcingData.test.ts src/deployData.test.ts src/solutionsData.test.ts src/guidesData.test.ts worker/subscribeLogic.test.ts"
   },
   "devDependencies": {
     "typescript": "^5.8.0",

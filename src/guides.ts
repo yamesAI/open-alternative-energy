@@ -156,22 +156,56 @@ function initSignupForms(): void {
         // Ignore storage quota errors in private browsing.
       }
 
-      // Optional configurable webhook (Formspree / Buttondown / Cloudflare Worker) via VITE_SIGNUP_ENDPOINT
+      // POST to our live Cloudflare Worker + D1 backend (/api/subscribe), or optional custom override
       const metaEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
-      const endpoint = metaEnv?.VITE_SIGNUP_ENDPOINT?.trim();
-      if (endpoint) {
-        try {
-          await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ ...record, source: window.location.pathname }),
-          });
-        } catch {
-          // Never block the builder from getting their free MIT PDFs if network/webhook fails.
+      const endpoint = metaEnv?.VITE_SIGNUP_ENDPOINT?.trim() || '/api/subscribe';
+      const websiteTrap = String(fd.get('website') ?? '').trim();
+      let serverCount: number | null = null;
+      let savedRemotely = false;
+
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const origLabel = submitBtn?.textContent ?? '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ Unlocking PDF...';
+      }
+
+      try {
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            ...record,
+            website: websiteTrap,
+            source: window.location.pathname,
+          }),
+        });
+        if (resp.ok) {
+          const data = (await resp.json()) as { ok?: boolean; totalSubscribers?: number };
+          if (data.ok) {
+            savedRemotely = true;
+            if (typeof data.totalSubscribers === 'number') {
+              serverCount = data.totalSubscribers;
+            }
+          }
+        }
+      } catch {
+        // Never block the builder from getting their free MIT PDFs if offline.
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
         }
       }
 
       showUnlockedState(wrapper, record);
+      if (savedRemotely) {
+        const statusEl = wrapper.querySelector<HTMLElement>('[data-signup-status]');
+        if (statusEl) {
+          const countNote = serverCount && serverCount > 1 ? ` You joined ${serverCount.toLocaleString()} off-grid builders.` : '';
+          statusEl.textContent = `Confirmed & saved for ${record.email}!${countNote} Your Starter Pack PDF is downloading now, and all 8 manuals are unlocked below.`;
+        }
+      }
 
       // Trigger immediate free PDF download based on form preference or default starter pack
       const defaultPdf = form.dataset.defaultPdf || './pdfs/osae-complete-offgrid-starter-pack.pdf';

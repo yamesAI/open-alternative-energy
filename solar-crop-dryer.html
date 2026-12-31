@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Build a DIY Solar Crop &amp; Food Dehydrator + Free PDF</title>
+    <meta
+      name="description"
+      content="Free MIT solar crop dryer &amp; food dehydrator plans (PDF): build a 12V solar dryer with automatic night-dew damper and <=38 C seed-safe mode for coffee, fruit, herbs &amp; grain."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://open-alternative-energy.yamesai.workers.dev/solar-crop-dryer" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="OpenSourceAlternativeEnergy" />
+    <meta property="og:title" content="How to Build a DIY Solar Crop Dryer &amp; Food Dehydrator + Free PDF Plans" />
+    <meta
+      property="og:description"
+      content="Stop rain, mold, and night dew from ruining coffee, fruit, herbs, or seeds. 12V solar fan + servo damper + SHT31 sensors ($65-$120 local parts). Free MIT PDF &amp; 6-module lab."
+    />
+    <meta property="og:url" content="https://open-alternative-energy.yamesai.workers.dev/solar-crop-dryer" />
+    <meta property="og:image" content="https://open-alternative-energy.yamesai.workers.dev/images/agro-3-modules-overview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Build a DIY Solar Crop &amp; Food Dehydrator + Free PDF" />
+    <meta
+      name="twitter:description"
+      content="Free MIT solar food dehydrator &amp; crop dryer plans PDF with safe temperature table for seeds, coffee, herbs, and fruit plus automatic night-dew damper."
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/guides.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://open-alternative-energy.yamesai.workers.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Free PDF Field Manuals", "item": "https://open-alternative-energy.yamesai.workers.dev/guides" },
+              { "@type": "ListItem", "position": 3, "name": "DIY Solar Crop Dryer & Food Dehydrator", "item": "https://open-alternative-energy.yamesai.workers.dev/solar-crop-dryer" }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "How to Build a DIY Solar Crop Dryer & Food Dehydrator (With Automatic Night-Dew Damper)",
+            "description": "Free MIT open-source guide and PDF plans for building a 12V active solar crop dryer and food dehydrator featuring dual SHT31 humidity sensors, automatic night-dew servo damper, and <=38 C seed-safe drying mode.",
+            "author": { "@type": "Organization", "name": "OpenSourceAlternativeEnergy", "url": "https://open-alternative-energy.yamesai.workers.dev/" },
+            "publisher": { "@type": "Organization", "name": "OpenSourceAlternativeEnergy", "url": "https://open-alternative-energy.yamesai.workers.dev/" },
+            "datePublished": "2026-12-31",
+            "dateModified": "2026-12-31",
+            "inLanguage": "en",
+            "license": "https://opensource.org/licenses/MIT",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://open-alternative-energy.yamesai.workers.dev/solar-crop-dryer" },
+            "associatedMedia": {
+              "@type": "DigitalDocument",
+              "name": "Open Agroecology Modules v1.1.0 (6-in-1 Solar Dryer & Farm Kit) Field Manual (PDF)",
+              "encodingFormat": "application/pdf",
+              "url": "https://open-alternative-energy.yamesai.workers.dev/pdfs/open-agroecology-6in1-manual.pdf"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "How to Build a 12V Active Solar Crop Dryer & Food Dehydrator",
+            "description": "Build a weatherproof indirect solar collector, drying cabinet with insect-screen trays, and 12V automatic night-dew damper controller.",
+            "estimatedCost": { "@type": "MonetaryAmount", "currency": "USD", "minValue": "65", "maxValue": "160" },
+            "step": [
+              { "@type": "HowToStep", "name": "Build the black solar air collector and shaded drying cabinet", "text": "Frame a slanted wood box painted matte black inside under clear UV-stabilized polycarbonate or glass, feeding warm air into a shaded tray cabinet with food-grade stainless or fiberglass mesh screens." },
+              { "@type": "HowToStep", "name": "Install the 12V exhaust fan and night-dew servo damper", "text": "Mount a 12V brushless DC fan at the upper exhaust outlet paired with a lightweight servo flap damper that seals shut automatically when outside relative humidity rises at dusk or rain." },
+              { "@type": "HowToStep", "name": "Wire dual SHT31 sensors and 12V solar power box", "text": "Place one SHT31 temp/RH sensor inside the drying chamber and one outside in shade, powered by a 20-30 W 12V solar panel, sealed 12V LiFePO4 battery with BMS, 10 A RED (+) blade fuse, and 1N5408 flyback diode." },
+              { "@type": "HowToStep", "name": "Flash Module 1 firmware in 1 click and select crop mode", "text": "Flash open-agroecology-modules via Chrome ESP Web Tools or Pico 2 .uf2, pick Seed Mode (<=38 C cap) or Food/Coffee Mode (45-58 C), and dry crops below 12% moisture (<8% for seeds) before sealed storage." }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do you build a DIY solar food dehydrator or crop dryer that does not mold overnight?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The biggest failure in passive solar dryers is night-time dew re-wetting half-dried food. Our active 12V open-source design compares indoor and outdoor humidity with two SHT31 sensors and automatically closes a servo exhaust damper whenever outdoor air gets damper than the chamber, cutting drying time 40-60% and stopping mold."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What temperature should a solar crop dryer run at for seeds, herbs, coffee, and fruit?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Never overheat living seeds—keep heirloom seed drying strictly at or below 38 C (100 F) until moisture drops under 8%. Dry culinary herbs and teas at 35-42 C, parchment coffee at 40-45 C to 10-12% moisture, and sliced fruit or tomatoes at 50-60 C with brisk airflow."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much does a DIY 12V solar crop dryer cost compared to commercial dryers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Building the electronics core (ESP32/Pico 2, dual SHT31 sensors, 12V fan, servo damper, 20-30 W panel, sealed 12V LiFePO4 battery, 10 A fuse) costs roughly $65-$160 USD locally—or $89 for our pre-flashed OSAE-AGRO-M1 controller kit—versus $800-$8,000+ for commercial 50-100 kg solar cabinet dryers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How big of a solar collector do you need for a 100 kg solar crop dryer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For a 100 kg fresh-produce or coffee batch, size an indirect black-metal solar collector at roughly 4 to 6 m2 (tilted to your local latitude) paired with 6-10 stacked mesh trays and two 12V high-static-pressure exhaust fans driven by a 50 W solar panel."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is an indirect solar dryer better than open-sun tarps?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open-sun drying exposes crops to sudden rain, dust, birds, insects, and UV bleaching that destroys vitamins and coffee flavor. An indirect solar dryer heats air in a separate collector and flows warm dry air through shaded trays—protecting nutrients and preventing toxic aflatoxin mold in grains and nuts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What else can the same $5 solar dryer controller run on a small farm?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Our Open Agroecology Modules v1.1.0 controller switches between 6 farm tools on the exact same 12V box: (M1) Solar Crop Dryer, (M2) Tree Nursery VPD Misting, (M3) Aerated Compost & Biochar Kiln Temp Guard, (M4) Soil CO2 FluxBox, (M5) Electric-Fence & Trough Guardian, and (M6) Bee-Safe Pheromone IPM Trap."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="site-nav-inner">
+        <a href="./" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>OpenSourceAlternativeEnergy</span>
+          <span class="brand-tag">☀️ Solar Crop Dryer Guide</span>
+        </a>
+        <nav class="nav-links" aria-label="Solar crop dryer navigation">
+          <a href="./">← All Kits Hub</a>
+          <a href="./guides">📚 All 8 Free PDFs</a>
+          <a href="./water-well-drill">💧 Well Drill</a>
+          <a href="#faq">FAQ</a>
+          <a href="./shop">🛒 Kit Shop</a>
+          <button type="button" id="btn-theme" class="btn-mini">🌓 Theme</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="guide-shell">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="./">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="./guides">Free PDF Field Manuals</a>
+        <span aria-hidden="true">/</span>
+        <span>DIY Solar Crop Dryer &amp; Food Dehydrator</span>
+      </nav>
+
+      <section class="guide-hero">
+        <div class="guide-kicker">MIT Open-Source Agroecology Guide · Updated December 31, 2026</div>
+        <h1>How to Build a DIY Solar Crop Dryer &amp; Food Dehydrator (Free PDF Plans)</h1>
+        <p class="guide-lead">
+          The <strong>Open Solar Crop &amp; Seed Dehydrator (Agroecology Module 1)</strong> stops rain, insects, and
+          overnight dew from ruining coffee, fruit, herbs, grain, or heirloom seeds. Running strictly on safe
+          <strong>12 V solar DC</strong>, dual <code>SHT31</code> humidity/temperature sensors throttle a 12 V exhaust
+          fan and automatically shut a <strong>night-dew servo damper</strong> whenever outdoor humidity climbs—plus a
+          strict <strong>≤38 °C (100 °F) Seed-Safe Mode</strong> so seeds stay fertile. Local electronics cost
+          <strong>$65–$160 USD</strong> under the MIT license.
+        </p>
+        <div class="hero-pills">
+          <span class="hero-pill">💰 Local Parts: $65–$160</span>
+          <span class="hero-pill">🌱 ≤38 °C Seed-Safe Cap</span>
+          <span class="hero-pill">🌙 Auto Night-Dew Damper</span>
+          <span class="hero-pill">📄 Free 4-Page PDF + 6-in-1 Lab</span>
+        </div>
+        <div class="cta-row">
+          <a href="./pdfs/open-agroecology-6in1-manual.pdf" download class="btn btn-primary"
+            >⬇ Download Free Solar Dryer PDF Manual</a
+          >
+          <a href="https://open-agroecology-modules.yamesai.workers.dev/" target="_blank" rel="noopener" class="btn"
+            >🧪 Try Live 6-Module Physics Lab ↗</a
+          >
+          <a href="https://github.com/yamesAI/open-agroecology-modules" target="_blank" rel="noopener" class="btn"
+            >GitHub Repo (EN/ES/FR) ↗</a
+          >
+        </div>
+      </section>
+
+      <section class="article-section">
+        <h2>1. Safe Solar Drying Temperatures &amp; Target Moisture by Crop</h2>
+        <p class="direct-answer">
+          <strong>Direct Answer:</strong> Different crops fail at different temperatures: seeds lose germination above
+          38 °C (100 °F), aromatic herbs lose oils above 42 °C, coffee parchment case-hardens above 45 °C, and fruit
+          needs 50–60 °C with steady exhaust airflow. Always dry grains and beans below 12% moisture (&lt;8% for seeds)
+          before sealing jars to prevent toxic aflatoxin mold.
+        </p>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Crop / Harvest</th>
+                <th>Max Safe Temp</th>
+                <th>Target Final Moisture</th>
+                <th>Firmware Preset &amp; Key Tip</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Heirloom Seeds</strong></td>
+                <td><strong>≤38 °C (100 °F)</strong></td>
+                <td>&lt;8%</td>
+                <td><strong>Seed-Safe Mode:</strong> Fan ramps to 100% if box nears 37 °C so embryos survive</td>
+              </tr>
+              <tr>
+                <td><strong>Herbs, Moringa &amp; Tea Leaves</strong></td>
+                <td>35–42 °C (95–108 °F)</td>
+                <td>&lt;10%</td>
+                <td>Indirect shaded trays preserve green color and volatile essential oils</td>
+              </tr>
+              <tr>
+                <td><strong>Coffee Parchment &amp; Cacao</strong></td>
+                <td>40–45 °C (104–113 °F)</td>
+                <td>10–12%</td>
+                <td>Turn beans twice daily; night-dew damper stops moisture rebound after sunset</td>
+              </tr>
+              <tr>
+                <td><strong>Mango, Banana, Tomato, Chili</strong></td>
+                <td>50–60 °C (122–140 °F)</td>
+                <td>12–15%</td>
+                <td>Slice uniformly 4–6 mm thick; use food-grade stainless or PTFE mesh trays</td>
+              </tr>
+              <tr>
+                <td><strong>Maize, Beans &amp; Groundnuts</strong></td>
+                <td>45–55 °C (113–131 °F)</td>
+                <td><strong>&lt;12%</strong></td>
+                <td>Verify dryness (salt-jar shake test or moisture meter) to block aflatoxin mold</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="diagram-frame">
+          <img
+            src="./images/agro-3-modules-overview.jpg"
+            alt="Open Agroecology Modules Solar Crop Dryer, Tree Nursery VPD Mist, and Compost/Biochar overview diagram"
+            style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border)"
+            width="1280"
+            height="720"
+          />
+          <figcaption>
+            Figure 1 — One shared 12 V solar brain powers the Solar Crop Dryer (M1) plus 5 additional farm modules
+            (Tree Nursery Mist, Compost/Biochar, Soil CO₂ FluxBox, Fence Guardian &amp; Bee-Safe IPM).
+          </figcaption>
+        </figure>
+        <figure class="diagram-frame">
+          <img
+            src="./images/agro-step-by-step-guide.jpg"
+            alt="Step-by-step beginner 12V solar safety and assembly guide for Open Agroecology Modules"
+            style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border)"
+            width="1280"
+            height="720"
+          />
+          <figcaption>
+            Figure 2 — Weather-sealed 12 V solar wiring checklist: 10 A RED (+) fuse within 15 cm of sealed LiFePO4
+            battery, bottom cable glands with drip loops, and 1N5408 flyback diodes across fans.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="signup" class="signup-card" data-pdf-signup aria-labelledby="sd-signup-heading">
+        <h2 id="sd-signup-heading">⬇ Download the Free Solar Crop Dryer PDF Plans + 7-System Off-Grid Starter Pack</h2>
+        <p>
+          Get the print-ready <strong>Agroecology 6-in-1 PDF Manual</strong> (covering the Solar Crop Dryer + 5 bonus
+          farm modules with EN/ES/FR shop cards) plus our <strong>Complete 7-System Starter Pack</strong>.
+        </p>
+        <form
+          class="signup-form"
+          data-pdf-signup-form
+          data-default-pdf="./pdfs/open-agroecology-6in1-manual.pdf"
+          data-default-filename="open-agroecology-6in1-manual.pdf"
+        >
+          <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+          <div class="signup-field">
+            <label for="sd-name">First Name (optional)</label>
+            <input id="sd-name" name="name" type="text" autocomplete="given-name" placeholder="Your name" />
+          </div>
+          <div class="signup-field">
+            <label for="sd-email">Email Address *</label>
+            <input id="sd-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+          <input type="hidden" name="interest" value="cooling-farming" />
+          <div class="signup-field">
+            <label for="sd-lang">Language</label>
+            <select id="sd-lang" name="lang">
+              <option value="en">English (EN)</option>
+              <option value="es">Español (ES)</option>
+              <option value="fr">Français (FR)</option>
+            </select>
+          </div>
+          <button type="submit" class="signup-submit">⬇ Download Free Solar Dryer PDF</button>
+        </form>
+        <p class="signup-note">
+          Want a pre-flashed ready-to-wire Solar Dryer controller kit?
+          <a href="./shop">View OSAE-AGRO-M1 ($89) in /shop</a>, or download directly:
+          <a href="./pdfs/open-agroecology-6in1-manual.pdf" download>open-agroecology-6in1-manual.pdf</a>.
+        </p>
+        <div class="signup-unlocked" data-signup-unlocked hidden role="status" aria-live="polite">
+          <h3>✅ Free Solar Crop Dryer PDF &amp; Library Unlocked!</h3>
+          <p data-signup-status></p>
+          <div class="cta-row">
+            <a href="./pdfs/open-agroecology-6in1-manual.pdf" download class="btn btn-primary">⬇ Agroecology 6-in-1 PDF</a>
+            <a href="./pdfs/osae-complete-offgrid-starter-pack.pdf" download class="btn">📦 7-System Starter Pack PDF</a>
+            <button type="button" class="btn" data-download-bundle-index>📋 Save All-8-PDFs Link Sheet (.txt)</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="article-section" aria-labelledby="sd-faq-heading">
+        <h2 id="sd-faq-heading">2. Frequently Asked Questions: DIY Solar Crop Dryers &amp; Food Dehydrators</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>How do you build a DIY solar food dehydrator or crop dryer that does not mold overnight?</h3>
+            <p>
+              The biggest failure in passive solar dryers is night-time dew re-wetting half-dried food. Our active 12 V
+              open-source design compares indoor and outdoor humidity with two SHT31 sensors and automatically closes a
+              servo exhaust damper whenever outdoor air gets damper than the chamber, cutting drying time 40–60% and
+              stopping mold.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>What temperature should a solar crop dryer run at for seeds, herbs, coffee, and fruit?</h3>
+            <p>
+              Never overheat living seeds—keep heirloom seed drying strictly at or below 38 °C (100 °F) until moisture
+              drops under 8%. Dry culinary herbs and teas at 35–42 °C, parchment coffee at 40–45 °C to 10–12% moisture,
+              and sliced fruit or tomatoes at 50–60 °C with brisk airflow.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>How much does a DIY 12V solar crop dryer cost compared to commercial dryers?</h3>
+            <p>
+              Building the electronics core (ESP32/Pico 2, dual SHT31 sensors, 12 V fan, servo damper, 20–30 W panel,
+              sealed 12 V LiFePO4 battery, 10 A fuse) costs roughly $65–$160 USD locally—or $89 for our pre-flashed
+              OSAE-AGRO-M1 controller kit—versus $800–$8,000+ for commercial 50–100 kg solar cabinet dryers.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>How big of a solar collector do you need for a 100 kg solar crop dryer?</h3>
+            <p>
+              For a 100 kg fresh-produce or coffee batch, size an indirect black-metal solar collector at roughly 4 to
+              6 m² (tilted to your local latitude) paired with 6–10 stacked mesh trays and two 12 V high-static-pressure
+              exhaust fans driven by a 50 W solar panel.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Why is an indirect solar dryer better than open-sun tarps?</h3>
+            <p>
+              Open-sun drying exposes crops to sudden rain, dust, birds, insects, and UV bleaching that destroys vitamins
+              and coffee flavor. An indirect solar dryer heats air in a separate collector and flows warm dry air
+              through shaded trays—protecting nutrients and preventing toxic aflatoxin mold in grains and nuts.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>What else can the same $5 solar dryer controller run on a small farm?</h3>
+            <p>
+              Our Open Agroecology Modules v1.1.0 controller switches between 6 farm tools on the exact same 12 V box:
+              (M1) Solar Crop Dryer, (M2) Tree Nursery VPD Misting, (M3) Aerated Compost &amp; Biochar Kiln Temp Guard,
+              (M4) Soil CO₂ FluxBox, (M5) Electric-Fence &amp; Trough Guardian, and (M6) Bee-Safe Pheromone IPM Trap.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <p>
+          <strong>OpenSourceAlternativeEnergy</strong> — Free MIT open-source agroecology &amp; solar hardware.
+          <a href="./">Home Hub</a> · <a href="./guides">All 8 Free PDFs</a> ·
+          <a href="./water-well-drill">Percussion Well Drill</a> ·
+          <a href="./solar-rainwater-purifier">Rainwater UV-C</a> · <a href="./solar-cold-room">Solar Cold Room</a>
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/guides.ts"></script>
+  </body>
+</html>
